@@ -1,0 +1,83 @@
+USER-DOWNLOADED FONT — LANTING JIXU DIGITAL CALLIGRAPHY
+Source archive: 兰亭集序书法字体.zip
+Internal family: 兰亭集序书法字体
+PostScript name: Lant
+TTF SHA-256: 63f3527fb6b42525addb39da49a4cbd70caea7978c419f0ca4f3cc50f1b81d97
+WOFF2 SHA-256: 6a08c65767bce24f45c5c38aa93df1b2a6dc5647122daae83c23ba93e1b19420
+
+This conversion preserves source font metadata and glyphs.
+CSS applies only to visible CJK glyphs; English typography is unchanged.
+Original archive documentation and embedded license are reproduced below.
+The archive itself does not establish public webfont redistribution permission.
+No claim that this font is an OFL/open-source or exact manuscript-only font is made.
+
+Font metadata #0:
+PiscesDreams.taobao.com.2015
+
+Font metadata #8:
+Monotype Typography
+
+Font metadata #9:
+Original design: Robin Nicholas, Patricia Saunders. Extended glyphs: Monotype Type Drawing Office, Monotype Typography.
+
+Font metadata #11:
+http://www.monotype.com
+
+Font metadata #13:
+
+NOTIFICATION OF LICENSE AGREEMENT
+
+This typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype’s licensees.
+
+This software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.
+
+If you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.
+
+Monotype can be contacted at:
+
+USA 847-718-0400    UK 44(0)1737 765959
+
+For license terms and usage rights, please visit our web site at:
+www.monotype.com/html/type/license.html
+
+Lizenzbedingungen und Nutzungsrechte finden Sie auf unserer Webseite:
+www.monotype.com/html/type/license.html
+
+Pour plus d'informations concernant les droits d'utilisation et les questions contractuelles, veuillez consultez notre site:
+www.monotype.com/html/type/license.html
+
+Para obtener información acerca de los términos de licencia y los derechos de uso, visite nuestro sitio en el Web en:
+www.monotype.com/html/type/license.html
+
+Per le condizioni contrattuali ed i diritti d'uso, visitate il nostro sito web all'indirizzo:
+www.monotype.com/html/type/license.html
+
+
+Font metadata #14:
+http://www.monotype.com/html/type/license.html
+
+Archive document: 版权说明.txt
+字体家网站关于字体版权说明
+
+付费下载字体：
+是指在字体家平台上通过付费下载的个人版非商业用途的字体，字体家平台上所有付费下载的
+字体，均是各大字体厂商与字体家平台建立了发布合作的字体品牌，有仅限于付费下载个人版；
+以及可以提供个人版付费下载和正版授权购买的字体，具体以网站实际发布为准。
+
+免费下载的字体：
+是指在字体家网站不需要通过任何付费即可下载到的字体文件，该类字体文件是本站收集于网
+络，本站不享有任何版权，仅提供给本站网友进行字体爱好交流，如您想通过免费下载的字体
+进行商业用途使用，本站强烈提醒您联系对应厂商或原作者进行版权授权购买，如因为使用了
+免费下载的字体引起了版权诉讼纠纷，本站不承担任何责任；当然，您如果是这些免费下载的
+字体原作者，如不愿意通过本站发布字体作品的话，请提供有效版权证明，我们将在48小时之
+内删除下载链接以及字体产品。
+
+关于字体家网站：
+字体家网站是专业发布字体的网站，是杭州贤书阁文化创意有限公司旗下网站平台。
+网址：www.zitijia.com
+
+在字体家网站，您可以下载到各种各样的字体产品，同时也可以以特惠的价格购买到各种原创
+字体的版权使用权。每日更新，免费下载和付费下载的优质字体供您选择。
+
+联系QQ：942481760
+字体家群号：275221323

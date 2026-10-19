@@ -1,0 +1,12 @@
+flowchart LR
+    U["用户 / 上层应用"] --> C["TUI / exec / SDK"]
+    C --> A["app-server"]
+    A --> T["ThreadManager"]
+    T --> S["Session / Turn"]
+    S --> P["Step / Prompt"]
+    P --> M["模型服务"]
+    M --> R["响应流解析"]
+    R --> K["工具路由与执行"]
+    K --> S
+    R --> A
+    A --> C

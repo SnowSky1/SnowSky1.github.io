@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>提示词工程 · 权重 / BREAK / embedding / SDXL 双 CLIP / Flux — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 提示词工程:(word:1.2) 权重语法、ComfyUI 与 A1111 算法差异、BREAK、embedding、负向策略、正向结构、SDXL 双 CLIP、Flux T5 自然语言、clip skip,含可复制示例。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>核心 · 提示词</span>
+          <h1 class="page-title">提示词工程</h1>
+          <p class="page-sub">在 ComfyUI 里,提示词最终经 <code>CLIPTextEncode</code> 编码成 conditioning 再喂给 KSampler。理解"它怎么被编码"是写好提示词的前提。SD/SDXL 与 Flux 的写法截然不同。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 权重 -->
+            <section id="weights" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、权重语法</h2>
+              <p>基本写法 <code>(word:weight)</code>:>1 加强、<1 减弱、=1 等于不写。文本框选中文字按 <code>Ctrl+↑/↓</code> 可快捷增减权重。</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>写法</th><th>等效权重</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td><code>(word:1.2)</code></td><td class="num">1.2×</td><td>显式权重,最推荐</td></tr>
+                  <tr><td><code>(word)</code></td><td class="num">1.1×</td><td>纯括号 = ×1.1</td></tr>
+                  <tr><td><code>((word))</code></td><td class="num">1.21×</td><td>嵌套相乘 1.1×1.1</td></tr>
+                  <tr><td><code>((flowers:1.2):0.5)</code></td><td class="num">0.6×</td><td>嵌套显式相乘 1.2×0.5</td></tr>
+                  <tr><td><code>\(1990\)</code></td><td>字面括号</td><td>需转义,否则被当权重</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">实用区间 <strong>0.8–1.5</strong>:加强从 1.1/1.2 起步,很少超过 1.4–1.5(>1.5 易过曝、变形、糊脸);降权 0.7–0.9,低于 0.5 基本等于删词。一次只改一个、步长 0.1。</p>
+              <div class="callout warn"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>ComfyUI 与 A1111 权重算法不同</strong><p>书写语法相同,但底层数学不同:A1111 调整 embedding 的<strong>幅度</strong>;ComfyUI 在"该 prompt 向量"与"空 prompt 向量"间做 <strong>lerp 插值</strong>。同样写 <code>(word:1.4)</code> 两者出图不一样,迁移工作流别指望像素级复现。想按 A1111 方式解释,用 <code>BNK_CLIPTextEncodeAdvanced</code> 把 <code>weight_interpretation</code> 切到 <code>A1111</code>。</p></div></div>
+            </section>
+
+            <!-- BREAK -->
+            <section id="break" class="reveal">
+              <h2 class="section-title">二、BREAK(原生不支持)</h2>
+              <p>CLIP 一次最多编码 77 token。A1111 的 <code>BREAK</code> 强制断块,隔离不同概念避免"染色"。但是:</p>
+              <div class="callout danger"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>原生 CLIPTextEncode 不认 BREAK</strong><p>在原生节点里写 <code>BREAK</code> 会被当成<strong>普通单词</strong>编码,不会断块。ComfyUI 里等价机制是 <code>ConditioningConcat</code> 节点(一个 BREAK ≈ 一次 Concat),或安装第三方 <code>CLIPTextEncodeBREAK</code> / <code>smZ CLIPTextEncode</code>。注意 BREAK 这类 CLIP 技巧<strong>不适用于 Flux</strong>(T5 主导)。</p></div></div>
+            </section>
+
+            <!-- embedding -->
+            <section id="embedding" class="reveal">
+              <h2 class="section-title">三、Embedding(Textual Inversion)</h2>
+              <p>在任意文本框直接写 <code>embedding:名字</code> 即可调用(扩展名可省)。文件放 <code>ComfyUI/models/embeddings/</code>,子目录里则写 <code>embedding:SD1.5\名字</code>。</p>
+              <p>加权要带<strong>逗号</strong>避免双冒号歧义:<code>(embedding:EasyNegative,:1.2)</code>。最常见用途是把一长串负向词压成一个负向 embedding。</p>
+            </section>
+
+            <!-- 负向 -->
+            <section id="negative" class="reveal">
+              <h2 class="section-title">四、负向提示词</h2>
+              <p>对 SD1.5/SDXL(CFG>1)有效;对 Flux(默认 CFG=1)<strong>无效</strong>。不要堆太长(同样占 77 token 会稀释关键词),优先用负向 embedding 压缩。</p>
+              <div class="code-block">
+                <div class="cb-head"><span>通用质量类负向(写实 / 通用)</span><button class="copy-btn">复制</button></div>
+                <pre><code>lowres, bad anatomy, bad hands, missing fingers, extra digit, fewer digits,
+cropped, worst quality, low quality, jpeg artifacts, blurry, watermark,
+signature, text, deformed, mutated</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="cb-head"><span>动漫专用(常配负向 embedding)</span><button class="copy-btn">复制</button></div>
+                <pre><code>embedding:EasyNegative, embedding:badhandv4, worst quality, low quality,
+normal quality, lowres, monochrome, greyscale, bad anatomy, extra digits</code></pre>
+              </div>
+            </section>
+
+            <!-- 正向结构 -->
+            <section id="structure" class="reveal">
+              <h2 class="section-title">五、正向结构(SD/SDXL)</h2>
+              <p>"分层"书写,重要的放前面(token 越靠前隐性权重越高):</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>层</th><th>内容</th><th>例子</th></tr></thead>
+                <tbody>
+                  <tr><td>主体</td><td>谁/什么 + 核心特征</td><td><code>a young woman, long brown hair, freckles</code></td></tr>
+                  <tr><td>动作/场景</td><td>在干什么、在哪</td><td><code>sitting in a cafe, holding a coffee cup</code></td></tr>
+                  <tr><td>风格</td><td>画风/媒介</td><td><code>cinematic, film photography</code></td></tr>
+                  <tr><td>镜头/光照</td><td>机位、镜头、光线</td><td><code>85mm lens, shallow DOF, golden hour</code></td></tr>
+                  <tr><td>质量词</td><td>画质增强</td><td><code>masterpiece, best quality, sharp focus</code></td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">质量词堆砌只对 SD/SDXL 有用;Flux 写自然句更好(见第七节)。</p>
+            </section>
+
+            <!-- SDXL -->
+            <section id="sdxl" class="reveal">
+              <h2 class="section-title">六、SDXL 双 CLIP</h2>
+              <p>SDXL 带两个文本编码器:<strong>CLIP-G</strong>(ViT-bigG,~695M,1280 维)+ <strong>CLIP-L</strong>(ViT-L,~124M,768 维),拼成 2048 维共同引导。普通 <code>CLIPTextEncode</code> 会把同一段文本同时喂给两者,最省心、最常用。</p>
+              <div class="callout note"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>别信"G 管全局、L 管细节"</strong><p>这是流传很广但无依据的说法。两个编码器都对同一段文本产生 token 级 embedding 后拼接,CLIP-G 只是容量更大、贡献更多语义,并无明确分工。</p></div></div>
+              <p class="text-sm">想分别控制就用 <code>CLIPTextEncodeSDXL</code>(<code>text_g</code>/<code>text_l</code>,两边填相同也 OK)。其 <code>width/height</code> 设为 ≥ 实际分辨率(偏低会糊),<code>crop_w/crop_h</code> 保持 <strong>0</strong>。SDXL 一般不需要手动改 clip skip。</p>
+            </section>
+
+            <!-- Flux -->
+            <section id="flux" class="reveal">
+              <h2 class="section-title">七、Flux:T5 自然语言</h2>
+              <p>Flux 用 <strong>T5-XXL + CLIP-L</strong>,理解力主要来自 T5。它对<strong>描述性自然语言长句</strong>响应最好——少用 <code>masterpiece, 8k, (detailed:1.3)</code> 这类 SD 式咒语和权重。</p>
+              <div class="code-block">
+                <div class="cb-head"><span>Flux 自然语言示例(写实风景)</span><button class="copy-btn">复制</button></div>
+                <pre><code>A wide cinematic landscape photograph of a misty alpine valley at dawn.
+A winding river reflects the soft pink and orange sky, while layers of
+pine-covered mountains fade into the morning fog. Warm first light catches
+the frost on the meadow in the foreground. Shot on a wide-angle lens with
+rich natural color and a serene, peaceful atmosphere.</code></pre>
+              </div>
+              <ul class="text-sm" style="line-height:1.9">
+                <li>默认 <code>cfg=1.0</code>,此时<strong>负向提示词被忽略</strong>,负向框留空即可。</li>
+                <li>用 <code>FluxGuidance</code> 节点(或 <code>CLIPTextEncodeFlux</code> 内置 <code>guidance</code>)控制贴合度,默认 <strong>3.5</strong>;短提示 3.5–4,长提示/求自由 1.0–1.5。二者择一,别叠加。</li>
+                <li>真要负向:CFG 调 >1 并配 <code>sd-dynamic-thresholding</code> 防烧图。</li>
+              </ul>
+            </section>
+
+            <!-- clip skip -->
+            <section id="clipskip" class="reveal">
+              <h2 class="section-title">八、clip skip</h2>
+              <p>用 <code>CLIPSetLastLayer</code> 节点,<code>stop_at_clip_layer</code> 取负值(范围 -24~-1,默认 -1),插在 CLIP 与 CLIPTextEncode 之间。</p>
+              <div class="row-list card">
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-blue)" data-i="type"></div><div class="ri-main"><div class="ri-name">写实 SD1.5 → clip skip 1(<code>-1</code>)</div><div class="ri-sub">细节锐利,用默认即可</div></div></div>
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-pink)" data-i="type"></div><div class="ri-main"><div class="ri-name">动漫模型 → clip skip 2(<code>-2</code>)</div><div class="ri-sub">NovelAI 血统模型必设,否则发灰走形(最常见踩坑)</div></div></div>
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-gray)" data-i="type"></div><div class="ri-main"><div class="ri-name">SDXL / Flux → 不用手动改</div><div class="ri-sub">SDXL 训练时即取倒数第二层;Flux 概念不适用</div></div></div>
+              </div>
+            </section>
+
+            <!-- 完整配方 -->
+            <section id="recipes" class="reveal">
+              <h2 class="section-title">九、三个完整配方</h2>
+
+              <h3 class="subsection-title">写实人像(SDXL)</h3>
+              <p class="text-sm muted"><code>dpmpp_2m</code>+<code>karras</code>,steps 30,cfg 6.5,1024×1024。用 <code>CLIPTextEncodeSDXL</code>。</p>
+              <div class="code-block">
+                <div class="cb-head"><span>正向 · text_g(主体+场景)</span><button class="copy-btn">复制</button></div>
+                <pre><code>a candid portrait photograph of a 28-year-old woman, freckles,
+natural skin texture, long wavy auburn hair, soft smile,
+wearing a beige knit sweater, sitting in a sunlit cafe</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="cb-head"><span>正向 · text_l(质感+镜头)</span><button class="copy-btn">复制</button></div>
+                <pre><code>photorealistic, 85mm portrait lens, shallow depth of field,
+golden hour rim light, film grain, sharp focus, highly detailed, best quality</code></pre>
+              </div>
+
+              <h3 class="subsection-title">动漫(SD1.5 + clip skip 2)</h3>
+              <p class="text-sm muted"><code>CLIPSetLastLayer=-2</code> 必接;<code>euler_ancestral</code>(⚠️ ComfyUI 里是全名,不是 <code>euler_a</code>)+<code>normal</code>,cfg 7,512×768。</p>
+              <div class="code-block">
+                <div class="cb-head"><span>正向 prompt</span><button class="copy-btn">复制</button></div>
+                <pre><code>masterpiece, best quality, 1girl, solo, long silver hair, blue eyes,
+school uniform, (detailed eyes:1.2), cherry blossom background,
+soft lighting, anime screencap style, sharp focus</code></pre>
+              </div>
+              <p class="text-sm muted">Flux 风景配方见上方第七节代码块,负向留空、guidance 3.5、cfg 1、<code>euler</code>+<code>simple</code>、steps 20。</p>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#weights">一、权重语法</a>
+              <a href="#break">二、BREAK</a>
+              <a href="#embedding">三、Embedding</a>
+              <a href="#negative">四、负向提示词</a>
+              <a href="#structure">五、正向结构</a>
+              <a href="#sdxl">六、SDXL 双 CLIP</a>
+              <a href="#flux">七、Flux T5</a>
+              <a href="#clipskip">八、clip skip</a>
+              <a href="#recipes">九、完整配方</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 提示词工程</span>
+          <span class="muted">权重数值为社区经验值 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

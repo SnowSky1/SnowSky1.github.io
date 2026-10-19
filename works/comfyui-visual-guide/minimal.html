@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>最小示例 · 默认文生图工作流逐节点拆解 — ComfyUI 指南</title>
+  <meta name="description" content="逐节点拆解 ComfyUI 默认文生图工作流:Load Checkpoint → CLIP Text Encode → Empty Latent → KSampler → VAE Decode → Save Image,含 SD1.5/SDXL 起步参数与最小图生图。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>开始 · 第 3 节</span>
+          <h1 class="page-title">最小可运行示例</h1>
+          <p class="page-sub">ComfyUI 打开后的默认工作流,就是一条最小的文生图流水线:从载入模型到保存图片,只有 7 个节点。把这 7 个节点看懂,你就理解了 80% 的 ComfyUI。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 总览节点图 -->
+            <section id="overview" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、工作流总览</h2>
+              <p>下图是默认文生图工作流。<strong>连线的颜色代表数据类型</strong>——这是读懂任何 ComfyUI 工作流的关键:同色才能相连,数据从左流到右。</p>
+
+              <div class="card" style="padding:16px">
+                <div class="wf-graph">
+                  <svg viewBox="0 0 1260 400" role="img" aria-label="默认文生图工作流节点图">
+                    <!-- 连线(先画,位于节点下层) -->
+                    <path class="wf-link model"  d="M200,200 C362,200 398,150 560,150"/>
+                    <path class="wf-link clip"   d="M200,235 C240,235 230,82 270,82"/>
+                    <path class="wf-link clip"   d="M200,235 C240,235 230,202 270,202"/>
+                    <path class="wf-link vae"    d="M200,270 C492,270 558,232 850,232"/>
+                    <path class="wf-link cond"   d="M460,82 C505,82 515,195 560,195"/>
+                    <path class="wf-link cond"   d="M460,202 C505,202 515,240 560,240"/>
+                    <path class="wf-link latent" d="M460,342 C505,342 515,285 560,285"/>
+                    <path class="wf-link latent" d="M760,215 C800,215 810,200 850,200"/>
+                    <path class="wf-link image"  d="M1020,216 C1060,216 1040,216 1080,216"/>
+
+                    <!-- 端口圆点 -->
+                    <circle cx="200" cy="200" r="4.5" style="fill:var(--system-purple)"/>
+                    <circle cx="200" cy="235" r="4.5" style="fill:var(--system-yellow)"/>
+                    <circle cx="200" cy="270" r="4.5" style="fill:var(--system-red)"/>
+                    <circle cx="270" cy="82"  r="4.5" style="fill:var(--system-yellow)"/>
+                    <circle cx="460" cy="82"  r="4.5" style="fill:var(--system-orange)"/>
+                    <circle cx="270" cy="202" r="4.5" style="fill:var(--system-yellow)"/>
+                    <circle cx="460" cy="202" r="4.5" style="fill:var(--system-orange)"/>
+                    <circle cx="460" cy="342" r="4.5" style="fill:var(--system-pink)"/>
+                    <circle cx="560" cy="150" r="4.5" style="fill:var(--system-purple)"/>
+                    <circle cx="560" cy="195" r="4.5" style="fill:var(--system-orange)"/>
+                    <circle cx="560" cy="240" r="4.5" style="fill:var(--system-orange)"/>
+                    <circle cx="560" cy="285" r="4.5" style="fill:var(--system-pink)"/>
+                    <circle cx="760" cy="215" r="4.5" style="fill:var(--system-pink)"/>
+                    <circle cx="850" cy="200" r="4.5" style="fill:var(--system-pink)"/>
+                    <circle cx="850" cy="232" r="4.5" style="fill:var(--system-red)"/>
+                    <circle cx="1020" cy="216" r="4.5" style="fill:var(--system-blue)"/>
+                    <circle cx="1080" cy="216" r="4.5" style="fill:var(--system-blue)"/>
+
+                    <!-- 节点 -->
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="20" y="150" width="180" height="130" rx="13"/>
+                      <rect x="21" y="151" width="178" height="5" rx="2" style="fill:var(--system-gray-3)"/>
+                      <text class="wf-title" x="38" y="180">Load Checkpoint</text>
+                      <text class="wf-sub"   x="38" y="200">载入模型</text>
+                      <text class="wf-port-r" x="192" y="204" text-anchor="end" style="fill:var(--system-purple)">MODEL</text>
+                      <text class="wf-port-r" x="192" y="239" text-anchor="end" style="fill:var(--system-gray)">CLIP</text>
+                      <text class="wf-port-r" x="192" y="274" text-anchor="end" style="fill:var(--system-red)">VAE</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="270" y="40" width="190" height="84" rx="13"/>
+                      <rect x="271" y="41" width="188" height="5" rx="2" style="fill:var(--system-orange)"/>
+                      <text class="wf-title" x="288" y="72">CLIP Text Encode</text>
+                      <text class="wf-sub"   x="288" y="92" style="fill:var(--system-green)">正向 Positive</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="270" y="160" width="190" height="84" rx="13"/>
+                      <rect x="271" y="161" width="188" height="5" rx="2" style="fill:var(--system-orange)"/>
+                      <text class="wf-title" x="288" y="192">CLIP Text Encode</text>
+                      <text class="wf-sub"   x="288" y="212" style="fill:var(--system-red)">负向 Negative</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="270" y="300" width="190" height="84" rx="13"/>
+                      <rect x="271" y="301" width="188" height="5" rx="2" style="fill:var(--system-pink)"/>
+                      <text class="wf-title" x="288" y="332">Empty Latent Image</text>
+                      <text class="wf-sub"   x="288" y="352">画布尺寸 512×512</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="560" y="110" width="200" height="210" rx="13"/>
+                      <rect x="561" y="111" width="198" height="5" rx="2" style="fill:var(--system-pink)"/>
+                      <text class="wf-title" x="578" y="142">KSampler</text>
+                      <text class="wf-sub"   x="578" y="160">去噪采样(核心)</text>
+                      <text class="wf-port-l" x="578" y="199" style="fill:var(--system-purple)">model</text>
+                      <text class="wf-port-l" x="578" y="244" style="fill:var(--system-orange)">positive / negative</text>
+                      <text class="wf-port-l" x="578" y="289" style="fill:var(--system-pink)">latent_image</text>
+                      <text class="wf-port-r" x="752" y="219" text-anchor="end" style="fill:var(--system-pink)">LATENT</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="850" y="170" width="170" height="92" rx="13"/>
+                      <rect x="851" y="171" width="168" height="5" rx="2" style="fill:var(--system-blue)"/>
+                      <text class="wf-title" x="868" y="202">VAE Decode</text>
+                      <text class="wf-sub"   x="868" y="222">latent → 像素图</text>
+                      <text class="wf-port-r" x="1012" y="220" text-anchor="end" style="fill:var(--system-blue)">IMAGE</text>
+                    </g>
+
+                    <g class="wf-node">
+                      <rect class="wf-nodebox" x="1080" y="170" width="160" height="92" rx="13"/>
+                      <rect x="1081" y="171" width="158" height="5" rx="2" style="fill:var(--system-blue)"/>
+                      <text class="wf-title" x="1098" y="202">Save Image</text>
+                      <text class="wf-sub"   x="1098" y="222">写入 output/</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="wf-graph-legend">
+                  <span><i style="background:var(--system-purple)"></i>MODEL 模型</span>
+                  <span><i style="background:var(--system-yellow)"></i>CLIP 文本编码器</span>
+                  <span><i style="background:var(--system-red)"></i>VAE 编解码</span>
+                  <span><i style="background:var(--system-orange)"></i>CONDITIONING 提示条件</span>
+                  <span><i style="background:var(--system-pink)"></i>LATENT 潜空间图</span>
+                  <span><i style="background:var(--system-blue)"></i>IMAGE 像素图</span>
+                </div>
+              </div>
+
+              <div class="callout note">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>核心心智模型</strong><p>Stable Diffusion 不直接在像素上作画,而是在压缩的 <span class="dtype latent">LATENT</span> 潜空间里去噪。所以才需要 <code>Empty Latent</code> 给一块"空白潜空间画布",最后用 <code>VAE Decode</code> 把潜空间结果翻译回你能看的像素图。</p></div>
+              </div>
+            </section>
+
+            <!-- 逐节点 -->
+            <section id="nodes" class="reveal">
+              <h2 class="section-title">二、逐节点拆解</h2>
+              <p>数据沿着箭头,经过 7 个节点完成一次出图。逐个看它们做什么、吃什么、吐什么:</p>
+
+              <ol class="steps mt-4">
+                <li>
+                  <div class="step-title">Load Checkpoint · 载入模型</div>
+                  <div class="step-body">
+                    <p>一切的起点。读入一个 <code>.safetensors</code> 大模型,一次性吐出三样东西:</p>
+                    <div class="io-row"><span class="io-label">输出</span>
+                      <span class="port model">MODEL</span><span class="port clip">CLIP</span><span class="port vae">VAE</span>
+                    </div>
+                    <p class="muted text-sm">MODEL = 负责去噪的 U-Net;CLIP = 把文字变成向量的文本编码器;VAE = 潜空间↔像素的翻译官。三者分别连去后面不同节点。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">CLIP Text Encode(正向)· 你想要什么</div>
+                  <div class="step-body">
+                    <p>吃 <span class="port clip">CLIP</span>,把你写的正向提示词编码成 <span class="port cond">CONDITIONING</span>,告诉模型"画面里要有什么"。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">CLIP Text Encode(负向)· 你不想要什么</div>
+                  <div class="step-body">
+                    <p>结构和正向节点完全一样,只是内容写负面词(如 <code>lowres, bad anatomy, blurry</code>),编码后接到 KSampler 的 <code>negative</code> 口。两个编码节点共用同一个 CLIP。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">Empty Latent Image · 空白画布</div>
+                  <div class="step-body">
+                    <p>不接收任何输入,直接造一块指定尺寸的全噪声 <span class="port latent">LATENT</span>。这里的 <code>width / height</code> 决定出图分辨率,<code>batch_size</code> 决定一次出几张。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">KSampler · 去噪采样(灵魂)</div>
+                  <div class="step-body">
+                    <p>整个流程的发动机。它同时吃四样:</p>
+                    <div class="io-row"><span class="io-label">输入</span>
+                      <span class="port model">model</span><span class="port cond">positive</span><span class="port cond">negative</span><span class="port latent">latent_image</span>
+                    </div>
+                    <p>在正/负提示词的引导下,把噪声一步步去掉,输出一张"画好了但还在潜空间"的 <span class="port latent">LATENT</span>。<code>seed / steps / cfg / sampler_name / scheduler / denoise</code> 全在这里——它们就是<a href="sampling.html">控制画质的主旋钮</a>。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">VAE Decode · 解码出图</div>
+                  <div class="step-body">
+                    <p>吃 KSampler 的 <span class="port latent">samples</span> 和 Checkpoint 的 <span class="port vae">vae</span>,把潜空间结果翻译成真正的 <span class="port image">IMAGE</span> 像素图。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">Save Image · 保存</div>
+                  <div class="step-body">
+                    <p>把 <span class="port image">IMAGE</span> 写入 <code>ComfyUI/output/</code>。ComfyUI 还会<strong>把整张工作流嵌进 PNG 元数据</strong>——把这张图拖回画布就能还原参数,这是它最爱的分享方式。</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <!-- 起步参数 -->
+            <section id="params" class="reveal">
+              <h2 class="section-title">三、起步参数(照抄即可)</h2>
+              <p>默认值能出图,但不是最优。下面是 SD1.5 与 SDXL 各自更稳的起步配置——先用它跑通,再去<a href="sampling.html">采样章节</a>微调。</p>
+
+              <div class="compare mt-4">
+                <div class="card reveal">
+                  <div class="cmp-head">
+                    <span class="cmp-badge" style="background:var(--system-blue)">1.5</span>
+                    <div><div class="card-title mb-0">SD 1.5 起步</div><div class="card-desc">轻量、快、生态老</div></div>
+                  </div>
+                  <div class="param-line"><span class="pk">分辨率</span><span class="pv">512 × 512</span></div>
+                  <div class="param-line"><span class="pk">steps</span><span class="pv">20 ~ 25</span></div>
+                  <div class="param-line"><span class="pk">cfg</span><span class="pv">7</span></div>
+                  <div class="param-line"><span class="pk">sampler</span><span class="pv">dpmpp_2m</span></div>
+                  <div class="param-line"><span class="pk">scheduler</span><span class="pv">karras</span></div>
+                  <div class="param-line"><span class="pk">denoise</span><span class="pv">1.0</span></div>
+                </div>
+                <div class="card reveal">
+                  <div class="cmp-head">
+                    <span class="cmp-badge" style="background:var(--system-indigo)">XL</span>
+                    <div><div class="card-title mb-0">SDXL 起步</div><div class="card-desc">细节强、需更高分辨率</div></div>
+                  </div>
+                  <div class="param-line"><span class="pk">分辨率</span><span class="pv">1024 × 1024</span></div>
+                  <div class="param-line"><span class="pk">steps</span><span class="pv">25 ~ 30</span></div>
+                  <div class="param-line"><span class="pk">cfg</span><span class="pv">6 ~ 7</span></div>
+                  <div class="param-line"><span class="pk">sampler</span><span class="pv">dpmpp_2m</span></div>
+                  <div class="param-line"><span class="pk">scheduler</span><span class="pv">karras</span></div>
+                  <div class="param-line"><span class="pk">denoise</span><span class="pv">1.0</span></div>
+                </div>
+              </div>
+
+              <div class="callout warn mt-4">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>最常见的新手翻车</strong><p>用 SD1.5 直接出 1024×1024 → 容易出现"双头 / 肢体重复";用 SDXL 出 512×512 → 画面糊、构图乱。<strong>分辨率一定要匹配模型</strong>,想要更大图请走<a href="upscale.html">放大(Hires)流程</a>而不是直接拉大画布。</p></div>
+              </div>
+            </section>
+
+            <!-- 第一张图 -->
+            <section id="firstimage" class="reveal">
+              <h2 class="section-title">四、你的第一张图</h2>
+              <p>从零到出图的完整可复现步骤:</p>
+              <ol class="steps mt-4">
+                <li><div class="step-title">载入默认工作流</div><div class="step-body">启动 ComfyUI,画布通常自带默认图。若没有:顶部菜单 <code>Workflow → Browse Templates</code> 选 "Image Generation",或新版右键画布 <code>New Default Workflow</code>。</div></li>
+                <li><div class="step-title">选模型</div><div class="step-body">在 <code>Load Checkpoint</code> 的下拉里选一个 checkpoint(模型放在 <code>ComfyUI/models/checkpoints/</code>)。没有就先去下一个,比如 SD1.5 的 DreamShaper 或任一 SDXL 模型。</div></li>
+                <li><div class="step-title">写提示词</div><div class="step-body">正向框填 <code>a cinematic photo of a corgi running on the beach, sunset, sharp focus</code>;负向框填 <code>lowres, blurry, bad anatomy, worst quality</code>。</div></li>
+                <li><div class="step-title">设尺寸与参数</div><div class="step-body">按上面"起步参数"设置 <code>Empty Latent</code> 与 <code>KSampler</code>。</div></li>
+                <li><div class="step-title">出图</div><div class="step-body">点右侧 <code>Queue</code>(旧版 Queue Prompt,快捷键 <code>Ctrl+Enter</code>)。节点逐个高亮表示正在执行,几秒后图出现在 Save Image 里。</div></li>
+                <li><div class="step-title">迭代</div><div class="step-body">不满意?把 <code>seed</code> 的 <code>control_after_generate</code> 设 <code>randomize</code> 换随机数再抽;喜欢就设 <code>fixed</code> 锁住,再单独调别的参数做对照。</div></li>
+              </ol>
+            </section>
+
+            <!-- img2img -->
+            <section id="img2img" class="reveal">
+              <h2 class="section-title">五、最小图生图(img2img)</h2>
+              <p>文生图是"从纯噪声开始画";图生图只改一处:<strong>用你的图当起点</strong>。把 <code>Empty Latent Image</code> 换成 <code>Load Image → VAE Encode</code>,再把 KSampler 的 <code>denoise</code> 调到 1.0 以下即可。</p>
+
+              <div class="flow mt-4">
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-blue)"></div><div class="nc-name">Load Image</div><div class="nc-sub">载入原图</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-red)"></div><div class="nc-name">VAE Encode</div><div class="nc-sub">像素 → latent</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-pink)"></div><div class="nc-name">KSampler</div><div class="nc-sub">denoise 0.5</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-blue)"></div><div class="nc-name">VAE Decode</div><div class="nc-sub">出图</div></div>
+              </div>
+
+              <p class="mt-4"><code>denoise</code> 就是"改动力度":</p>
+              <div class="table-wrap">
+                <table class="t">
+                  <thead><tr><th>denoise</th><th>效果</th><th>典型用途</th></tr></thead>
+                  <tbody>
+                    <tr><td class="num">0.2 ~ 0.3</td><td>几乎不变,只润色</td><td>轻微调色、去噪</td></tr>
+                    <tr><td class="num">0.4 ~ 0.6</td><td>保留构图,重画细节/风格</td><td>转绘、风格化、放大重绘</td></tr>
+                    <tr><td class="num">0.7 ~ 0.85</td><td>大幅改动,只留大致轮廓</td><td>草图→成品</td></tr>
+                    <tr><td class="num">1.0</td><td>完全无视原图 = 文生图</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>记住这条线</strong><p><code>denoise</code> 是 ComfyUI 里最常用的"画质/改动"旋钮之一,后面的 <a href="upscale.html">Hires 放大</a>、<a href="inpaint.html">局部重绘</a> 全靠它。先把这张表刻进脑子。</p></div>
+              </div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#overview">一、工作流总览</a>
+              <a href="#nodes">二、逐节点拆解</a>
+              <a href="#params">三、起步参数</a>
+              <a href="#firstimage">四、你的第一张图</a>
+              <a href="#img2img">五、最小图生图</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 最小示例</span>
+          <span class="muted">基于 ComfyUI 公开文档与社区实践整理 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

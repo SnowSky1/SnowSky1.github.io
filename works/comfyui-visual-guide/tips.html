@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技巧与排错速查 · 画质自检清单 / 常见报错 / 工作流组织 — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 实战:出图质量自检清单、可复现对照实验(固定 seed / XY Plot)、批量生成、工作流组织(Group/rgthree/PNG 元数据)、常见报错速查表(OOM/黑图NaN/缺节点)、wildcards。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>进阶 · 技巧与排错</span>
+          <h1 class="page-title">技巧与排错速查</h1>
+          <p class="page-sub">把前面所有章节浓缩成两张表:一张<strong>画质自检清单</strong>(出图不满意时逐项打钩),一张<strong>报错速查表</strong>(出问题时按症状直接修)。再加可复现实验、批量与工作流组织。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 画质清单 -->
+            <section id="checklist" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、出图质量自检清单</h2>
+              <p>画质不是靠某一个魔法参数,而是一条从模型到后处理的链路。按影响力从大到小逐项检查:</p>
+              <div class="card card-pad-lg">
+                <ul style="list-style:none;padding:0;margin:0" class="space-y-4">
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>选对 checkpoint</strong><span class="muted text-sm"> — 与目标画风/架构匹配(影响最大,选错救不回来)</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>原生分辨率</strong><span class="muted text-sm"> — SD1.5≈512、SDXL≈1024,偏离会双头</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>sampler+scheduler 合理</strong><span class="muted text-sm"> — dpmpp_2m + karras 起步,steps 20–30 不无意义堆步</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>CFG 在架构区间</strong><span class="muted text-sm"> — SD1.5≈7 / SDXL 5–7 / Flux cfg=1+guidance / LCM 1–2</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>负向提示到位</strong><span class="muted text-sm"> — Flux 除外</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>VAE 匹配</strong><span class="muted text-sm"> — 无黑图/灰图</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>已做 hires/upscale</strong><span class="muted text-sm"> — 第二段 denoise 0.25–0.6</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>小脸/手用 FaceDetailer 精修</strong><span class="muted text-sm"> — 放在 upscale 之后</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>LoRA 适度</strong><span class="muted text-sm"> — 总强度 ≤ ~1.5–2.0,且架构匹配</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>需要锁构图时用 ControlNet</strong><span class="muted text-sm"> — strength/区间合理</span></div></li>
+                  <li class="flex gap-3"><span style="color:var(--system-green)" data-i="check"></span><div><strong>seed 已固定、workflow 已保存</strong><span class="muted text-sm"> — 便于复现(JSON / PNG 元数据)</span></div></li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- 排错速查 -->
+            <section id="troubleshoot" class="reveal">
+              <h2 class="section-title">二、排错速查表</h2>
+              <p>出问题时按症状直接对照。<span class="muted">注意:ComfyUI 没有 A1111 的 <code>--no-half-vae</code>,对应的是 <code>--fp32-vae</code>。</span></p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>症状</th><th>最可能原因</th><th>速修</th></tr></thead>
+                <tbody>
+                  <tr><td>CUDA out of memory</td><td>显存不足 / VAE decode</td><td><code>--lowvram</code>/<code>--novram</code>;<code>VAEDecodeTiled</code>;降 batch/分辨率</td></tr>
+                  <tr><td>全黑 / 全灰 / NaN</td><td>SDXL VAE fp16 溢出</td><td><code>--fp32-vae</code> 或换 <code>sdxl-vae-fp16-fix</code></td></tr>
+                  <tr><td>hires 后发糊</td><td>第二段 denoise 太低</td><td>denoise 提到 0.4–0.5,换 4x-UltraSharp</td></tr>
+                  <tr><td>过曝/焦糊/伪影</td><td>CFG 太高</td><td>SDXL 降到 5–6;Flux 设 cfg=1</td></tr>
+                  <tr><td>画面发灰/不听话</td><td>CFG 太低或 VAE 不对</td><td>调高 CFG;检查 VAE 匹配</td></tr>
+                  <tr><td>提示词不起作用</td><td>Flux 负向无效 / 权重语法错</td><td>用 FluxGuidance;<code>(word:1.2)</code> 语法</td></tr>
+                  <tr><td>重复肢体/多头</td><td>非原生分辨率直接出大图</td><td>回原生分辨率 + hires fix</td></tr>
+                  <tr><td>脸崩/手崩</td><td>远景小区域细节不足</td><td>FaceDetailer + 对应 YOLO 模型</td></tr>
+                  <tr><td>节点变红</td><td>缺 custom node</td><td>Manager → Install Missing Custom Nodes → 重启</td></tr>
+                  <tr><td>模型加载失败</td><td>路径错/损坏/架构不符</td><td>放对目录刷新;校验文件;对齐架构</td></tr>
+                  <tr><td>size/shape mismatch</td><td>尺寸非 8 倍数/分支不一致</td><td>用 ImageScale/LatentUpscale 对齐到 8 倍数</td></tr>
+                  <tr><td>ControlNet 预处理报错</td><td>aux 依赖缺/模型没下载</td><td>看 log 补依赖;手动放预处理模型;模型匹配架构</td></tr>
+                </tbody></table>
+              </div>
+            </section>
+
+            <!-- 可复现 -->
+            <section id="repro" class="reveal">
+              <h2 class="section-title">三、可复现与对照实验</h2>
+              <div class="grid grid-2 mt-2">
+                <div class="card reveal">
+                  <div class="card-title mb-1">固定 seed,只改一个变量</div>
+                  <p class="card-desc">锁 seed(<code>control_after_generate=fixed</code>)+ 锁所有其它参数,每次只改一个,才能干净归因。rgthree 的 Seed 节点支持 "Use Last Queued Seed",方便先随机抽好构图再锁定精修。</p>
+                </div>
+                <div class="card reveal">
+                  <div class="card-title mb-1">XY Plot 网格对比</div>
+                  <p class="card-desc">Efficiency Nodes 的 <code>XY Plot</code> 配 Efficient KSampler,把两个变量(CFG × Sampler 等)铺成网格,一次出对比图。涉及加载模型的轴(Checkpoint/VAE/LoRA)很吃显存,变体要克制。</p>
+                </div>
+              </div>
+              <div class="callout warn mt-2"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>batch 固定 seed 的坑</strong><p>KSampler seed 固定且 <code>batch_size&gt;1</code> 时,批内由单 seed 派生整批噪声,<strong>得到的不是完全相同的多张图</strong>(与 A1111"批内逐张 seed+1"机制不同)。要"同 seed 复现"请用 batch count(多次排队)、batch_size=1。</p></div></div>
+            </section>
+
+            <!-- 批量 + 组织 -->
+            <section id="organize" class="reveal">
+              <h2 class="section-title">四、批量生成与工作流组织</h2>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>概念</th><th>来源</th><th>含义</th></tr></thead>
+                <tbody>
+                  <tr><td><code>batch_size</code></td><td>EmptyLatentImage(默认 1)</td><td>一次并行生成 N 张,吃显存、速度快</td></tr>
+                  <tr><td>batch count</td><td>队列设置"批次数"</td><td>串行重复跑 M 次,几乎不额外占显存</td></tr>
+                  <tr><td>Queue 多次</td><td>点 Queue / 队列 +N</td><td>排多份,可中途改参数</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">总产出 = batch_size × batch count。显存够调大 batch_size 提速;显存紧用 batch count + <code>--lowvram</code>。从一批挑一张精修用 <code>LatentFromBatch</code>。</p>
+              <h3 class="subsection-title">工作流组织</h3>
+              <ul class="text-sm" style="line-height:1.9">
+                <li><strong>Group 分组</strong>:框选节点 → Add Group,命名配色(Base / Hires / FaceFix),搬动带走全部内部节点。</li>
+                <li><strong>rgthree Fast Groups Muter</strong>:一个节点列出所有 group 开关。调 base 时关掉 Hires/FaceFix 区块只跑 base,极大提速迭代。</li>
+                <li><strong>保存与分享</strong>:<code>SaveImage</code> 默认把完整 workflow 写进 PNG 元数据,<strong>把这张 PNG 拖回画布即还原整个节点图</strong>。注意转 JPG / 经社交平台压缩会丢元数据。</li>
+                <li><strong>API 格式导出</strong>:开 Dev Mode 后菜单出现 Export (API),用于 <code>/prompt</code> 接口编程调用(不能拖回画布编辑)。</li>
+              </ul>
+            </section>
+
+            <!-- wildcards -->
+            <section id="wildcards" class="reveal">
+              <h2 class="section-title">五、Wildcards / 动态提示</h2>
+              <p>Impact Pack 的 <code>ImpactWildcardProcessor</code> 支持两类语法,批量生成多样化角色最省事:</p>
+              <div class="code-block">
+                <div class="cb-head"><span>动态提示 + wildcards</span><button class="copy-btn">复制</button></div>
+                <pre><code>{a|b|c}        随机选一个,可嵌套 {a|{d|e}|c}
+{5::red|4::green|black}   带权重(双冒号,按总和归一化)
+{2$$a|b|c}     从中取 2 个
+__name__       从 custom_wildcards/name.txt 随机取一行,支持子目录 __obj/person__</code></pre>
+              </div>
+              <p class="text-sm muted">底部 <code>mode</code> 选 <strong>Populate</strong>(每次排队重新抽)或 <strong>Fixed</strong>(固定,利于复现)。配 batch count=10 一次出 10 张不同发型/服装/表情的图。自定义词表放 <code>custom_wildcards</code>(别动 <code>wildcards</code>,避免更新冲突)。</p>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#checklist">一、画质自检清单</a>
+              <a href="#troubleshoot">二、排错速查表</a>
+              <a href="#repro">三、可复现实验</a>
+              <a href="#organize">四、批量与组织</a>
+              <a href="#wildcards">五、Wildcards</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 技巧与排错速查 · 完结</span>
+          <span class="muted">基于 ComfyUI 公开文档与社区实践整理 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

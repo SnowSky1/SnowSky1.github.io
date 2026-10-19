@@ -1,0 +1,212 @@
+[
+  {
+    "id": "A01",
+    "title": "普通文本问答，不需要工具",
+    "source_refs": [
+      "D03",
+      "D04",
+      "D06",
+      "D08"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A02",
+    "title": "需要读取文件或搜索代码",
+    "source_refs": [
+      "D07",
+      "D09",
+      "D10",
+      "D12"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A03",
+    "title": "修改代码 → 验证 → 失败修复 → 交付",
+    "source_refs": [
+      "D19",
+      "D28"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A04",
+    "title": "长命令与后台进程",
+    "source_refs": [
+      "D17"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A05",
+    "title": "工具需要审批：接受、拒绝或取消",
+    "source_refs": [
+      "D11",
+      "D20",
+      "D21"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A06",
+    "title": "缺少信息，需要向用户提问",
+    "source_refs": [
+      "D22"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A07",
+    "title": "运行中追加指令：Steer",
+    "source_refs": [
+      "D02",
+      "D06"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A08",
+    "title": "将消息排队，等当前任务结束再执行",
+    "source_refs": [
+      "D27"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A09",
+    "title": "上下文过长，需要压缩或新窗口",
+    "source_refs": [
+      "D04",
+      "D24",
+      "D26"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A10",
+    "title": "模型流断线、连接失败与重试",
+    "source_refs": [
+      "D14",
+      "D38"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A11",
+    "title": "用户中断任务",
+    "source_refs": [
+      "D09",
+      "D39"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A12",
+    "title": "调用 MCP 工具",
+    "source_refs": [
+      "D15"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A13",
+    "title": "调用客户端提供的 Dynamic Tool",
+    "source_refs": [
+      "D14",
+      "D16"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A14",
+    "title": "Skills 与 Hooks 注入额外上下文",
+    "source_refs": [
+      "D04",
+      "D10",
+      "D18"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A15",
+    "title": "多 Agent 协作",
+    "source_refs": [
+      "D40",
+      "D41",
+      "D42",
+      "D50",
+      "D51"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A16",
+    "title": "断开前端、恢复会话、fork 与进程重启",
+    "source_refs": [
+      "D25",
+      "D37",
+      "D43"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A17",
+    "title": "长期 Goal：一个 turn 完成后继续工作",
+    "source_refs": [
+      "D29",
+      "D30"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A18",
+    "title": "记忆在后台生成，后续任务读取",
+    "source_refs": [
+      "D31",
+      "D32",
+      "D33"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A19",
+    "title": "图片、独立工具输出与外部资料输入",
+    "source_refs": [
+      "D01",
+      "D04",
+      "D05",
+      "D44"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A20",
+    "title": "工具延迟发现与 Code Mode",
+    "source_refs": [
+      "D36",
+      "D45"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A21",
+    "title": "Plan、Review 与普通执行模式",
+    "source_refs": [
+      "D02",
+      "D06",
+      "D28",
+      "D52"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  },
+  {
+    "id": "A22",
+    "title": "本地与远端执行环境",
+    "source_refs": [
+      "D01",
+      "D19"
+    ],
+    "report": "2026-10-11_codex-end-to-end-dataflow.md"
+  }
+]

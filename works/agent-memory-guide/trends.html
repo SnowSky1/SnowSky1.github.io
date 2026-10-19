@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>趋势 · 论文 · 术语 · AI Agent 记忆系统全景指南</title>
+  <meta name="description" content="2025–2026 Agent 记忆六大趋势(智能体化主动管理、睡眠期计算、图记忆、仿生遗忘、记忆安全、权重内记忆)、评测基准(LOCOMO/LongMemEval)、必读论文(MemGPT/Generative Agents/A-MEM)、工程师 FAQ、术语表与数据来源。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='73' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('mem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <section class="reveal" style="margin-bottom:8px">
+          <span class="eyebrow"><span class="dot"></span>趋势 · 论文 · 术语</span>
+          <h1 class="page-title">站到<span style="color:var(--system-blue)">前沿</span>:接下来会怎么走</h1>
+          <p class="page-sub" style="max-width:70ch;">把横评之外的"上下文"补齐——领域正往哪走、用什么尺子量、哪些论文是源头、工程师最常问什么、关键术语怎么对齐。</p>
+        </section>
+
+        <div class="with-toc">
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#trends">六大趋势</a>
+              <a href="#benchmarks">评测基准</a>
+              <a href="#papers">必读论文</a>
+              <a href="#faq">工程师 FAQ</a>
+              <a href="#glossary">术语表</a>
+              <a href="#sources">数据来源</a>
+            </nav>
+          </aside>
+
+          <div class="space-y-8">
+
+            <!-- 趋势 -->
+            <section class="reveal">
+              <h2 class="section-title" id="trends">2025–2026 六大趋势</h2>
+              <p class="lead">记忆正从"存储层"升级为"会思考、会遗忘、会自我进化的子系统"。</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-blue)" data-i="brain"></span><div class="card-title mb-0">① 从被动检索到"智能体化"主动管理</div></div><p class="card-desc">记忆不再只是 read/write 存储层,而由 LLM(乃至强化学习)主动决定记什么、何时合并/更新/删除。Memory-R1、DeltaMem 用 RL 训练"记忆管理策略",A-MEM 让记忆自演化,Mem0 让 LLM 自主决策 ADD/UPDATE/DELETE/NOOP。</p></div>
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-indigo)" data-i="moon"></span><div class="card-title mb-0">② 睡眠期 / 离线记忆巩固成为新算力维度</div></div><p class="card-desc">把记忆重写、压缩、提炼挪到 Agent 空闲时异步进行(Letta sleep-time compute、Honcho 的 Dreaming Agent、Cognee memify),既提升响应速度又改善记忆质量,呼应人脑睡眠固化记忆的机制。</p></div>
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-purple)" data-i="network"></span><div class="card-title mb-0">③ 图记忆 / 知识图谱记忆走向主流</div></div><p class="card-desc">为支撑多跳关系推理,向量检索之外越来越多采用图结构(Graphiti、Cognee、HippoRAG、Mem0g)。生产系统趋向"向量管语义相似 + 图管关系推理"的混合栈;微软基准上 GraphRAG 多跳达 86% vs 向量 32%。</p></div>
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-orange)" data-i="refresh"></span><div class="card-title mb-0">④ 仿生遗忘与显著性驱动的记忆治理</div></div><p class="card-desc">"记住一切"被证明不可持续(噪声 + 平方级成本)。艾宾浩斯遗忘曲线、TTL、显著性阈值剪枝(MemoryBank 每小时 0.995 衰减、FadeMem、Supermemory 的 forgetAfter)成为标配,主动遗忘被视为提升长期表现的手段。</p></div>
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-red)" data-i="shield"></span><div class="card-title mb-0">⑤ 记忆安全、隐私与治理浮出水面</div></div><p class="card-desc">长期记忆带来新攻击面:记忆投毒/污染(silent memory pollution)、跨用户信息泄露、可控遗忘与合规。出现 SSGM 治理框架、"记忆主权"(mnemonic sovereignty)等安全综述,以及存储前剥离密钥、多租户隔离等隐私感知设计。</p></div>
+                <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-pink)" data-i="sparkles"></span><div class="card-title mb-0">⑥ 走向权重内 / 参数化记忆与自我进化</div></div><p class="card-desc">前沿尝试把稳定的外部记忆内化进模型权重或潜空间(MemGen 生成式潜记忆、self-evolving agents),让 Agent 真正"学会"而非每次外查,是"外部记忆"与"参数化知识"融合的长期方向。</p></div>
+              </div>
+            </section>
+
+            <!-- 基准 -->
+            <section class="reveal">
+              <h2 class="section-title" id="benchmarks">评测基准</h2>
+              <p class="lead">衡量"记得准不准、能不能随时间更新"的几把常用尺子。</p>
+              <div class="callout warn mt-2"><span class="co-icon" data-i="flask"></span><div class="co-body"><strong>看分数前先看方法学</strong><p>各项目自报的 LOCOMO / LongMemEval 成绩<strong>几乎都是厂商自测</strong>:Zep 曾公开质疑 Mem0 的 LOCOMO 方法学,Mem0 第三方独立复现 J 分数仅约 58–66%(官方 91+)。且 LOCOMO 对话仅约 1.6–2.6 万 token,落在现代上下文窗口内,并未真正压测超长期记忆。用自己的数据复测,胜过照搬排行榜。</p></div></div>
+              <div class="grid grid-2 mt-4">
+                <div class="card hover reveal"><div class="flex items-center justify-between mb-1"><div class="card-title mb-0">LOCOMO</div><span class="tag blue">ACL 2024</span></div><p class="card-desc">超长期多会话对话记忆基准。基于人物画像+事件图谱生成,含 10 段对话、平均约 600 轮、最多 32 个会话、约 1540 题,覆盖单跳/多跳/时间推理/开放域四类召回。领域最常用对照基准。</p><a class="fc-foot" href="https://snap-research.github.io/locomo/" target="_blank" rel="noopener noreferrer">主页 <span class="arrow" data-i="arrow"></span></a></div>
+                <div class="card hover reveal"><div class="flex items-center justify-between mb-1"><div class="card-title mb-0">LongMemEval</div><span class="tag green">ICLR 2025</span></div><p class="card-desc">长期交互记忆基准。500 道问题嵌入可任意拉长的聊天历史,考察信息抽取、多会话推理、时间推理、知识更新、拒答五大能力。商用助手持续交互中准确率掉约 30%,挑战性强。</p><a class="fc-foot" href="https://arxiv.org/abs/2410.10813" target="_blank" rel="noopener noreferrer">arXiv <span class="arrow" data-i="arrow"></span></a></div>
+                <div class="card hover reveal"><div class="flex items-center justify-between mb-1"><div class="card-title mb-0">LongMemEval-V2</div><span class="tag purple">2026</span></div><p class="card-desc">LongMemEval 升级版,目标是评估记忆系统能否成长为"有经验的同事"级长期协作伙伴,进一步加长历史跨度、强化知识更新与跨会话长程依赖的考察。</p><a class="fc-foot" href="https://arxiv.org/abs/2605.12493" target="_blank" rel="noopener noreferrer">arXiv <span class="arrow" data-i="arrow"></span></a></div>
+                <div class="card hover reveal"><div class="flex items-center justify-between mb-1"><div class="card-title mb-0">EvolMem</div><span class="tag orange">2026</span></div><p class="card-desc">面向多会话对话记忆的"认知驱动"基准,围绕记忆随时间演化(更新、冲突、巩固)设计任务,补足前代基准对"记忆动态变化"考察不足的短板。</p><a class="fc-foot" href="https://arxiv.org/abs/2601.03543" target="_blank" rel="noopener noreferrer">arXiv <span class="arrow" data-i="arrow"></span></a></div>
+              </div>
+            </section>
+
+            <!-- 论文 -->
+            <section class="reveal">
+              <h2 class="section-title" id="papers">必读论文</h2>
+              <p class="lead">从奠基工作到延伸阅读,顺着读就能建立这个领域的脉络。</p>
+              <div class="card card-pad-lg reveal mt-4">
+                <div class="row-list">
+                  <a class="row-item" href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-pink)" data-i="users"></div><div class="ri-main"><div class="ri-name">Generative Agents: Interactive Simulacra of Human Behavior</div><div class="ri-sub">Park 等(斯坦福)。25 个生成式 agent 的小镇模拟,奠定"记忆流 + 检索(相关/最近/显著)+ 反思 + 规划"经典架构,几乎所有后续工作的源头。</div></div><div class="ri-end"><span class="tag">2023</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-indigo)" data-i="cpu"></div><div class="ri-main"><div class="ri-name">MemGPT: Towards LLMs as Operating Systems</div><div class="ri-sub">Packer 等(UC Berkeley)。把 LLM 类比操作系统,用虚拟内存分页在有限上下文与外部存储间换页,营造"无限上下文"。催生 Letta,是"记忆即 OS"奠基作。</div></div><div class="ri-end"><span class="tag">2023</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2404.13501" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-blue)" data-i="book"></div><div class="ri-main"><div class="ri-name">A Survey on the Memory Mechanism of LLM based Agents</div><div class="ri-sub">Zhang 等(人大 + 华为诺亚)。最早系统梳理 agent 记忆机制的综述(后收 ACM TOIS),给出记忆来源/形式/操作的统一框架,入门权威。</div></div><div class="ri-end"><span class="tag">2024</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2405.14831" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-purple)" data-i="network"></div><div class="ri-main"><div class="ri-name">HippoRAG: Neurobiologically Inspired Long-Term Memory</div><div class="ri-sub">Gutiérrez 等(OSU,NeurIPS 2024)。受海马体索引理论启发,用知识图谱 + 个性化 PageRank 实现单步多跳检索,图记忆/类脑记忆代表作。</div></div><div class="ri-end"><span class="tag">2024</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2502.12110" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-green)" data-i="git"></div><div class="ri-main"><div class="ri-name">A-MEM: Agentic Memory for LLM Agents</div><div class="ri-sub">Xu 等。借鉴卡片盒笔记法构建可自演化的互联记忆网络(原子笔记 + 动态链接),并大幅降本(约 1.2–2.5k token vs MemGPT 约 16.9k)。</div></div><div class="ri-end"><span class="tag">2025</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2504.13171" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-indigo)" data-i="moon"></div><div class="ri-main"><div class="ri-name">Sleep-time Compute: Beyond Inference Scaling at Test-time</div><div class="ri-sub">Letta(MemGPT 团队)。提出空闲时异步预处理上下文、重写记忆,把算力从推理时移到"睡眠时",开启离线记忆巩固新方向。</div></div><div class="ri-end"><span class="tag">2025</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-blue)" data-i="database"></div><div class="ri-main"><div class="ri-name">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</div><div class="ri-sub">以"抽取-巩固-检索"为核心的可扩展记忆架构,含图变体 Mem0g。LOCOMO 上相对 OpenAI 记忆约 +26%,落地最广的开源生产级记忆系统之一。</div></div><div class="ri-end"><span class="tag">2025</span></div></a>
+                  <a class="row-item" href="https://arxiv.org/abs/2512.13564" target="_blank" rel="noopener noreferrer"><div class="ri-icon" style="color:var(--system-orange)" data-i="trending"></div><div class="ri-main"><div class="ri-name">Memory in the Age of AI Agents: A Survey</div><div class="ri-sub">2025 年底最新综述,梳理领域碎片化现状,聚焦情景→语义巩固路径、向权重内迁移、多 agent 记忆治理等前沿,配套持续更新的论文清单。</div></div><div class="ri-end"><span class="tag">2025</span></div></a>
+                </div>
+              </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="reveal">
+              <h2 class="section-title" id="faq">工程师 FAQ</h2>
+              <p class="lead">选型与落地时,真正该问的几个问题。</p>
+              <div class="space-y-4 mt-4">
+                <div class="card reveal"><div class="card-title" style="font-size:16px">Agent 记忆和 RAG 是一回事吗?</div><p class="card-desc" style="font-size:14px">不是。RAG 是无状态的:每次查询独立、按需检索外部文档、不携带历史。Agent 记忆是有状态的:跨会话累积、追踪实体/关系/状态变化、随经验演化。生产系统通常二者并用——RAG 管文档知识,记忆管会话与用户上下文。Supermemory、Cognee 正是把两者在单次混合检索里融合。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">这些项目自报的 LOCOMO 跑分能信吗?</div><p class="card-desc" style="font-size:14px">谨慎对待。几乎全部为厂商自测:Zep 曾公开质疑 Mem0 的 LOCOMO 方法学,Mem0 第三方独立复现 J 分数仅约 58–66%(官方 91+);ByteRover/Memori/memU/Honcho 等高分也缺独立复现。且 LOCOMO 对话仅约 1.6–2.6 万 token,落在现代上下文窗口内。看排名不如看方法学,并用自己的数据复测。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">该选向量记忆还是图记忆?</div><p class="card-desc" style="font-size:14px">看任务。多跳关系推理图记忆强(微软企业基准 GraphRAG 86% vs 向量 32%),但单跳事实检索向量反而更好(GraphRAG 在 Natural Questions 落后约 13%)。生产趋势是混合:向量管语义相似、图管关系推理(Graphiti、Cognee、Mem0g);但图库要自建运维,成本更高。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">记得越多越好吗?</div><p class="card-desc" style="font-size:14px">不是。"记住一切"会带来检索噪声和平方级注意力成本;Generative Agents 的消融显示去掉反思后,agent 在 48 模拟小时内就退化成重复、无连贯规划的反应。艾宾浩斯衰减、TTL、显著性阈值剪枝等主动遗忘,被证明是提升而非损害长期表现的手段。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">记忆系统的主要成本藏在哪?</div><p class="card-desc" style="font-size:14px">在抽取/巩固端的 LLM 调用。多数系统每次写入都要调 LLM 做抽取、去重、冲突消解,带来额外延迟与成本,部分抵消检索端的 token 节省。Memori/Memobase 用固定调用次数或 buffer 批处理摊薄成本,Letta/Honcho 把重推理挪到后台。评估时要算"写入成本 + 检索成本"的总账。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">自托管还是用托管云?</div><p class="card-desc" style="font-size:14px">看数据主权与运维能力。Mem0/Supermemory 提供极低门槛托管;Letta/Honcho/Cognee 自托管要 Postgres+(Redis/图库),运维更重;Memori/Memvid/agentmemory 走本地优先或单文件,适合隐私敏感与离线。警惕:多家(Supermemory、Mem0、Letta)最完整能力与规模化运维偏向其闭源托管平台,自托管/本地嵌入版能力未必一致。</p></div>
+              </div>
+            </section>
+
+            <!-- 术语表 -->
+            <section class="reveal">
+              <h2 class="section-title" id="glossary">术语表</h2>
+              <p class="lead">看文档不卡壳的最小词汇集。</p>
+              <div class="card card-pad-lg reveal mt-4">
+                <div class="gloss">
+                  <div class="g"><div class="gt">工作记忆 <span class="en">Working Memory</span></div><div class="gd">上下文窗口里的草稿区,是模型唯一能直接推理其上的记忆,容量受窗口限制,会话结束即丢失。</div></div>
+                  <div class="g"><div class="gt">长期记忆 <span class="en">Long-term Memory</span></div><div class="gd">跨会话持久保存的外部记忆(向量/图/SQL/文件),不直接进上下文,需经检索调入工作记忆。</div></div>
+                  <div class="g"><div class="gt">情景记忆 <span class="en">Episodic</span></div><div class="gd">带时间、场景、上下文的具体经历记忆,是最原始的经验流,语义与程序记忆从它抽象巩固而来。</div></div>
+                  <div class="g"><div class="gt">语义记忆 <span class="en">Semantic</span></div><div class="gd">去情景化、抽象出来的稳定事实与知识(用户偏好、世界事实),个人助理类 agent 最依赖。</div></div>
+                  <div class="g"><div class="gt">程序性记忆 <span class="en">Procedural</span></div><div class="gd">"怎么做"的可复用技能与流程(代码套路、工具调用、可执行计划),编码类 agent 严重依赖。</div></div>
+                  <div class="g"><div class="gt">记忆抽取 <span class="en">Extraction</span></div><div class="gd">从原始对话/交互流识别并提炼出值得记的信息,写成结构化记忆条目,是写入管线第一步。</div></div>
+                  <div class="g"><div class="gt">记忆巩固 <span class="en">Consolidation</span></div><div class="gd">把零散情景抽象、合并、升级为稳定语义/程序记忆,含去重、冲突消解、更新过时事实。</div></div>
+                  <div class="g"><div class="gt">反思 <span class="en">Reflection</span></div><div class="gd">agent 周期性回看近期情景,综合成更高层洞见再写回记忆;Generative Agents 首创,是从记忆走向智慧的桥。</div></div>
+                  <div class="g"><div class="gt">双时间模型 <span class="en">Bi-temporal</span></div><div class="gd">同时记录事实"现实何时成立/失效"与"系统何时获知/取代",矛盾事实失效而非删除,支持时间旅行查询。</div></div>
+                  <div class="g"><div class="gt">睡眠期计算 <span class="en">Sleep-time Compute</span></div><div class="gd">Letta 提出:在 agent 空闲时异步重写、压缩、巩固记忆,把算力从推理时挪到停机时,推移算力-准确率前沿。</div></div>
+                  <div class="g"><div class="gt">记忆即操作系统 <span class="en">Memory as OS</span></div><div class="gd">MemGPT 范式:借 OS 虚拟内存分页,把上下文当主存、外部存储当磁盘,由 LLM 自主换页,营造"无限上下文"。</div></div>
+                  <div class="g"><div class="gt">显著性 <span class="en">Salience</span></div><div class="gd">衡量一条记忆"有多出人意料/重要"的分数,与最近性、相关性共同决定检索优先级与遗忘剪枝。</div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 数据来源 -->
+            <section class="reveal">
+              <h2 class="section-title" id="sources">数据来源</h2>
+              <p class="lead">本指南由一次深度网络检索 + 多源校验生成,主要依据如下;星标为研究当时 GitHub API 取值,会随时间变化。</p>
+              <div class="card card-pad-lg reveal mt-4">
+                <div class="src-list">
+                  <a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">github.com/mem0ai/mem0</a>
+                  <a href="https://github.com/getzep/graphiti" target="_blank" rel="noopener noreferrer">github.com/getzep/graphiti</a>
+                  <a href="https://github.com/letta-ai/letta" target="_blank" rel="noopener noreferrer">github.com/letta-ai/letta</a>
+                  <a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener noreferrer">github.com/topoteretes/cognee</a>
+                  <a href="https://github.com/MemTensor/MemOS" target="_blank" rel="noopener noreferrer">github.com/MemTensor/MemOS</a>
+                  <a href="https://github.com/agentscope-ai/ReMe" target="_blank" rel="noopener noreferrer">github.com/agentscope-ai/ReMe</a>
+                  <a href="https://snap-research.github.io/locomo/" target="_blank" rel="noopener noreferrer">LOCOMO 基准主页</a>
+                  <a href="https://blog.getzep.com/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/" target="_blank" rel="noopener noreferrer">Zep:对 Mem0 跑分方法学的质疑</a>
+                  <a href="https://mem0.ai/blog/state-of-ai-agent-memory-2026" target="_blank" rel="noopener noreferrer">Mem0:2026 Agent 记忆现状</a>
+                  <a href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer">arXiv 2304.03442 · Generative Agents</a>
+                  <a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer">arXiv 2310.08560 · MemGPT</a>
+                  <a href="https://arxiv.org/abs/2502.12110" target="_blank" rel="noopener noreferrer">arXiv 2502.12110 · A-MEM</a>
+                  <a href="https://arxiv.org/abs/2504.13171" target="_blank" rel="noopener noreferrer">arXiv 2504.13171 · Sleep-time Compute</a>
+                  <a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener noreferrer">arXiv 2504.19413 · Mem0</a>
+                  <a href="https://arxiv.org/abs/2512.13564" target="_blank" rel="noopener noreferrer">arXiv 2512.13564 · Memory in the Age of AI Agents</a>
+                  <a href="https://github.com/topoteretes/awesome-ai-memory" target="_blank" rel="noopener noreferrer">awesome-ai-memory(清单仓)</a>
+                  <a href="https://github.com/IAAR-Shanghai/Awesome-AI-Memory" target="_blank" rel="noopener noreferrer">Awesome-AI-Memory(清单仓)</a>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>AI Agent 记忆系统 · 全景指南</span>
+          <span class="muted">趋势/论文/基准取自公开来源 · 历史内容快照：2026-06-29；仓库元信息：2026-10-14</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.memIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

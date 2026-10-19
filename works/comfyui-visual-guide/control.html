@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ControlNet / LoRA / IPAdapter · 精确控制 — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 精确控制三件套:ControlNet(类型/预处理器/strength/start-end/多重/Union)、LoRA(strength_model/clip/串联/架构铁律)、IPAdapter(weight_type/FaceID/CLIP Vision 匹配),含完整配方。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>控制画质 · 精确控制</span>
+          <h1 class="page-title">ControlNet / LoRA / IPAdapter</h1>
+          <p class="page-sub">提示词只能"大概描述"。要<strong>精确</strong>锁定构图、姿势、风格、角色一致性,靠这三件互补的工具——把出图从"抽卡"变成"指挥"。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 概览 -->
+            <section id="overview" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、三件套定位</h2>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>工具</th><th>作用对象</th><th>解决</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag indigo">ControlNet</span></td><td>给采样注入结构约束(作用在 conditioning 上)</td><td>构图、姿势、轮廓、深度</td></tr>
+                  <tr><td><span class="tag purple">LoRA</span></td><td>微调 MODEL 与 CLIP(权重补丁)</td><td>风格、角色、概念、加速</td></tr>
+                  <tr><td><span class="tag blue">IPAdapter</span></td><td>用图片注入 cross-attention</td><td>图片当提示、风格迁移、人脸一致性</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">三者可叠加:<code>Load Checkpoint → LoraLoader → IPAdapter → KSampler</code>,负向里再写 <code>embedding:easynegative</code>。</p>
+            </section>
+
+            <!-- ControlNet -->
+            <section id="controlnet" class="reveal">
+              <h2 class="section-title">二、ControlNet</h2>
+              <p>ControlNet 把一张<strong>控制图</strong>(canny/depth/openpose 等)注入采样每一步,让构图服从控制图。最小工作流是三件套串联:</p>
+              <div class="flow mt-4">
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-blue)"></div><div class="nc-name">预处理器</div><div class="nc-sub">原图 → 控制图</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-teal)"></div><div class="nc-name">Load ControlNet</div><div class="nc-sub">CONTROL_NET</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-orange)"></div><div class="nc-name">Apply ControlNet</div><div class="nc-sub">注入 conditioning</div></div>
+                <div class="flow-arrow" data-i="chevron"></div>
+                <div class="node-chip"><div class="nc-top" style="background:var(--system-pink)"></div><div class="nc-name">KSampler</div><div class="nc-sub">出图</div></div>
+              </div>
+              <div class="callout danger mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>新手第一坑</strong><p>Apply ControlNet <strong>不会</strong>帮你把原图转成 depthmap/canny。你必须先用<strong>预处理器</strong>处理。直接喂原图几乎无效。预处理器来自自定义节点 <code>comfyui_controlnet_aux</code>(Manager 搜 "controlnet aux")。</p></div></div>
+
+              <h3 class="subsection-title">类型与预处理器配对(铁律:必须配对)</h3>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>类型</th><th>预处理器</th><th>用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>canny</code></td><td>Canny Edge</td><td>硬边缘锁定整体轮廓,最稳最常用</td></tr>
+                  <tr><td><code>depth</code></td><td>Depth Anything V2 / MiDaS</td><td>控制远近、空间层次</td></tr>
+                  <tr><td><code>openpose</code></td><td>DWPose / OpenPose</td><td>控制人物骨架(含手、脸)</td></tr>
+                  <tr><td><code>lineart</code></td><td>Realistic / Anime Lineart</td><td>线稿上色,anime 专为二次元</td></tr>
+                  <tr><td><code>softedge</code></td><td>HED / PiDiNet / TEED</td><td>软边缘,比 canny 柔和保质感</td></tr>
+                  <tr><td><code>scribble</code></td><td>Scribble / Fake Scribble</td><td>潦草涂鸦变成图,约束最宽松</td></tr>
+                  <tr><td><code>tile</code></td><td>(无需预处理,直接用原图)</td><td>放大补细节、保持大结构</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted"><code>AIO Aux Preprocessor</code> 万能节点把(除 Inpaint 外)所有预处理器整进一个下拉,适合快速试,但不暴露各自阈值(如 Canny 的 low/high)。</p>
+
+              <h3 class="subsection-title">关键参数:strength 与 start/end percent</h3>
+              <div class="grid grid-2">
+                <div class="card reveal">
+                  <div class="card-title mb-2"><code>strength</code>(默认 1.0,实用 0.5–1.5)</div>
+                  <div class="param-line"><span class="pk">1.0</span><span class="pv">强约束,严格贴合</span></div>
+                  <div class="param-line"><span class="pk">0.4–0.7</span><span class="pv">中等,给创作余地</span></div>
+                  <div class="param-line"><span class="pk">&gt;1.5</span><span class="pv">过约束,僵硬/伪影</span></div>
+                  <p class="text-sm muted mt-2">人像/姿势容忍高 strength;毛发/树叶等高细节图反而要略降,否则细节被"焊死"。</p>
+                </div>
+                <div class="card reveal">
+                  <div class="card-title mb-2"><code>start/end percent</code>(构图↔自由度旋钮)</div>
+                  <div class="param-line"><span class="pk">0.0–1.0</span><span class="pv">全程生效(默认)</span></div>
+                  <div class="param-line"><span class="pk">0.0–0.5</span><span class="pv">只管前半程定构图</span></div>
+                  <div class="param-line"><span class="pk">end=0.8</span><span class="pv">前 80% 遵循,后 20% 自然收尾</span></div>
+                  <p class="text-sm muted mt-2"><code>end_percent=0.8</code> 通常更干净、避免控制图边缘的"描边感"。</p>
+                </div>
+              </div>
+
+              <h3 class="subsection-title">多重叠加 & Union</h3>
+              <p class="text-sm">多个 ControlNet <strong>链式串联</strong>(前一个 Apply 的 positive/negative 接到下一个),各带自己的 control_net/image/strength。<strong>叠加时给每路降权</strong>(各 0.5–0.7),否则强约束打架、过曝。SDXL 的 <code>ControlNet Union/ProMax</code> 一个模型支持 10+ 种控制,需在 Loader 后加 <code>SetUnionControlNetType</code> 选模式。Flux Union 有标签错位坑(想用 depth 要选标着 "hed/pidi/scribble/ted" 的项)。</p>
+            </section>
+
+            <!-- LoRA -->
+            <section id="lora" class="reveal">
+              <h2 class="section-title">三、LoRA</h2>
+              <p><code>LoraLoader</code> 串接在 Load Checkpoint 与 KSampler/CLIPTextEncode 之间,把 MODEL/CLIP 改从 LoraLoader 出来。ComfyUI 把强度<strong>拆成两个</strong>:</p>
+              <div class="grid grid-2 mt-2">
+                <div class="card reveal"><div class="card-title mb-1"><code>strength_model</code></div><p class="card-desc">对 UNet/画面的影响。画风太脏/过拟合时<strong>先单独降这个</strong>到 0.6–0.8。</p></div>
+                <div class="card reveal"><div class="card-title mb-1"><code>strength_clip</code></div><p class="card-desc">对文本编码器的影响。通常保持 1.0,保留触发词的语义响应。</p></div>
+              </div>
+              <p class="text-sm muted mt-2">常用区间 0.6–1.0(角色 LoRA 接近 1.0,风格 LoRA 0.7–0.9)。多个 LoRA 链式串联,各降到 0.5–0.7。</p>
+              <div class="callout danger mt-2"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>两条铁律</strong><p>① ComfyUI 原生<strong>不支持</strong> <code>&lt;lora:name:weight&gt;</code> 标签语法,写在提示词里完全无效——必须用 LoraLoader 节点。② LoRA <strong>必须匹配架构</strong>:SD1.5 LoRA 不能用于 SDXL,否则报 <code>shapes cannot be multiplied</code>。触发词也要手动写进正向提示。</p></div></div>
+              <p class="text-sm">加速 LoRA(LCM/Turbo):用 LoraLoader 加载(strength 1.0),KSampler 配 <code>lcm</code>+<code>sgm_uniform</code>、cfg 1–2、steps 4–8,可选加 <code>ModelSamplingDiscrete</code>(lcm)。</p>
+            </section>
+
+            <!-- IPAdapter -->
+            <section id="ipadapter" class="reveal">
+              <h2 class="section-title">四、IPAdapter(图片当提示)</h2>
+              <p>IPAdapter 用<strong>参考图</strong>当 image prompt:先用 CLIP Vision 编码,再注入 UNet 的 cross-attention。三大用途:复刻主体、风格迁移、人脸一致性。新手用 <code>IPAdapter Unified Loader</code>(按预设自动匹配模型),进阶用 <code>IPAdapter Advanced</code>。</p>
+              <div class="table-wrap mt-2">
+                <table class="t"><thead><tr><th>weight_type</th><th>效果</th></tr></thead>
+                <tbody>
+                  <tr><td><code>linear</code>(默认)</td><td>均匀施加,image prompt 用 0.7–1.0</td></tr>
+                  <tr><td><code>style transfer (SDXL)</code></td><td>只迁移风格,几乎不带内容/构图(SDXL 专属)</td></tr>
+                  <tr><td><code>composition (SDXL)</code></td><td>只迁移构图/布局(SDXL 专属)</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout warn mt-2"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>CLIP Vision 配错是最大坑</strong><p>配错会出垃圾图但不一定报错。规则:所有 SD1.5 + 所有 <strong>vit-h</strong> 结尾模型 → 用 <code>CLIP-ViT-H</code>;<strong>vit-G/bigG</strong> 及"裸名" SDXL(<code>ip-adapter_sdxl.safetensors</code>)→ 用 <code>CLIP-ViT-bigG</code>。CLIP Vision 放 <code>models/clip_vision/</code>,ipadapter 放 <code>models/ipadapter/</code>。Unified Loader 能大幅减少配错。</p></div></div>
+
+              <h3 class="subsection-title">人脸一致性:FaceID vs InstantID</h3>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th></th><th>IPAdapter FaceID</th><th>InstantID</th></tr></thead>
+                <tbody>
+                  <tr><td>形态</td><td>ipadapter + 配对 FaceID LoRA</td><td>IPAdapter + ControlNet 关键点</td></tr>
+                  <tr><td>相似度</td><td>高</td><td>综合最高(多图/表情/光照更稳)</td></tr>
+                  <tr><td>消耗</td><td>较低</td><td>最高(额外跑 ControlNet)</td></tr>
+                  <tr><td>用途</td><td>同角色系列图</td><td>高保真换脸、单图建角色</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">两者都基于 InsightFace。FaceID 的配对 LoRA 必须放进 <code>models/loras/</code>,漏掉会明显掉相似度。</p>
+            </section>
+
+            <!-- 配方 -->
+            <section id="recipes" class="reveal">
+              <h2 class="section-title">五、两个完整配方</h2>
+
+              <h3 class="subsection-title">OpenPose 控姿势(照搬骨架)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>SD1.5 / SDXL · 用参考姿势生成新角色</span><button class="copy-btn">复制</button></div>
+                <pre><code>1. Load Image(参考姿势照) → DWPose Estimator(detect_body/hand/face)→ 骨架图
+2. Load ControlNet:SD1.5 用 control_v11p_sd15_openpose
+   SDXL 用 OpenPoseXL2 或 Union(后接 SetUnionControlNetType 选 pose)
+3. Apply ControlNet:positive/negative 接两个 CLIP Text Encode,
+   image 接骨架图;strength=1.0, start=0.0, end=1.0(姿势全程锁死)
+4. EmptyLatent:SD1.5 512×768 / SDXL 832×1216
+5. KSampler:steps 25, cfg 7, dpmpp_2m + karras, denoise 1.0
+→ VAE Decode → Save Image
+僵硬?把 end_percent 降到 0.85 让收尾自然。叠 depth(strength 0.5)同时锁空间。</code></pre>
+              </div>
+
+              <h3 class="subsection-title">IPAdapter 风格迁移(只取风格不取内容)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>SDXL · 把参考图的风格迁到新画面</span><button class="copy-btn">复制</button></div>
+                <pre><code>模型:clip_vision/ = CLIP-ViT-H-14;ipadapter/ = ip-adapter-plus_sdxl_vit-h
+1. IPAdapter Unified Loader(preset = PLUS)→ IPADAPTER
+2. IPAdapter Advanced:
+   weight = 1.0
+   weight_type = style transfer (SDXL)   ← 只取风格
+   combine_embeds = concat,start_at = 0.0, end_at = 1.0
+   model 接 Checkpoint,image 接 Load Image(参考风格图)
+3. 正向 CLIP Text Encode 正常写新内容(风格由 IPAdapter 提供)
+4. KSampler:dpmpp_2m / karras / steps 28 / cfg 6.0
+→ VAE Decode → Save Image
+风格太弱 weight 提到 1.1–1.2;盖过文字就降到 0.7–0.8 或 start_at 提到 0.2。</code></pre>
+              </div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#overview">一、三件套定位</a>
+              <a href="#controlnet">二、ControlNet</a>
+              <a href="#lora">三、LoRA</a>
+              <a href="#ipadapter">四、IPAdapter</a>
+              <a href="#recipes">五、完整配方</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 精确控制</span>
+          <span class="muted">部分 strength 数值为社区经验值 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+flowchart LR
+    S["运行时事实"] --> H["模型上下文"]
+    S --> E["客户端事件"]
+    S --> L["LiveThread"]
+    L --> TS["ThreadStore"]
+    TS --> J["本地 JSONL 历史"]
+    TS --> D["SQLite 元数据"]
+    J --> RE["恢复 / 重放"]
+    RE --> H

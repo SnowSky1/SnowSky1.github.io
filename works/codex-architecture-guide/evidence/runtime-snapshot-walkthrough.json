@@ -1,0 +1,206 @@
+{
+  "evidence_kind": "Repository-committed, formatted mock-SSE test snapshot",
+  "not_a_new_test_run": true,
+  "not_raw_wire_payload": true,
+  "display_semantics": "Shared history prefixes may be omitted; known instruction segments and IDs are normalized.",
+  "snapshot_path": "codex-rs/core/tests/suite/snapshots/all__suite__scenarios__incremental_tools_resume__legacy_resume_remote_compaction.snap",
+  "snapshot_sha256": "483d5bd3793700b7b711dd74c77bdaf2238b722c4daa855b3b885a6510c1d5ab",
+  "test_path": "codex-rs/core/tests/suite/scenarios_incremental_tools_resume.rs",
+  "test_sha256": "0c80ba80aefc2ee8ef5dcf81544e99399b146f44a199790c07909e29f3583278",
+  "requests": [
+    {
+      "request": 1,
+      "kind": "turn",
+      "window": 1,
+      "snapshot_line": 18,
+      "displayed_items": [
+        {
+          "index": 0,
+          "descriptor": "additional_tools/developer (2; hash=49f981f03ae5c5ce)",
+          "snapshot_line": 19
+        },
+        {
+          "index": 1,
+          "descriptor": "message/developer",
+          "snapshot_line": 29
+        },
+        {
+          "index": 2,
+          "descriptor": "message/developer",
+          "snapshot_line": 31
+        },
+        {
+          "index": 3,
+          "descriptor": "message/user",
+          "snapshot_line": 33
+        },
+        {
+          "index": 4,
+          "descriptor": "message/user",
+          "snapshot_line": 35
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "kind": "turn",
+      "window": 1,
+      "snapshot_line": 37,
+      "displayed_items": [
+        {
+          "index": 5,
+          "descriptor": "message/user",
+          "snapshot_line": 38
+        },
+        {
+          "index": 6,
+          "descriptor": "message/user",
+          "snapshot_line": 40
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "kind": "compaction",
+      "window": 1,
+      "snapshot_line": 42,
+      "displayed_items": [
+        {
+          "index": 7,
+          "descriptor": "compaction_trigger",
+          "snapshot_line": 43
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "kind": "turn",
+      "window": 2,
+      "snapshot_line": 47,
+      "displayed_items": [
+        {
+          "index": 0,
+          "descriptor": "additional_tools/developer (2; hash=49f981f03ae5c5ce)",
+          "snapshot_line": 48
+        },
+        {
+          "index": 1,
+          "descriptor": "message/developer",
+          "snapshot_line": 58
+        },
+        {
+          "index": 2,
+          "descriptor": "message/user",
+          "snapshot_line": 60
+        },
+        {
+          "index": 3,
+          "descriptor": "message/developer",
+          "snapshot_line": 62
+        },
+        {
+          "index": 4,
+          "descriptor": "message/user",
+          "snapshot_line": 64
+        },
+        {
+          "index": 5,
+          "descriptor": "message/user",
+          "snapshot_line": 66
+        },
+        {
+          "index": 6,
+          "descriptor": "compaction",
+          "snapshot_line": 68
+        },
+        {
+          "index": 7,
+          "descriptor": "message/user",
+          "snapshot_line": 69
+        }
+      ]
+    },
+    {
+      "request": 5,
+      "kind": "turn",
+      "window": 2,
+      "snapshot_line": 71,
+      "displayed_items": [
+        {
+          "index": 8,
+          "descriptor": "message/user",
+          "snapshot_line": 72
+        },
+        {
+          "index": 9,
+          "descriptor": "message/user",
+          "snapshot_line": 74
+        }
+      ]
+    },
+    {
+      "request": 6,
+      "kind": "turn",
+      "window": 2,
+      "snapshot_line": 76,
+      "displayed_items": [
+        {
+          "index": 10,
+          "descriptor": "message/developer",
+          "snapshot_line": 77
+        },
+        {
+          "index": 11,
+          "descriptor": "additional_tools/developer (1; hash=845cf7662dc8512b)",
+          "snapshot_line": 79
+        },
+        {
+          "index": 12,
+          "descriptor": "message/developer",
+          "snapshot_line": 82
+        },
+        {
+          "index": 13,
+          "descriptor": "message/user",
+          "snapshot_line": 86
+        },
+        {
+          "index": 14,
+          "descriptor": "message/user",
+          "snapshot_line": 88
+        }
+      ]
+    },
+    {
+      "request": 7,
+      "kind": "turn",
+      "window": 2,
+      "snapshot_line": 90,
+      "displayed_items": [
+        {
+          "index": 15,
+          "descriptor": "message/user",
+          "snapshot_line": 91
+        }
+      ]
+    },
+    {
+      "request": 8,
+      "kind": "turn",
+      "window": 2,
+      "snapshot_line": 93,
+      "displayed_items": [
+        {
+          "index": 16,
+          "descriptor": "message/user",
+          "snapshot_line": 94
+        },
+        {
+          "index": 17,
+          "descriptor": "message/user",
+          "snapshot_line": 96
+        }
+      ]
+    }
+  ]
+}

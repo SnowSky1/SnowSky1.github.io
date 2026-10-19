@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant M as 模型流
+    participant C as Core
+    participant T as 工具运行时
+    participant F as 文件或外部服务
+    participant U as 事件/UI
+    participant H as 模型历史
+    M->>C: 完整工具调用
+    C->>H: 记录调用
+    C->>T: spawn 并传入原 StepContext
+    T->>T: readiness / 并发 / PreToolUse
+    T->>F: 通过策略后执行
+    F-->>T: 结果与已发生的副作用
+    T-->>U: 适用的工具事件
+    T->>T: PostToolUse / 结果处理
+    M-->>C: response completed
+    C->>T: 按调用序收集 future
+    T-->>C: ResponseItemEnvelope
+    C->>H: 记录工具输出
+    C->>M: 下一次请求携带输出

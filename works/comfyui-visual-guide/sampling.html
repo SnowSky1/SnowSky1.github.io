@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>采样与数值控制 · sampler / scheduler / CFG / seed / denoise — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 数值化质量控制:sampler 与 scheduler 选择、steps 边际收益、CFG 按模型推荐、seed 对照实验法、denoise 梯度,含交互调参台与加速模型(LCM/Turbo/Lightning)设置。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>控制画质 · 数值核心</span>
+          <h1 class="page-title">采样与数值控制</h1>
+          <p class="page-sub">KSampler 上的六个数值,决定一张图的质量上限。这一章把"玄学调参"变成"工程方法":每个旋钮控制什么、推荐区间、以及怎么用固定 seed 做对照实验。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 心智模型 -->
+            <section id="model" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、KSampler 里发生了什么</h2>
+              <p>KSampler 把一张纯噪声 latent 逐步去噪成图。核心是两个分工不同的部件:</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag pink">scheduler</span><span class="card-title mb-0">决定路标</span></div><p class="card-desc">把总噪声从高到低切成一串噪声等级(sigma)序列——即每一步停在哪个噪声水平。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag blue">sampler</span><span class="card-title mb-0">决定走法</span></div><p class="card-desc">用什么数值算法,从当前路标走到下一个路标。解的是扩散背后的 ODE/SDE。</p></div>
+              </div>
+              <div class="callout note mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>一句话记忆</strong><p><strong>seed</strong> 决定从哪团噪声出发,<strong>cfg</strong> 决定多严格照提示词走,<strong>denoise</strong> 决定从噪声的多深处开始走。三者正交,适合用控制变量法逐个调。</p></div></div>
+            </section>
+
+            <!-- 交互调参台 -->
+            <section id="playground" class="reveal">
+              <h2 class="section-title">二、交互调参台</h2>
+              <p>拖动滑块,实时看每个旋钮在不同取值下的效果与风险区。<span class="muted">(示意性说明,非真实渲染)</span></p>
+
+              <div class="card card-pad-lg mt-4 space-y-6">
+                <!-- steps -->
+                <div class="demo-control">
+                  <label>steps(去噪步数)<span class="val" id="stepsVal">25</span></label>
+                  <input type="range" class="apple" id="stepsSlider" min="1" max="50" step="1" value="25"
+                    style="background:linear-gradient(90deg,var(--system-orange) 0%,var(--system-yellow) 24%,var(--system-green) 40%,var(--system-green) 60%,var(--system-gray-4) 80%,var(--system-gray-4) 100%)" />
+                  <div class="text-sm" id="stepsOut" style="min-height:40px"></div>
+                </div>
+                <hr class="divider" style="margin:0" />
+                <!-- cfg -->
+                <div class="demo-control">
+                  <label>cfg(提示词引导强度)<span class="val" id="cfgVal">7.0</span></label>
+                  <input type="range" class="apple" id="cfgSlider" min="1" max="16" step="0.5" value="7"
+                    style="background:linear-gradient(90deg,var(--system-gray-4) 0%,var(--system-green) 28%,var(--system-green) 50%,var(--system-orange) 70%,var(--system-red) 100%)" />
+                  <div class="text-sm" id="cfgOut" style="min-height:40px"></div>
+                </div>
+                <hr class="divider" style="margin:0" />
+                <!-- denoise -->
+                <div class="demo-control">
+                  <label>denoise(去噪强度 / 改动力度)<span class="val" id="dnVal">1.00</span></label>
+                  <input type="range" class="apple" id="dnSlider" min="0" max="1" step="0.05" value="1"
+                    style="background:linear-gradient(90deg,var(--system-blue) 0%,var(--system-teal) 35%,var(--system-green) 55%,var(--system-orange) 78%,var(--system-red) 100%)" />
+                  <div class="text-sm" id="dnOut" style="min-height:40px"></div>
+                </div>
+                <hr class="divider" style="margin:0" />
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                  <div><span class="muted text-sm">有效步数 ≈ steps × denoise</span></div>
+                  <div class="kpi-num" style="font-size:24px" id="effSteps">25</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- samplers -->
+            <section id="samplers" class="reveal">
+              <h2 class="section-title">三、选 sampler:收敛 vs 不收敛</h2>
+              <p>选采样器最重要的一条认知,是它<strong>收不收敛</strong>——这决定了"加步数"到底是不是在提质。</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card reveal" style="border-left:3px solid var(--system-blue)">
+                  <div class="card-title">收敛 / 确定性</div>
+                  <p class="card-desc"><code>euler</code> · <code>dpmpp_2m</code> · <code>uni_pc</code> · <code>ddim</code> · <code>heun</code></p>
+                  <p class="text-sm mt-2">不注入额外噪声,steps 越多越逼近精确解、图像趋稳。<strong>步数是单调质量旋钮</strong>,可复现,适合对照实验、批量、放大流程。</p>
+                </div>
+                <div class="card reveal" style="border-left:3px solid var(--system-pink)">
+                  <div class="card-title">不收敛(Ancestral / SDE)</div>
+                  <p class="card-desc"><code>euler_ancestral</code> · <code>dpmpp_2s_ancestral</code> · <code>dpmpp_2m_sde</code> · <code>dpmpp_3m_sde</code></p>
+                  <p class="text-sm mt-2">每步重新注入随机噪声,<strong>加步数只是换一张图</strong>(同 seed 20 步≠30 步)。出图灵动、细节随机生长,插画/风格化出彩,但难复现。</p>
+                </div>
+              </div>
+
+              <h3 class="subsection-title">"门当户对"的好用组合</h3>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>组合</th><th>定位</th><th>steps</th><th>CFG</th></tr></thead>
+                <tbody>
+                  <tr><td><code>dpmpp_2m</code> + <code>karras</code></td><td>通用之王 · 事实标准 · 新手默认</td><td class="num">20–30</td><td class="num">SD1.5≈7 / SDXL≈5–7</td></tr>
+                  <tr><td><code>dpmpp_2m_sde</code> + <code>karras</code></td><td>写实人像 / 质感光影</td><td class="num">25–35</td><td class="num">4–7</td></tr>
+                  <tr><td><code>euler_a</code> + <code>normal</code></td><td>插画 / 风格化 / 求多样</td><td class="num">20–30</td><td class="num">6–8</td></tr>
+                  <tr><td><code>uni_pc</code> + <code>normal</code></td><td>低步数高质量 / SDXL</td><td class="num">10–20</td><td class="num">5–7</td></tr>
+                  <tr><td><code>dpmpp_3m_sde</code> + <code>karras</code></td><td>极致细节(慢)</td><td class="num">30–40</td><td class="num">4–6</td></tr>
+                  <tr><td><code>ddim</code> + <code>ddim_uniform</code></td><td>inpaint / 老流程兼容</td><td class="num">20–30</td><td class="num">5–7</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout warn"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>采样器和调度器要门当户对</strong><p><code>karras</code> 是为 dpmpp 一类设计的;<code>euler</code> 配 <code>karras</code> 可能出"不可预期"的结果,<code>euler</code> 用 <code>normal</code> 更稳。带 <code>_gpu</code> 把噪声放 GPU(更快但结果略不同);带 <code>_cfg_pp</code> 是 CFG++ 变体,允许用更低 cfg(1–2)。</p></div></div>
+            </section>
+
+            <!-- CFG -->
+            <section id="cfg" class="reveal">
+              <h2 class="section-title">四、CFG:按模型选甜区</h2>
+              <p>CFG 是"放大提示词与反提示词差异"的乘数。<strong>太低</strong> → 发灰、不跟词;<strong>太高</strong> → 过曝、烧灼、塑料感。照搬别的模型的 CFG 是最常见的翻车点:</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>模型 / 加速方案</th><th>推荐 CFG</th><th>配套</th></tr></thead>
+                <tbody>
+                  <tr><td>SD 1.5</td><td class="num">~7(6–8)</td><td>steps 20–30</td></tr>
+                  <tr><td>SDXL</td><td class="num">6–8(常 6–7)</td><td>模型默认约 6,过 7–8 易过饱和</td></tr>
+                  <tr><td><strong>Flux.1</strong> dev/schnell</td><td class="num">CFG = 1</td><td>用 <code>FluxGuidance</code> 设 guidance ≈ 3.5</td></tr>
+                  <tr><td>SDXL Turbo</td><td class="num">1</td><td>steps 1–4,<code>SDTurboScheduler</code></td></tr>
+                  <tr><td>SDXL Lightning</td><td class="num">1</td><td>steps=模型步数,<code>euler</code>+<code>sgm_uniform</code></td></tr>
+                  <tr><td>LCM / LCM-LoRA</td><td class="num">1–2</td><td><code>lcm</code>+<code>sgm_uniform</code>,steps 4–8</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout note"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>CFG=1 的副作用</strong><p>cfg=1 时公式退化为只用有条件预测,<strong>negative prompt 完全失效</strong>——这正是 Flux / Turbo / Lightning 写了负向词也不起作用的原因。蒸馏/加速模型几乎都要把 CFG 压到 1–2。</p></div></div>
+              <p class="text-sm">想用高 CFG(9–12)强跟词又怕烧图?在 model 链路插入内置 <code>RescaleCFG</code> 节点(<code>multiplier</code> 默认 <strong>0.7</strong>,对应论文 φ=0.7),把 CFG 输出的标准差缩放回正常范围;或用 <code>sd-dynamic-thresholding</code> 自定义节点钳制数值。</p>
+            </section>
+
+            <!-- seed -->
+            <section id="seed" class="reveal">
+              <h2 class="section-title">五、Seed:把抽卡变成实验</h2>
+              <p><code>seed</code> 决定初始噪声。<strong>同参数 + 同 seed = 逐像素可复现</strong>。<code>control_after_generate</code> 决定每次执行后 seed 如何变化:</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>选项</th><th>行为</th><th>用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>fixed</code></td><td>保持不变</td><td>复现、做控制变量对照、锁定满意构图</td></tr>
+                  <tr><td><code>increment</code> / <code>decrement</code></td><td>±1</td><td>系统化扫一段连续 seed</td></tr>
+                  <tr><td><code>randomize</code></td><td>每次随机</td><td>探索阶段疯狂抽卡找好构图</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout tip"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>对照实验四步法</strong><p>① <code>randomize</code> 抽到满意构图 → ② 切 <code>fixed</code> 锁住 seed → ③ 单独改<strong>一个</strong>变量(如 cfg 跑 4/6/8/10/12 阶梯)→ ④ 因初始噪声一致,差异干净归因。配 <code>XY Plot</code> 可一次出网格。</p></div></div>
+            </section>
+
+            <!-- denoise -->
+            <section id="denoise" class="reveal">
+              <h2 class="section-title">六、Denoise:忠实度 ↔ 自由度</h2>
+              <p>denoise ∈ [0,1] 控制"丢弃原图多少信息"。只在 <strong>img2img</strong> 和 <strong>hires 二段</strong>才需要调离 1.0:</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>denoise</th><th>改动幅度</th><th>典型用途</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">0.1–0.2</td><td>极微调</td><td>去噪点、轻微锐化,几乎不动构图</td></tr>
+                  <tr><td class="num">0.2–0.35</td><td>微调 / 高还原</td><td>修肤质、小瑕疵、轻风格;近亲变体</td></tr>
+                  <tr><td class="num">0.4–0.6</td><td>改细节</td><td><strong>hires 二段经典区(0.5);SDXL 偏 0.25–0.35</strong></td></tr>
+                  <tr><td class="num">0.6–0.75</td><td>较大改动</td><td>明显重绘、风格迁移</td></tr>
+                  <tr><td class="num">0.75–1.0</td><td>大改 / 完全重画</td><td>只借轮廓;1.0=等价 txt2img</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout warn"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>denoise 必须乘以 steps</strong><p>有效采样步数 ≈ <code>steps × denoise</code>。steps=20、denoise=0.5 → 实际只跑约 10 步。所以 denoise 调低后若觉得糊,要<strong>同步提高 steps</strong> 补偿(如二段 denoise 0.4 配 steps 35–40)。</p></div></div>
+            </section>
+
+            <!-- 加速模型 -->
+            <section id="accel" class="reveal">
+              <h2 class="section-title">七、加速模型的特殊要求</h2>
+              <p>LCM / Turbo / Lightning / Hyper-SD 改写了采样轨迹,<strong>必须</strong>用专门 sampler、极少步数、极低 CFG,否则会糊或过曝:</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>方案</th><th>sampler</th><th>scheduler</th><th>steps</th><th>CFG</th></tr></thead>
+                <tbody>
+                  <tr><td>LCM</td><td><code>lcm</code></td><td><code>sgm_uniform</code>/<code>simple</code></td><td class="num">4–8</td><td class="num">1–2</td></tr>
+                  <tr><td>SDXL Turbo</td><td><code>euler</code>(SamplerCustom)</td><td><code>SDTurboScheduler</code></td><td class="num">1–4</td><td class="num">1.0</td></tr>
+                  <tr><td>SDXL Lightning</td><td><code>euler</code></td><td><code>sgm_uniform</code></td><td class="num">模型步数</td><td class="num">1.0</td></tr>
+                  <tr><td>Hyper-SD</td><td><code>euler</code>/<code>euler_a</code></td><td><code>sgm_uniform</code></td><td class="num">1/2/4/8</td><td class="num">~1</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout danger"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>三条铁律</strong><p>① CFG 压到 1–2(沿用 7–8 必烧穿);② steps 卡死在模型设计值(4-step 模型就用 4 步);③ CFG≈1 时负向提示词基本失效。</p></div></div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#model">一、KSampler 原理</a>
+              <a href="#playground">二、交互调参台</a>
+              <a href="#samplers">三、选 sampler</a>
+              <a href="#cfg">四、CFG 甜区</a>
+              <a href="#seed">五、Seed 实验法</a>
+              <a href="#denoise">六、Denoise</a>
+              <a href="#accel">七、加速模型</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 采样与数值控制</span>
+          <span class="muted">数值经源码/官方文档核查 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>
+    document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});
+    // 交互调参台
+    (function(){
+      var stepsS=document.getElementById('stepsSlider'), cfgS=document.getElementById('cfgSlider'), dnS=document.getElementById('dnSlider');
+      if(!stepsS) return;
+      var stepsV=document.getElementById('stepsVal'), cfgV=document.getElementById('cfgVal'), dnV=document.getElementById('dnVal');
+      var stepsO=document.getElementById('stepsOut'), cfgO=document.getElementById('cfgOut'), dnO=document.getElementById('dnOut'), eff=document.getElementById('effSteps');
+      function tag(cls,txt){return '<span class="tag '+cls+'">'+txt+'</span> ';}
+      function stepsDesc(v){
+        if(v<12) return tag('orange','偏少')+'收敛型采样器可能欠采样、发糊;但 uni_pc 在此区间已可用,加速模型本就用 4–8 步。';
+        if(v<=20) return tag('green','够用')+'uni_pc / dpmpp_2m 在 12–20 步已能出可用图,适合快速迭代。';
+        if(v<=30) return tag('green','甜区')+'质量与速度的平衡点。绝大多数 SD1.5/SDXL 出图都在这里。';
+        if(v<=40) return tag('yellow','边际递减')+'仅 dpmpp_3m_sde 等高阶 SDE 在此区间还能榨出细节,多数情况 30↔40 肉眼难分。';
+        return tag('orange','浪费')+'收敛型早已收敛,继续堆步只是烧时间;ancestral 型则只是不断换图。';
+      }
+      function cfgDesc(v){
+        if(v<4) return tag('red','过低')+'约束太弱:发灰、对比度低、构图松散、不跟提示词。';
+        if(v<=8) return tag('green','甜区')+'跟词清晰且画面自然。SD1.5≈7,SDXL≈5–7。';
+        if(v<=11) return tag('orange','偏高')+'开始过饱和/边缘锐化伪影。想用就配 RescaleCFG(0.7)压一压。';
+        return tag('red','过高')+'过曝/烧灼、塑料质感、纹理崩坏。蒸馏模型在此区间必崩。';
+      }
+      function dnDesc(v){
+        if(v<=0.2) return tag('blue','极微调')+'去噪点、轻微锐化,几乎不动构图。太低可能"什么都没发生"。';
+        if(v<=0.35) return tag('teal','微调')+'高度还原原图,修肤质/小瑕疵、轻风格。做近亲变体用这段。';
+        if(v<=0.6) return tag('green','改细节')+'换材质/光影、加细节。hires 二段经典起点 0.5(SDXL 偏 0.25–0.35)。';
+        if(v<=0.75) return tag('orange','较大改动')+'明显重绘、风格迁移、姿态微调,结构开始松动。';
+        if(v<1) return tag('red','大改')+'基本按新 prompt 重画,只借原图大致轮廓。';
+        return tag('red','完全重画')+'denoise=1.0 等价 txt2img,原图信息几乎丢光。';
+      }
+      function upd(){
+        var s=+stepsS.value, c=+cfgS.value, d=+dnS.value;
+        stepsV.textContent=s; cfgV.textContent=c.toFixed(1); dnV.textContent=d.toFixed(2);
+        stepsO.innerHTML=stepsDesc(s); cfgO.innerHTML=cfgDesc(c); dnO.innerHTML=dnDesc(d);
+        eff.textContent=Math.max(1,Math.round(s*d));
+      }
+      [stepsS,cfgS,dnS].forEach(function(el){el.addEventListener('input',upd);});
+      upd();
+    })();
+  </script>
+</body>
+</html>

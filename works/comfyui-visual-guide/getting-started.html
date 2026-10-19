@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安装与界面 · 模型目录结构 — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 安装方式(便携包/Desktop/手动/Mac/云)、ComfyUI Manager、新版界面导览、models 目录结构与 extra_model_paths,以及基础操作与快捷键。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>开始 · 第 2 节</span>
+          <h1 class="page-title">安装与界面</h1>
+          <p class="page-sub">先把 ComfyUI 跑起来、认清界面、把模型放对地方。这一节是后面所有内容的地基。</p>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 安装 -->
+            <section id="install" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、安装方式</h2>
+              <p>按"省事程度"从高到低,选一种即可。Windows + N 卡用户推荐<strong>便携包</strong>或<strong>桌面版</strong>。</p>
+
+              <div class="grid grid-2 mt-4">
+                <div class="card hover reveal">
+                  <div class="flex items-center gap-3 mb-2"><span class="tag green">最省事</span><div class="card-title mb-0">ComfyUI Desktop 桌面版</div></div>
+                  <p class="card-desc">官方出的一键安装应用(Windows / macOS)。自带运行环境、内置 Manager、自动更新。新手首选。</p>
+                  <p class="text-sm mt-2">官网 <code>comfy.org</code> 下载安装包,双击装好即用。</p>
+                </div>
+                <div class="card hover reveal">
+                  <div class="flex items-center gap-3 mb-2"><span class="tag blue">最灵活</span><div class="card-title mb-0">Windows 便携包 Portable</div></div>
+                  <p class="card-desc">从 GitHub Releases 下 <code>ComfyUI_windows_portable.7z</code>,解压即用,绿色免装、自带独立 Python。</p>
+                  <p class="text-sm mt-2">N 卡双击 <code>run_nvidia_gpu.bat</code>;无独显用 <code>run_cpu.bat</code>。</p>
+                </div>
+                <div class="card hover reveal">
+                  <div class="flex items-center gap-3 mb-2"><span class="tag purple">可定制</span><div class="card-title mb-0">手动安装(git)</div></div>
+                  <p class="card-desc">开发者向。克隆仓库后自己装 PyTorch 与依赖,便于调试、跑最新代码。</p>
+                </div>
+                <div class="card hover reveal">
+                  <div class="flex items-center gap-3 mb-2"><span class="tag orange">Mac / 云</span><div class="card-title mb-0">Apple Silicon / 云端</div></div>
+                  <p class="card-desc">M 系芯片走 MPS 手动安装;无强显卡可用 RunComfy、comfy.org 等云端实例,开箱即跑。</p>
+                </div>
+              </div>
+
+              <h3 class="subsection-title">手动安装(N 卡)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span class="dots"><i></i><i></i><i></i></span><button class="copy-btn">复制</button></div>
+                <pre><code>git clone https://github.com/comfyanonymous/ComfyUI
+cd ComfyUI
+# 先按官方说明装对应 CUDA 版本的 PyTorch,例如:
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+python main.py</code></pre>
+              </div>
+              <p class="text-sm muted">启动后浏览器打开 <code>http://127.0.0.1:8188</code>。常用启动参数:<code>--lowvram</code>(小显存)、<code>--listen</code>(局域网访问)、<code>--port 8189</code>(改端口)。</p>
+
+              <div class="callout note mt-4">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>更新</strong><p>便携包运行 <code>update/update_comfyui.bat</code>;手动版 <code>git pull</code> 后按需更新依赖;桌面版自动提示。更新前建议先备份能跑的 workflow。</p></div>
+              </div>
+            </section>
+
+            <!-- Manager -->
+            <section id="manager" class="reveal">
+              <h2 class="section-title">二、ComfyUI Manager(必装)</h2>
+              <p>ComfyUI 的"应用商店 + 救火队"。几乎所有进阶玩法都依赖第三方自定义节点,Manager 让你<strong>一键安装/更新节点、补齐缺失节点、下载模型</strong>。桌面版已内置;便携/手动版强烈建议第一时间装上。</p>
+              <div class="row-list card mt-4">
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-blue)" data-i="install"></div><div class="ri-main"><div class="ri-name">Install Custom Nodes</div><div class="ri-sub">搜索并安装社区节点包(Impact Pack、IPAdapter 等)</div></div></div>
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-orange)" data-i="wand"></div><div class="ri-main"><div class="ri-name">Install Missing Custom Nodes</div><div class="ri-sub">打开别人的工作流出现红色节点?一键补齐缺失依赖</div></div></div>
+                <div class="row-item"><div class="ri-icon" style="color:var(--system-green)" data-i="cpu"></div><div class="ri-main"><div class="ri-name">Update All</div><div class="ri-sub">更新 ComfyUI 本体与所有自定义节点</div></div></div>
+              </div>
+              <p class="text-sm muted mt-2">装法:把 <code>ComfyUI-Manager</code> 仓库克隆到 <code>ComfyUI/custom_nodes/</code> 后重启;之后界面会多出一个 <strong>Manager</strong> 按钮。</p>
+            </section>
+
+            <!-- 界面 -->
+            <section id="ui" class="reveal">
+              <h2 class="section-title">三、界面导览(新版)</h2>
+              <p>2024 年后的新前端更接近现代设计软件:</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card reveal"><div class="card-title">画布 Canvas</div><p class="card-desc">中间无限画布,所有节点摆在这里。滚轮缩放、拖拽空白处平移。</p></div>
+                <div class="card reveal"><div class="card-title">顶部菜单栏</div><p class="card-desc"><code>Workflow</code>(新建/打开/模板)、<code>Edit</code>、<code>View</code>;右上是主题与设置。</p></div>
+                <div class="card reveal"><div class="card-title">节点库面板</div><p class="card-desc">左侧可展开节点库,按分类浏览所有可用节点,拖到画布即可。</p></div>
+                <div class="card reveal"><div class="card-title">队列 Queue</div><p class="card-desc"><code>Queue</code> 按钮提交任务;队列面板可看历史、重新载入某次出图的参数。</p></div>
+              </div>
+            </section>
+
+            <!-- 模型目录 -->
+            <section id="models" class="reveal">
+              <h2 class="section-title">四、模型放哪里?(目录结构)</h2>
+              <p>所有模型都放在 <code>ComfyUI/models/</code> 下对应子目录。放错地方 = 节点下拉里找不到。下面是最常用的一份对照表:</p>
+              <div class="table-wrap">
+                <table class="t">
+                  <thead><tr><th>子目录</th><th>放什么</th><th>对应节点</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>checkpoints</code></td><td>大模型(SD1.5 / SDXL / Pony 等 .safetensors)</td><td>Load Checkpoint</td></tr>
+                    <tr><td><code>vae</code></td><td>单独的 VAE 文件</td><td>Load VAE</td></tr>
+                    <tr><td><code>loras</code></td><td>LoRA / LyCORIS</td><td>Load LoRA</td></tr>
+                    <tr><td><code>controlnet</code></td><td>ControlNet 模型</td><td>Load ControlNet Model</td></tr>
+                    <tr><td><code>upscale_models</code></td><td>放大模型(ESRGAN 等)</td><td>Load Upscale Model</td></tr>
+                    <tr><td><code>embeddings</code></td><td>Textual Inversion 词嵌入</td><td>提示词里 <code>embedding:名字</code></td></tr>
+                    <tr><td><code>clip</code> / <code>text_encoders</code></td><td>文本编码器(t5xxl、clip_l、clip_g)</td><td>DualCLIPLoader / Load CLIP</td></tr>
+                    <tr><td><code>clip_vision</code></td><td>CLIP Vision(给 IPAdapter 用)</td><td>Load CLIP Vision</td></tr>
+                    <tr><td><code>unet</code> / <code>diffusion_models</code></td><td>Flux 等的扩散模型主体</td><td>Load Diffusion Model</td></tr>
+                    <tr><td><code>ipadapter</code></td><td>IPAdapter 模型</td><td>IPAdapter 节点</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout tip mt-4">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>已经在用 A1111?别重复下载</strong><p>把 <code>ComfyUI/extra_model_paths.yaml.example</code> 复制为 <code>extra_model_paths.yaml</code>,填入你 A1111 的 <code>models</code> 路径,ComfyUI 就能直接复用同一套 checkpoint / LoRA / VAE,省下几十 GB。</p></div>
+              </div>
+            </section>
+
+            <!-- 基础操作 -->
+            <section id="basics" class="reveal">
+              <h2 class="section-title">五、基础操作与快捷键</h2>
+              <div class="grid grid-2 mt-2">
+                <div class="card reveal">
+                  <div class="card-title mb-2">鼠标操作</div>
+                  <div class="param-line"><span class="pk">添加节点</span><span class="pv">双击空白搜索 / 右键 Add Node</span></div>
+                  <div class="param-line"><span class="pk">连线</span><span class="pv">拖动端口到同色端口</span></div>
+                  <div class="param-line"><span class="pk">平移画布</span><span class="pv">拖空白 / 空格+拖</span></div>
+                  <div class="param-line"><span class="pk">缩放</span><span class="pv">滚轮</span></div>
+                  <div class="param-line"><span class="pk">载入工作流</span><span class="pv">把 PNG/json 拖进画布</span></div>
+                </div>
+                <div class="card reveal">
+                  <div class="card-title mb-2">键盘快捷键</div>
+                  <div class="param-line"><span class="pk">出图(队尾)</span><span class="pv">Ctrl + Enter</span></div>
+                  <div class="param-line"><span class="pk">出图(插队)</span><span class="pv">Ctrl + Shift + Enter</span></div>
+                  <div class="param-line"><span class="pk">保存工作流</span><span class="pv">Ctrl + S</span></div>
+                  <div class="param-line"><span class="pk">静音 / 绕过节点</span><span class="pv">Ctrl + M / Ctrl + B</span></div>
+                  <div class="param-line"><span class="pk">带连线复制</span><span class="pv">Ctrl + Shift + V</span></div>
+                </div>
+              </div>
+              <div class="callout note mt-4">
+                <span class="co-icon" data-i="bulb"></span>
+                <div class="co-body"><strong>Bypass(Ctrl+B)是神技</strong><p>它让某个节点"临时失效但保留连线"——想对比"加不加这个 LoRA / 放大 / 修脸"的效果,Bypass 一下重新出图即可,不用删了重连。</p></div>
+              </div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#install">一、安装方式</a>
+              <a href="#manager">二、ComfyUI Manager</a>
+              <a href="#ui">三、界面导览</a>
+              <a href="#models">四、模型目录结构</a>
+              <a href="#basics">五、基础操作与快捷键</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 安装与界面</span>
+          <span class="muted">基于 ComfyUI 公开文档与社区实践整理 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1080" viewBox="0 0 1320 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 公开源码架构地图</title>
+  <desc id="desc">客户端通过 app-server 驱动会话，运行时组织模型请求和工具调用，执行环境落实权限与副作用；存储和扩展支撑生命周期。基于固定提交 8c0f70116741。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#428887"/></marker>
+    <marker id="arrow2" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#7790a4"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; fill:#17384d }
+      .title { font-size:31px; font-weight:700 }
+      .subtitle { font-size:16px; fill:#5b7081 }
+      .head { font-size:23px; font-weight:700 }
+      .label { font-size:17px }
+      .small { font-size:15px; fill:#4e687a }
+      .tag { font-size:14px; fill:#167367; font-weight:700 }
+      .code { font-family:Consolas,"Microsoft YaHei",monospace; font-size:16px }
+      .box { fill:white; stroke:#c7d9df; stroke-width:2; rx:13 }
+      .main { fill:#eef8f5; stroke:#428887; stroke-width:2; rx:13 }
+      .edge { fill:none; stroke:#428887; stroke-width:3; marker-end:url(#arrow) }
+      .support { fill:none; stroke:#7790a4; stroke-width:2; stroke-dasharray:7 5; marker-end:url(#arrow2) }
+    </style>
+  </defs>
+  <rect width="1320" height="1080" fill="#f3f7f8"/>
+  <text x="42" y="57" class="title">Codex：从用户工作到受控工具执行</text>
+  <text x="42" y="88" class="subtitle">公开仓库固定快照 8c0f70116741 · 2026-10-11 · 主要控制关系，非完整调用图</text>
+
+  <rect x="40" y="135" width="292" height="165" class="box"/>
+  <text x="62" y="172" class="tag">产品入口</text>
+  <text x="62" y="205" class="head">客户端与 SDK</text>
+  <text x="62" y="239" class="label">CLI / TUI / exec</text>
+  <text x="62" y="267" class="small">TypeScript、Python 接入路径有别</text>
+
+  <rect x="405" y="135" width="340" height="165" class="main"/>
+  <text x="428" y="172" class="tag">应用契约</text>
+  <text x="428" y="205" class="head">app-server</text>
+  <text x="428" y="239" class="code">thread/* · turn/* · item/*</text>
+  <text x="428" y="267" class="small">请求路由 · 事件订阅 · 审批与工具回传</text>
+  <path d="M332 217 H405" class="edge"/>
+
+  <rect x="835" y="135" width="445" height="165" class="box"/>
+  <text x="858" y="172" class="tag">三种协议边界</text>
+  <text x="858" y="206" class="label">客户端 ↔ app-server：应用工作流</text>
+  <text x="858" y="240" class="label">运行时 ↔ 模型：Responses / 事件流</text>
+  <text x="858" y="274" class="label">运行时 ↔ 执行器/MCP：具体能力</text>
+
+  <rect x="405" y="367" width="340" height="211" class="main"/>
+  <text x="428" y="404" class="tag">运行内核</text>
+  <text x="428" y="439" class="head">ThreadManager / Session</text>
+  <text x="428" y="477" class="code">Turn → Step → Prompt</text>
+  <text x="428" y="511" class="small">输入与队列 · 调度与取消 · 继续与结束</text>
+  <text x="428" y="545" class="small">ContextManager / WorldState</text>
+  <path d="M575 300 V367" class="edge"/>
+  <text x="589" y="342" class="small">输入、设置与操作</text>
+
+  <rect x="835" y="367" width="445" height="211" class="box"/>
+  <text x="858" y="404" class="tag">模型边界</text>
+  <text x="858" y="439" class="head">ModelClient / ModelProvider</text>
+  <text x="858" y="477" class="code">codex-api → transport → 模型服务</text>
+  <text x="858" y="511" class="small">身份 · 请求构造 · 连接复用 · 流式响应</text>
+  <text x="858" y="545" class="small">模型服务内部与权重不在本次源码范围</text>
+  <path d="M745 440 H835" class="edge"/>
+  <path d="M835 510 H745" class="edge"/>
+  <text x="759" y="427" class="small">请求</text>
+  <text x="759" y="539" class="small">响应</text>
+
+  <rect x="40" y="367" width="292" height="211" class="box"/>
+  <text x="62" y="404" class="tag">持久化</text>
+  <text x="62" y="439" class="head">历史与元数据</text>
+  <text x="62" y="477" class="label">LiveThread → ThreadStore</text>
+  <text x="62" y="511" class="small">本地：JSONL + SQLite</text>
+  <text x="62" y="545" class="small">恢复 · 检查点 · writer / flush</text>
+  <path d="M405 478 H332" class="edge"/>
+
+  <rect x="405" y="662" width="340" height="230" class="main"/>
+  <text x="428" y="699" class="tag">能力接口</text>
+  <text x="428" y="734" class="head">工具计划、路由与执行</text>
+  <text x="428" y="771" class="code">ToolSpec / ToolExecutor</text>
+  <text x="428" y="807" class="code">Router / Registry / ToolOutput</text>
+  <text x="428" y="842" class="small">可见性 · Hooks · 并发 · 调用关联</text>
+  <text x="428" y="871" class="small">内建 / 扩展 / MCP / dynamic / hosted</text>
+  <path d="M548 578 V662" class="edge"/>
+  <path d="M600 662 V578" class="edge"/>
+  <text x="495" y="624" class="small">调用</text>
+  <text x="617" y="624" class="small">结果回到历史</text>
+
+  <rect x="835" y="662" width="445" height="230" class="box"/>
+  <text x="858" y="699" class="tag">权限与副作用</text>
+  <text x="858" y="734" class="head">Orchestrator → Environment</text>
+  <text x="858" y="771" class="label">审批 / 规则 / 平台沙箱 / 网络策略</text>
+  <text x="858" y="807" class="code">ExecBackend / ExecutorFileSystem</text>
+  <text x="858" y="842" class="small">本地或远端：进程、文件、输出与句柄</text>
+  <text x="858" y="871" class="small">并非所有工具都走 shell / 进程沙箱</text>
+  <path d="M745 776 H835" class="edge"/>
+
+  <rect x="40" y="662" width="292" height="230" class="box"/>
+  <text x="62" y="699" class="tag">可组合功能</text>
+  <text x="62" y="734" class="head">ExtensionRegistry</text>
+  <text x="62" y="772" class="label">Skills · Memories · Goal</text>
+  <text x="62" y="806" class="label">Agents · MCP · Web · Image</text>
+  <text x="62" y="842" class="small">生命周期 / 上下文 / 工具贡献</text>
+  <text x="62" y="871" class="small">Code Mode：cell 与嵌套工具回调</text>
+  <path d="M332 776 H405" class="support"/>
+  <path d="M186 662 V626 H377 V548 H405" class="support"/>
+
+  <rect x="40" y="945" width="1240" height="93" rx="12" fill="#15384b"/>
+  <text x="62" y="979" style="fill:#b3e3d8;font-size:17px;font-weight:700">贯穿阅读的状态寿命</text>
+  <text x="62" y="1014" style="fill:white;font-size:19px">宿主/进程　→　持久 Thread　→　已加载 Session　→　Turn　→　Step　→　Tool call / Process / Cell</text>
+</svg>

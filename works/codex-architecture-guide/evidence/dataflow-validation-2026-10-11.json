@@ -1,0 +1,383 @@
+{
+  "analysis_date": "2026-10-11",
+  "timezone": "Asia/Hong_Kong",
+  "repository_commit": "8c0f7011674145da7e10627769fb221c74fbf7a0",
+  "source_worktree_clean": true,
+  "method": "Static source tracing and selected test-body inspection; this script validates document links and structure only.",
+  "report": "2026-10-11_codex-end-to-end-dataflow.md",
+  "report_sha256": "73b334cb5267c6425711e1f94f5873f0cd2443858f9826008644440075abad57",
+  "source_references": [
+    {
+      "id": "D01",
+      "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+      "line": 525,
+      "link_valid": true,
+      "sha256": "39b3de46c9d637736135f4bc324f564b64587d63661752675395523376c83030"
+    },
+    {
+      "id": "D02",
+      "path": "codex-rs/core/src/session/turn_input.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "7b65ae93a704c07e67ce251dd18934e68d5326575a51b05745fe8490ae4fcb93"
+    },
+    {
+      "id": "D03",
+      "path": "codex-rs/core/src/tasks/regular.rs",
+      "line": 40,
+      "link_valid": true,
+      "sha256": "8ebf86919b855232c8939851193a29157e2cbca2c0ac85fc1f6330327333ca09"
+    },
+    {
+      "id": "D04",
+      "path": "codex-rs/core/src/session/turn.rs",
+      "line": 164,
+      "link_valid": true,
+      "sha256": "61bdcbc862681633b039e677f2b48069d6988c89bd78e11057d746ba0c0ba885"
+    },
+    {
+      "id": "D05",
+      "path": "codex-rs/core/src/client.rs",
+      "line": 951,
+      "link_valid": true,
+      "sha256": "20e386c51e074b36f0c78d0f2b12d48ae003b7a51c30e4cb117c0195fba93c36"
+    },
+    {
+      "id": "D06",
+      "path": "codex-rs/core/src/session/turn.rs",
+      "line": 2515,
+      "link_valid": true,
+      "sha256": "61bdcbc862681633b039e677f2b48069d6988c89bd78e11057d746ba0c0ba885"
+    },
+    {
+      "id": "D07",
+      "path": "codex-rs/core/src/stream_events_utils.rs",
+      "line": 315,
+      "link_valid": true,
+      "sha256": "3316d151e21ddacb0f4fb976045b67245296b4e798b168c532dfb69a588eb139"
+    },
+    {
+      "id": "D08",
+      "path": "codex-rs/core/src/tasks/mod.rs",
+      "line": 287,
+      "link_valid": true,
+      "sha256": "768833580cb481f295171cdc4bf71bffba3705d14ff4eceaf1317b6a2c1b8ffd"
+    },
+    {
+      "id": "D09",
+      "path": "codex-rs/core/src/tools/parallel.rs",
+      "line": 125,
+      "link_valid": true,
+      "sha256": "be06530c709b09c414df6ec4c8c6f26f117c319d144c8d52289327b3c71a6bb6"
+    },
+    {
+      "id": "D10",
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "line": 615,
+      "link_valid": true,
+      "sha256": "fc37acd056a78779aeeff497d30bcbba759ea55f469ae2c9e7b8f37f3aeb2dae"
+    },
+    {
+      "id": "D11",
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "2867fc8655b0a1c59e61f9b99c1e316c1759316a353d7bea0e5d84e8faa7a629"
+    },
+    {
+      "id": "D12",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 3570,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "D13",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 2611,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "D14",
+      "path": "codex-rs/app-server/src/bespoke_event_handling.rs",
+      "line": 145,
+      "link_valid": true,
+      "sha256": "7ac4d1bf125375c27018d7b0f5741d0bda1673bee147e5b196f61fe01e8280de"
+    },
+    {
+      "id": "D15",
+      "path": "codex-rs/core/src/tools/handlers/mcp.rs",
+      "line": 187,
+      "link_valid": true,
+      "sha256": "8b14b0c469c5d95f5b051865dda4dd1c4bc28c06b422f52eb0dd70b23c2fa0a1"
+    },
+    {
+      "id": "D16",
+      "path": "codex-rs/core/src/tools/handlers/dynamic.rs",
+      "line": 119,
+      "link_valid": true,
+      "sha256": "c4c2be4c0ce8902697a6c8be6b0d027a1155d9108d3ef738ce9d9ca731f7b28a"
+    },
+    {
+      "id": "D17",
+      "path": "codex-rs/core/src/unified_exec/process_manager.rs",
+      "line": 632,
+      "link_valid": true,
+      "sha256": "10bfb637569b029b23746281a9ec177b68a05fa0b540644a817f2dc2e45e29fe"
+    },
+    {
+      "id": "D18",
+      "path": "codex-rs/core/src/hook_runtime.rs",
+      "line": 677,
+      "link_valid": true,
+      "sha256": "90a53b9fdee731457a81979796b405967312c402236221c16683db7246e5dbfe"
+    },
+    {
+      "id": "D19",
+      "path": "codex-rs/core/src/tools/handlers/apply_patch.rs",
+      "line": 307,
+      "link_valid": true,
+      "sha256": "1256b2219f6acb9c49ae472860ee69d73c75bb427dcca4dae2a30018d30216c0"
+    },
+    {
+      "id": "D20",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 2881,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "D21",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 3414,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "D22",
+      "path": "codex-rs/core/src/tools/handlers/request_user_input.rs",
+      "line": 46,
+      "link_valid": true,
+      "sha256": "f4975978234d0ff7c143e6a5616d5523b9bddac044a6e39f8a0a32dcf0f56a38"
+    },
+    {
+      "id": "D23",
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "line": 1498,
+      "link_valid": true,
+      "sha256": "c79ccdc70d1b2b8846450e8f56d5f091274443043cb5ae0032ee5db4b6954286"
+    },
+    {
+      "id": "D24",
+      "path": "codex-rs/core/src/session/turn.rs",
+      "line": 1304,
+      "link_valid": true,
+      "sha256": "61bdcbc862681633b039e677f2b48069d6988c89bd78e11057d746ba0c0ba885"
+    },
+    {
+      "id": "D25",
+      "path": "codex-rs/core/src/session/rollout_reconstruction.rs",
+      "line": 189,
+      "link_valid": true,
+      "sha256": "1f4827c0f383641f2b407d7b40bca671d5d80a73412a1ccc9702ba4181d3d501"
+    },
+    {
+      "id": "D26",
+      "path": "codex-rs/core/src/compact_remote_v2.rs",
+      "line": 320,
+      "link_valid": true,
+      "sha256": "84066695fada470eb6111c6088ad656ae0941a642c630ee63d8814bb1eb7fbaa"
+    },
+    {
+      "id": "D27",
+      "path": "codex-rs/ext/queue/src/service.rs",
+      "line": 405,
+      "link_valid": true,
+      "sha256": "110253b6c2b74de1ad8610b347ac331479d4f09873a1c8f9793a6921438d6ae1"
+    },
+    {
+      "id": "D28",
+      "path": "codex-rs/core/src/tools/handlers/plan.rs",
+      "line": 63,
+      "link_valid": true,
+      "sha256": "f1e0acbe71dc6160ade7f4751f00c98f2d5e999d6c0954d015bf7709c382ce50"
+    },
+    {
+      "id": "D29",
+      "path": "codex-rs/ext/goal/src/runtime.rs",
+      "line": 436,
+      "link_valid": true,
+      "sha256": "9fd31e79fd06f68e192b799631cfd544b8e685dd7aa4b98b96a02da9e8ff9ea8"
+    },
+    {
+      "id": "D30",
+      "path": "codex-rs/ext/goal/src/extension.rs",
+      "line": 180,
+      "link_valid": true,
+      "sha256": "0af11f45975140a0774e2eb6f64c91db4ebbf5fd7515659e4d741b5790784793"
+    },
+    {
+      "id": "D31",
+      "path": "codex-rs/memories/write/src/start.rs",
+      "line": 24,
+      "link_valid": true,
+      "sha256": "5a95832c2e8e8e327377d62f94705bafd1102a2aa452552276ae2cfd24da9330"
+    },
+    {
+      "id": "D32",
+      "path": "codex-rs/memories/write/src/phase1.rs",
+      "line": 174,
+      "link_valid": true,
+      "sha256": "a50b7a27f932cd2f72b30bf0d351c0d14a592e9c37e5f19fe73ca73cfdb4f20c"
+    },
+    {
+      "id": "D33",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "line": 47,
+      "link_valid": true,
+      "sha256": "4bc9e3f3b4fbb4dc81f5d482b29244774c69d4560fd64bf26d189b63ad3e4b33"
+    },
+    {
+      "id": "D34",
+      "path": "codex-rs/core/src/client_common.rs",
+      "line": 23,
+      "link_valid": true,
+      "sha256": "90707db241ea162fc464bbccbf87b08e143239b338b518a924275e6645bcaa63"
+    },
+    {
+      "id": "D35",
+      "path": "codex-rs/core/src/context_manager/history.rs",
+      "line": 603,
+      "link_valid": true,
+      "sha256": "0219f139d0d2d4f348f98468de551e899072f7e53af34b5b460a9ff6741e1051"
+    },
+    {
+      "id": "D36",
+      "path": "codex-rs/core/src/tools/code_mode/execute_handler.rs",
+      "line": 39,
+      "link_valid": true,
+      "sha256": "00d43f416e9bece1f2e6aa616a8f67fe9b7b103688a51c2e3cb25bcb5ded6188"
+    },
+    {
+      "id": "D37",
+      "path": "codex-rs/app-server/src/daemon_thread_recovery.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "9e8a4f526f8d0a46b27947d3848dab466387011b8c18c4ea6e1c45d7e8704e8a"
+    },
+    {
+      "id": "D38",
+      "path": "codex-rs/core/src/responses_retry.rs",
+      "line": 55,
+      "link_valid": true,
+      "sha256": "8136a44f54b593cd9257658b1798418567e1e26928dc0ad1b3edf748e2a181fd"
+    },
+    {
+      "id": "D39",
+      "path": "codex-rs/core/src/tasks/mod.rs",
+      "line": 925,
+      "link_valid": true,
+      "sha256": "768833580cb481f295171cdc4bf71bffba3705d14ff4eceaf1317b6a2c1b8ffd"
+    },
+    {
+      "id": "D40",
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "5caddf356c6e004b5206c2eaa51050ce00b1ff6e019d83c2c23e900b3f75b10a"
+    },
+    {
+      "id": "D41",
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/spawn.rs",
+      "line": 53,
+      "link_valid": true,
+      "sha256": "cbcf674a2c0d5cc0e8b795cfcfdbb75a8f7d72f3b6e023db88bcf3c6ea631fee"
+    },
+    {
+      "id": "D42",
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/wait.rs",
+      "line": 123,
+      "link_valid": true,
+      "sha256": "51f07a8ce45180d5e7efc8b92a924969d9948350c7780326b70ab3f81b191221"
+    },
+    {
+      "id": "D43",
+      "path": "codex-rs/core/src/session/daemon_recovery.rs",
+      "line": 22,
+      "link_valid": true,
+      "sha256": "b80a999886b22c410aa406b3b5926489545e760299bc4bd319d2c478f75b1895"
+    },
+    {
+      "id": "D44",
+      "path": "codex-rs/core/src/stream_events_utils.rs",
+      "line": 168,
+      "link_valid": true,
+      "sha256": "3316d151e21ddacb0f4fb976045b67245296b4e798b168c532dfb69a588eb139"
+    },
+    {
+      "id": "D45",
+      "path": "codex-rs/core/src/tools/handlers/tool_search.rs",
+      "line": 210,
+      "link_valid": true,
+      "sha256": "a2c7df97e4381cd66456cb9fea5efabe21cb1b591df33141ebc55e89736837bf"
+    },
+    {
+      "id": "D46",
+      "path": "codex-rs/core/src/session/turn_input_tests.rs",
+      "line": 856,
+      "link_valid": true,
+      "sha256": "b842bd136aa695e83cbc70292f40818b1d2a0202b9295a3ea46cfd3e0ad64200"
+    },
+    {
+      "id": "D47",
+      "path": "codex-rs/core/tests/suite/compact_resume_fork.rs",
+      "line": 198,
+      "link_valid": true,
+      "sha256": "e1d2cda79f0617835ffe7997b6b32a7f2f390d2e1a56aca1109f3a5b888b8977"
+    },
+    {
+      "id": "D48",
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "line": 220,
+      "link_valid": true,
+      "sha256": "f7230ea314fe03f91fbfc204839b8e8e5907a701ae30dd0cf29cc1bee7bd4287"
+    },
+    {
+      "id": "D49",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "line": 1083,
+      "link_valid": true,
+      "sha256": "42a973710d6eb7e6731b3774cdf30dba89f56fd7685cdeac2857825c08b83612"
+    },
+    {
+      "id": "D50",
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/spawn.rs",
+      "line": 124,
+      "link_valid": true,
+      "sha256": "bd960a5a15544fe57080d383f6a7ea0212923c1fa104ca78b2c379a0fd8c4870"
+    },
+    {
+      "id": "D51",
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/message_tool.rs",
+      "line": 42,
+      "link_valid": true,
+      "sha256": "bcd9b05f785196f211f7e36a072b99c6ec7c332702b677d6ba64f12a675cd27f"
+    },
+    {
+      "id": "D52",
+      "path": "codex-rs/core/src/tasks/review.rs",
+      "line": 54,
+      "link_valid": true,
+      "sha256": "57a27393322d094e70c07eebe2b8c47871d051f0c4d025c0a55d0dd6733e604b"
+    }
+  ],
+  "scenario_count": 22,
+  "diagram_sources": [
+    "dataflow-main.mmd",
+    "dataflow-approval.mmd"
+  ],
+  "diagram_validation": "Source reviewed; no SVG/PNG renderer run.",
+  "runtime_tests_executed": false,
+  "validation_errors": []
+}

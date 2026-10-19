@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant M as 模型服务
+    participant L as 采样循环
+    participant R as ToolRouter
+    participant G as Registry / Hooks
+    participant H as Handler
+    participant O as 审批与执行环境
+    participant C as 历史与客户端
+    M->>L: OutputItemDone / 调用参数
+    L->>R: build_tool_call
+    R->>G: 分发 ToolInvocation
+    G->>G: 校验类型 / PreToolUse / 生命周期
+    G->>H: handle
+    H->>O: 请求相应能力
+    O-->>H: 输出或错误
+    H-->>G: ToolOutput
+    G->>G: PostToolUse / 结果处理
+    G-->>L: 与 call_id 关联的输出项
+    L->>C: 记录 / 通知
+    L->>M: 下一次请求携带结果

@@ -1,0 +1,194 @@
+{
+  "analysis_date": "2026-10-11",
+  "timezone": "Asia/Hong_Kong",
+  "phase": "Research framework and selected source inspection",
+  "commit": "8c0f7011674145da7e10627769fb221c74fbf7a0",
+  "source_worktree_clean": true,
+  "report_file": "2026-10-11_codex-architecture-framework.md",
+  "report_sha256": "a47ae752506659b790f7c3f8d04cae9b87ef0cda1bf6f7f0b3e46fcc8086d852",
+  "chapters": 22,
+  "source_references": [
+    {
+      "id": "S01",
+      "path": "codex-rs/core/src/tasks/regular.rs",
+      "line": 24,
+      "link_valid": true,
+      "sha256": "8ebf86919b855232c8939851193a29157e2cbca2c0ac85fc1f6330327333ca09",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S02",
+      "path": "codex-rs/core/src/session/turn.rs",
+      "line": 164,
+      "link_valid": true,
+      "sha256": "61bdcbc862681633b039e677f2b48069d6988c89bd78e11057d746ba0c0ba885",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S03",
+      "path": "codex-rs/core/src/session/step_context.rs",
+      "line": 25,
+      "link_valid": true,
+      "sha256": "29936c7ab8041f9a04e5b81d6672f960a57ff9b8617b12af5eb09e2418cd2169",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S04",
+      "path": "codex-rs/core/src/tools/router.rs",
+      "line": 85,
+      "link_valid": true,
+      "sha256": "f97420f8a7b117563faad165ae7ad0d020545a2dfffbc46dbbfbdc5251fd939d",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S05",
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "line": 330,
+      "link_valid": true,
+      "sha256": "fc37acd056a78779aeeff497d30bcbba759ea55f469ae2c9e7b8f37f3aeb2dae",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S06",
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "2867fc8655b0a1c59e61f9b99c1e316c1759316a353d7bea0e5d84e8faa7a629",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S07",
+      "path": "codex-rs/ext/extension-api/src/contributors/prompt.rs",
+      "line": 8,
+      "link_valid": true,
+      "sha256": "547d4583df1ffb734f0680aec92aa53b2c8db320aa63dcb6cd69bf762d096d8a",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S08",
+      "path": "codex-rs/ext/extension-api/src/state.rs",
+      "line": 47,
+      "link_valid": true,
+      "sha256": "b7b6064ab9df274fcb52e5457c5e05b2b9cad92f188714939864164f022b49a1",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S09",
+      "path": "codex-rs/app-server/src/extensions.rs",
+      "line": 48,
+      "link_valid": true,
+      "sha256": "e097740f3c33cf84456283ea59a4409e48e10c00d61937604e9fe6474e3ef518",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S10",
+      "path": "codex-rs/ext/memories/src/extension.rs",
+      "line": 57,
+      "link_valid": true,
+      "sha256": "d5f4e55a138a4479e9b6286bd08954a7438d2bfb516c5c8717626a2b38736873",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S11",
+      "path": "codex-rs/memories/write/src/start.rs",
+      "line": 24,
+      "link_valid": true,
+      "sha256": "5a95832c2e8e8e327377d62f94705bafd1102a2aa452552276ae2cfd24da9330",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S12",
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "line": 1688,
+      "link_valid": true,
+      "sha256": "63ab3274451ea56398dcdba2861e8de797608b2939cad189bfb79a8b180cd0c8",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S13",
+      "path": "codex-rs/hooks/src/engine/dispatcher.rs",
+      "line": 30,
+      "link_valid": true,
+      "sha256": "ba1e8c8a6e2489b9f9d1272f208a251cfb3b0383292cb88adb1c57da3b5cc399",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S14",
+      "path": "codex-rs/tui/src/streaming/controller.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "ed394ece313be56bb78f1e0487f1e63af327707585bfbf2c7bf9b01786c58917",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S15",
+      "path": "codex-rs/core/tests/suite/scenarios.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "6ad93d5d351cd79dbf44ca7043c9dfcab14747fffdebeda8ec0c3b5b99bf6e37",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S16",
+      "path": "codex-rs/core/src/state/turn.rs",
+      "line": 30,
+      "link_valid": true,
+      "sha256": "809b6fd12f263c14de85bd2a695de666694568fddb677af80e63bf05c090d53c",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S17",
+      "path": "codex-rs/memories/README.md",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "c9c63a556b0b83dfcba11d78de4c9d8f0db77c452864d3ca5cd32e62f104cdff",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S18",
+      "path": "codex-rs/config/src/loader/README.md",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "98f0251ec2669627da874bb56e56ac4dbe96c17f9438e46e97638cbfd7611154",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S19",
+      "path": "codex-rs/ext/goal/src/extension.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "0af11f45975140a0774e2eb6f64c91db4ebbf5fd7515659e4d741b5790784793",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S20",
+      "path": "codex-rs/core/src/client.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "20e386c51e074b36f0c78d0f2b12d48ae003b7a51c30e4cb117c0195fba93c36",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    },
+    {
+      "id": "S21",
+      "path": "codex-rs/core/src/tools/parallel.rs",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "be06530c709b09c414df6ec4c8c6f26f117c319d144c8d52289327b3c71a6bb6",
+      "inspection": "Selected ranges inspected this turn; whole-file hash is only a reproducibility marker."
+    }
+  ],
+  "not_performed": [
+    "full repository close reading",
+    "build",
+    "repository tests",
+    "live model evaluation",
+    "all-platform sandbox verification"
+  ],
+  "documentation_drift": {
+    "old_core_memories_path_exists": false,
+    "old_read_template_exists": false,
+    "current_read_template_exists": true
+  },
+  "validation_issues": [],
+  "report_update_note": "Added a navigation link to the end-to-end dataflow report; refreshed report hash on 2026-10-11. Original source inspection scope is unchanged."
+}

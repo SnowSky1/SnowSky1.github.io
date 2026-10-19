@@ -1,0 +1,23 @@
+{
+  "analysis_date": "2026-10-11",
+  "timezone": "Asia/Hong_Kong",
+  "repository": "https://github.com/openai/codex.git",
+  "commit": "8c0f7011674145da7e10627769fb221c74fbf7a0",
+  "commit_timestamp": "2026-10-11T06:08:41Z",
+  "commit_subject": "Add connection-bound reply handles for app-server requests (#53049)",
+  "tracked_files": 9136,
+  "workspace_explicit_members": 155,
+  "package_manifests": 161,
+  "rust_files": 5250,
+  "rust_physical_lines": 2049142,
+  "file_types": {
+    ".toml": 182,
+    ".md": 164,
+    ".py": 194,
+    ".rs": 5250,
+    ".js": 4,
+    ".ts": 771,
+    ".sql": 77
+  },
+  "method": "git tracked files, physical lines including blanks/comments/tests, TOML direct local dependency graph; no compiler/type resolution"
+}

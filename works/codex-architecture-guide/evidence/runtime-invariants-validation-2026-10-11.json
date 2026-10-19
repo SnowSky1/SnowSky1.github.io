@@ -1,0 +1,318 @@
+{
+  "analysis_date": "2026-10-11",
+  "timezone": "Asia/Hong_Kong",
+  "repository_commit": "8c0f7011674145da7e10627769fb221c74fbf7a0",
+  "source_worktree_clean": true,
+  "report": "2026-10-11_codex-runtime-invariants.md",
+  "report_sha256": "baa50935c36ee696a705d228640f9329c6e800120c36253afb33922f41f9619e",
+  "source_references": [
+    {
+      "id": "R01",
+      "path": "codex-rs/core/src/session/step_context.rs",
+      "line": 23,
+      "link_valid": true,
+      "sha256": "29936c7ab8041f9a04e5b81d6672f960a57ff9b8617b12af5eb09e2418cd2169"
+    },
+    {
+      "id": "R02",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 3825,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "R03",
+      "path": "codex-rs/core/src/session/thread_settings.rs",
+      "line": 19,
+      "link_valid": true,
+      "sha256": "e04c434a60d61e937bc5ec8f3002666b82b8fc5cacc293e134230a535f4e9b7f"
+    },
+    {
+      "id": "R04",
+      "path": "codex-rs/core/src/session/step_activation.rs",
+      "line": 229,
+      "link_valid": true,
+      "sha256": "d583e088304ffdf04fd18eab6b4b26e347e0d222ca139692614afc6b58cf642c"
+    },
+    {
+      "id": "R05",
+      "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+      "line": 215,
+      "link_valid": true,
+      "sha256": "39b3de46c9d637736135f4bc324f564b64587d63661752675395523376c83030"
+    },
+    {
+      "id": "R06",
+      "path": "codex-rs/core/src/session/step_settings.rs",
+      "line": 22,
+      "link_valid": true,
+      "sha256": "90bcaecf14cb2b4794321feb11d367cd55fdf74437a692c1a2ed556079764673"
+    },
+    {
+      "id": "R07",
+      "path": "codex-rs/core/src/session/world_state.rs",
+      "line": 59,
+      "link_valid": true,
+      "sha256": "1db8a148e5233c898ef90162d67aa068d083228286ae1fcab2f9522a1fdfae3d"
+    },
+    {
+      "id": "R08",
+      "path": "codex-rs/core/src/context_manager/updates.rs",
+      "line": 10,
+      "link_valid": true,
+      "sha256": "757eaeeeb8ed72f1518a5ff441b75198e31f83e26e61d52f4533e814f1358a8f"
+    },
+    {
+      "id": "R09",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 4319,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "R10",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 3719,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "R11",
+      "path": "codex-rs/core/src/context/world_state/mod.rs",
+      "line": 303,
+      "link_valid": true,
+      "sha256": "296d38eadb5fe6b256e95c0f4259c1dacfb91732eee80e1ad4d36ee365cbab4c"
+    },
+    {
+      "id": "R12",
+      "path": "codex-rs/core/src/context/world_state/mod.rs",
+      "line": 484,
+      "link_valid": true,
+      "sha256": "296d38eadb5fe6b256e95c0f4259c1dacfb91732eee80e1ad4d36ee365cbab4c"
+    },
+    {
+      "id": "R13",
+      "path": "codex-rs/core/src/context/world_state/agents_md.rs",
+      "line": 44,
+      "link_valid": true,
+      "sha256": "32168af201a4605f2916dbbe2a3c394dc8cb6fb2fb5e76036b699d740ab178a3"
+    },
+    {
+      "id": "R14",
+      "path": "codex-rs/core/src/context/world_state/top_level_tools.rs",
+      "line": 139,
+      "link_valid": true,
+      "sha256": "681cfeeb4af563bd9c6b17d2cfc5f58a585055c2d0b0465e677518f900222428"
+    },
+    {
+      "id": "R15",
+      "path": "codex-rs/core/src/tools/spec_plan.rs",
+      "line": 121,
+      "link_valid": true,
+      "sha256": "6526a56e34500df68f3ddcec9312b44fa621e2153ff1924e6a2632a6a34938d1"
+    },
+    {
+      "id": "R16",
+      "path": "codex-rs/core/src/session/mcp_runtime.rs",
+      "line": 49,
+      "link_valid": true,
+      "sha256": "898d29b95f91ed137e5d41671be8c182768328355099bc757a16fe8de6cee56f"
+    },
+    {
+      "id": "R17",
+      "path": "codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs",
+      "line": 537,
+      "link_valid": true,
+      "sha256": "f717691b2121c953f4e16d0ba89bbcaa1361b7483cbf5f22be716498797b8ae8"
+    },
+    {
+      "id": "R18",
+      "path": "codex-rs/core/src/session/turn_context.rs",
+      "line": 473,
+      "link_valid": true,
+      "sha256": "ba94942f53da7c656af06a5a7c479ffb50862b85b0d5f4d5e034bac789888e63"
+    },
+    {
+      "id": "R19",
+      "path": "codex-rs/core/src/context/contextual_user_message.rs",
+      "line": 39,
+      "link_valid": true,
+      "sha256": "d48f7e8dbf8d1a72671d8923da3b93ee722e2fd149878f6f0e6c381a741674a8"
+    },
+    {
+      "id": "R20",
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "line": 394,
+      "link_valid": true,
+      "sha256": "2867fc8655b0a1c59e61f9b99c1e316c1759316a353d7bea0e5d84e8faa7a629"
+    },
+    {
+      "id": "R21",
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "line": 701,
+      "link_valid": true,
+      "sha256": "fc37acd056a78779aeeff497d30bcbba759ea55f469ae2c9e7b8f37f3aeb2dae"
+    },
+    {
+      "id": "R22",
+      "path": "codex-rs/core/src/session/mod.rs",
+      "line": 5023,
+      "link_valid": true,
+      "sha256": "93e19636a14c46584bfabe64883e2e5ff8aee3b2a73967596f48b45fb45065fc"
+    },
+    {
+      "id": "R23",
+      "path": "codex-rs/core/src/stream_events_utils.rs",
+      "line": 359,
+      "link_valid": true,
+      "sha256": "3316d151e21ddacb0f4fb976045b67245296b4e798b168c532dfb69a588eb139"
+    },
+    {
+      "id": "R24",
+      "path": "codex-rs/app-server-client/src/server_request.rs",
+      "line": 12,
+      "link_valid": true,
+      "sha256": "471e6644b5e37629474f794ba5cd79120644ea04f498321a019d93b3b2312237"
+    },
+    {
+      "id": "R25",
+      "path": "codex-rs/core/src/client.rs",
+      "line": 1468,
+      "link_valid": true,
+      "sha256": "20e386c51e074b36f0c78d0f2b12d48ae003b7a51c30e4cb117c0195fba93c36"
+    },
+    {
+      "id": "R26",
+      "path": "codex-rs/core/src/context_manager/normalize.rs",
+      "line": 21,
+      "link_valid": true,
+      "sha256": "4ac475b7a11159f5132baaf8fa4f126ec0254393963aac6150e6e2fb6c887edb"
+    },
+    {
+      "id": "R27",
+      "path": "codex-rs/core/src/context_manager/history.rs",
+      "line": 555,
+      "link_valid": true,
+      "sha256": "0219f139d0d2d4f348f98468de551e899072f7e53af34b5b460a9ff6741e1051"
+    },
+    {
+      "id": "R28",
+      "path": "codex-rs/app-server-transport/src/transport/mod.rs",
+      "line": 228,
+      "link_valid": true,
+      "sha256": "3d9696a60255f90404ffd00864b426242963f1ea54fe0d54eb635574ec6e08e8"
+    },
+    {
+      "id": "R29",
+      "path": "codex-rs/core/src/session/step_activation_tests.rs",
+      "line": 594,
+      "link_valid": true,
+      "sha256": "858e4ffc3187b3d4328f9eebbddf1cfe1f70dc4d21610c07b1db3b203be5d4b2"
+    },
+    {
+      "id": "R30",
+      "path": "codex-rs/core/src/session/step_activation_tests.rs",
+      "line": 744,
+      "link_valid": true,
+      "sha256": "858e4ffc3187b3d4328f9eebbddf1cfe1f70dc4d21610c07b1db3b203be5d4b2"
+    },
+    {
+      "id": "R31",
+      "path": "codex-rs/app-server-transport/src/transport/mod.rs",
+      "line": 466,
+      "link_valid": true,
+      "sha256": "3d9696a60255f90404ffd00864b426242963f1ea54fe0d54eb635574ec6e08e8"
+    },
+    {
+      "id": "R32",
+      "path": "codex-rs/core/src/context/world_state/agents_md_tests.rs",
+      "line": 6,
+      "link_valid": true,
+      "sha256": "a2cb55941c9369475844f60a4aa2f235554ef1baa941f5a8e0387a06525a8a31"
+    },
+    {
+      "id": "R33",
+      "path": "codex-rs/core/tests/suite/scenarios_incremental_tools_resume.rs",
+      "line": 54,
+      "link_valid": true,
+      "sha256": "0c80ba80aefc2ee8ef5dcf81544e99399b146f44a199790c07909e29f3583278"
+    },
+    {
+      "id": "R34",
+      "path": "codex-rs/core/tests/suite/snapshots/all__suite__scenarios__incremental_tools_resume__legacy_resume_remote_compaction.snap",
+      "line": 1,
+      "link_valid": true,
+      "sha256": "483d5bd3793700b7b711dd74c77bdaf2238b722c4daa855b3b885a6510c1d5ab"
+    },
+    {
+      "id": "R35",
+      "path": "codex-rs/core/src/tasks/mod.rs",
+      "line": 631,
+      "link_valid": true,
+      "sha256": "768833580cb481f295171cdc4bf71bffba3705d14ff4eceaf1317b6a2c1b8ffd"
+    },
+    {
+      "id": "R36",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "line": 1908,
+      "link_valid": true,
+      "sha256": "42a973710d6eb7e6731b3774cdf30dba89f56fd7685cdeac2857825c08b83612"
+    },
+    {
+      "id": "R37",
+      "path": "codex-rs/core/src/session/turn.rs",
+      "line": 2462,
+      "link_valid": true,
+      "sha256": "61bdcbc862681633b039e677f2b48069d6988c89bd78e11057d746ba0c0ba885"
+    },
+    {
+      "id": "R38",
+      "path": "codex-rs/core/src/context_manager/history_user_authorization.rs",
+      "line": 105,
+      "link_valid": true,
+      "sha256": "f6020fba9fd125682c85895ca44a78500b357b7096691b228d84cf184fb29065"
+    },
+    {
+      "id": "R39",
+      "path": "codex-rs/app-server/src/outgoing_message.rs",
+      "line": 668,
+      "link_valid": true,
+      "sha256": "784e9f538eea4def26e33532206541bcecce0f94bea2c8fd2b7cb30463602617"
+    },
+    {
+      "id": "R40",
+      "path": "codex-rs/app-server-client/src/server_request_tests.rs",
+      "line": 9,
+      "link_valid": true,
+      "sha256": "75204a89ea9cc9866139ad7df691e05dc9cde8bae87cb739c1235364d6162472"
+    },
+    {
+      "id": "R41",
+      "path": "codex-rs/core/src/session/handlers.rs",
+      "line": 605,
+      "link_valid": true,
+      "sha256": "6de2ec10b29495c9746d8983702d0542be482bf2771aa3cecdd7da278108ce9a"
+    }
+  ],
+  "diagram_sources": [
+    "runtime-context-flow.mmd",
+    "runtime-step-update.mmd",
+    "runtime-tool-order.mmd"
+  ],
+  "diagram_rendered": false,
+  "verification_performed": [
+    "Source-link existence and line-bound checks",
+    "Markdown reference and code-fence checks",
+    "Read and parse saved snapshot request/window structure",
+    "Check saved snapshot name in its source test",
+    "Record source hashes and Git baseline"
+  ],
+  "rust_tests_executed": false,
+  "live_agent_tasks_executed": false,
+  "toolchain_on_path": {
+    "cargo": false,
+    "rustc": false,
+    "bazel": false
+  },
+  "validation_errors": []
+}

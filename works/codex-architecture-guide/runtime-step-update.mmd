@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant U as 设置更新请求
+    participant C as Core
+    participant L as 模型元数据解析
+    participant S as 正在运行的任务
+    participant N as 下一 Step
+    U->>C: 指定 turn 的稀疏更新
+    C->>C: 捕获原 task.done、TurnContext、settings
+    C->>L: 异步准备候选
+    S->>S: 原 step 继续运行
+    L-->>C: 候选 settings
+    C->>C: 复查原任务身份与当前授权
+    alt 原任务仍有效且允许更新
+        C->>C: 发布 next_step_settings
+        C-->>U: Applied
+        N->>C: 捕获请求视图
+        C-->>N: 新 settings 与匹配环境
+    else 任务已结束或被替换
+        C-->>U: TargetUnavailable
+    else 违反约束
+        C-->>U: Rejected
+    end

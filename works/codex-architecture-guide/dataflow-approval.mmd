@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant M as 模型
+    participant T as 工具运行时
+    participant C as Core
+    participant A as App Server
+    participant U as 用户界面
+    participant E as 执行环境
+    M->>T: 完整工具调用
+    T->>T: Hook、参数与策略检查
+    T->>C: 请求审批
+    C->>C: 登记 pending approval
+    C->>A: 审批事件
+    A->>U: 带 ID 的服务端请求
+    U->>A: 用户决定
+    A->>C: 对应审批回复
+    C-->>T: 唤醒等待中的调用
+    alt 允许
+        T->>E: 执行
+        E-->>T: 输出与副作用结果
+    else 拒绝或取消
+        T->>T: 形成拒绝/取消结果
+    end
+    T->>C: 工具结果进入历史
+    C->>M: 后续请求携带结果

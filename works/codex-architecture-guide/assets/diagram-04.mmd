@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant M as 模型
+    participant H as CodeModeService
+    participant V as Cell runtime
+    participant D as Delegate / Broker
+    participant T as 宿主工具系统
+    M->>H: exec(code)
+    H->>V: execute + step delegate
+    V->>D: invoke_tool
+    D->>T: 路由嵌套工具
+    T-->>V: 结构化结果
+    V-->>H: 输出 / 让出观察 / 完成
+    H-->>M: cell 状态与结果
+    M->>H: wait(cell)

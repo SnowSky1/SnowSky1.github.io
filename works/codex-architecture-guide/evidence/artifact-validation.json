@@ -1,0 +1,11 @@
+{
+  "document_count": 13,
+  "chinese_characters": 21806,
+  "html_links_checked": 746,
+  "source_and_manifest_sections": 259,
+  "unique_packages": 161,
+  "javascript_syntax": "passed (node --check)",
+  "svg_xml": "passed",
+  "external_script_dependencies": 0,
+  "scope": "Report artifact validation only, not upstream Codex runtime testing"
+}

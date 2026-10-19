@@ -1,0 +1,3612 @@
+{
+  "method": "All local normal Cargo.toml dependencies, including target-specific dependencies as a union; dev/build excluded; no feature/cfg evaluation. Grouping is an analytical reading aid, not an enforced layer model.",
+  "crates": [
+    {
+      "name": "codex-agent-graph-store",
+      "path": "codex-rs/agent-graph-store",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-protocol",
+        "codex-state"
+      ],
+      "rust_files": 5,
+      "rust_lines": 479,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-agent-identity",
+      "path": "codex-rs/agent-identity",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-http-client",
+        "codex-protocol"
+      ],
+      "rust_files": 1,
+      "rust_lines": 1000,
+      "dependents": [
+        "codex-login",
+        "codex-model-provider"
+      ]
+    },
+    {
+      "name": "codex-agent-message-board-client",
+      "path": "codex-rs/agent-message-board-client",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-agent-message-board-extension",
+        "codex-extension-api",
+        "codex-http-client",
+        "codex-protocol"
+      ],
+      "rust_files": 5,
+      "rust_lines": 920,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-agent-roles",
+      "path": "codex-rs/agent-roles",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-config",
+        "codex-file-system",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 4,
+      "rust_lines": 592,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-analytics",
+      "path": "codex-rs/analytics",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-app-server-protocol",
+        "codex-git-utils",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-state",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 29,
+      "rust_lines": 17641,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-external-agent-migration",
+        "codex-goal-extension",
+        "codex-guardian-reviewer",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-skills-extension",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-ansi-escape",
+      "path": "codex-rs/ansi-escape",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 142,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-app-server-client",
+      "path": "codex-rs/app-server-client",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-app-server",
+        "codex-app-server-protocol",
+        "codex-arg0",
+        "codex-config",
+        "codex-core",
+        "codex-exec-server",
+        "codex-feedback",
+        "codex-protocol",
+        "codex-uds",
+        "codex-utils-absolute-path",
+        "codex-utils-rustls-provider"
+      ],
+      "rust_files": 6,
+      "rust_lines": 3644,
+      "dependents": [
+        "codex-exec",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-app-server-daemon",
+      "path": "codex-rs/app-server-daemon",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-app-server-protocol",
+        "codex-app-server-transport",
+        "codex-http-client",
+        "codex-install-context",
+        "codex-uds",
+        "codex-utils-home-dir"
+      ],
+      "rust_files": 34,
+      "rust_lines": 10980,
+      "dependents": [
+        "codex-cli",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-app-server-protocol-noop-macros",
+      "path": "codex-rs/app-server-protocol-noop-macros",
+      "group": "应用协议与宿主",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 20,
+      "dependents": [
+        "codex-app-server-protocol"
+      ]
+    },
+    {
+      "name": "codex-app-server-protocol",
+      "path": "codex-rs/app-server-protocol",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-app-server-protocol-noop-macros",
+        "codex-experimental-api-macros",
+        "codex-extension-items",
+        "codex-history",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-secrets",
+        "codex-shell-command",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-utils-redacted-string"
+      ],
+      "rust_files": 68,
+      "rust_lines": 36208,
+      "dependents": [
+        "app_test_support",
+        "codex-analytics",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-app-server-daemon",
+        "codex-app-server-test-client",
+        "codex-app-server-transport",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-thread-store",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-app-server-test-client",
+      "path": "codex-rs/app-server-test-client",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-app-server-protocol",
+        "codex-core",
+        "codex-otel",
+        "codex-protocol",
+        "codex-utils-cli"
+      ],
+      "rust_files": 9,
+      "rust_lines": 3931,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-app-server-transport",
+      "path": "codex-rs/app-server-transport",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-api",
+        "codex-app-server-protocol",
+        "codex-core",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-protocol",
+        "codex-state",
+        "codex-uds",
+        "codex-utils-absolute-path",
+        "codex-utils-rustls-provider",
+        "codex-websocket-auth",
+        "codex-websocket-client"
+      ],
+      "rust_files": 34,
+      "rust_lines": 18385,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-daemon"
+      ]
+    },
+    {
+      "name": "codex-app-server",
+      "path": "codex-rs/app-server",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-agent-extension",
+        "codex-analytics",
+        "codex-app-server-protocol",
+        "codex-app-server-transport",
+        "codex-arg0",
+        "codex-aws-auth",
+        "codex-backend-client",
+        "codex-chatgpt",
+        "codex-cloud-config",
+        "codex-code-mode",
+        "codex-config",
+        "codex-connectors",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-diagnostics",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-external-agent-migration",
+        "codex-features",
+        "codex-feedback",
+        "codex-file-search",
+        "codex-file-watcher",
+        "codex-git-attribution",
+        "codex-git-utils",
+        "codex-goal-extension",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-home",
+        "codex-hooks",
+        "codex-http-client",
+        "codex-image-generation-extension",
+        "codex-login",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-plugin",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-queue-extension",
+        "codex-rmcp-client",
+        "codex-rollout",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-skills-extension",
+        "codex-state",
+        "codex-thread-store",
+        "codex-tools",
+        "codex-user-verification",
+        "codex-utils-absolute-path",
+        "codex-utils-cli",
+        "codex-utils-json-to-toml",
+        "codex-utils-path-uri",
+        "codex-utils-process",
+        "codex-utils-pty",
+        "codex-web-search-extension",
+        "codex-websocket-auth",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 338,
+      "rust_lines": 190756,
+      "dependents": [
+        "codex-app-server-client",
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "app_test_support",
+      "path": "codex-rs/app-server/tests/common",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-app-server-protocol",
+        "codex-config",
+        "codex-core",
+        "codex-exec-server",
+        "codex-features",
+        "codex-login",
+        "codex-model-provider",
+        "codex-protocol",
+        "codex-utils-cargo-bin",
+        "core_test_support"
+      ],
+      "rust_files": 14,
+      "rust_lines": 4090,
+      "dependents": []
+    },
+    {
+      "name": "codex-apply-patch",
+      "path": "codex-rs/apply-patch",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-exec-server",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 16,
+      "rust_lines": 5638,
+      "dependents": [
+        "codex-arg0",
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-arg0",
+      "path": "codex-rs/arg0",
+      "group": "客户端与启动",
+      "deps": [
+        "codex-apply-patch",
+        "codex-async-utils",
+        "codex-exec-server",
+        "codex-install-context",
+        "codex-linux-sandbox",
+        "codex-sandboxing",
+        "codex-utils-absolute-path",
+        "codex-utils-home-dir",
+        "codex-utils-pty",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 1,
+      "rust_lines": 766,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-cli",
+        "codex-core-api",
+        "codex-exec",
+        "codex-test-binary-support",
+        "codex-tui",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-async-utils",
+      "path": "codex-rs/async-utils",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 110,
+      "dependents": [
+        "codex-arg0",
+        "codex-cloud-config",
+        "codex-core",
+        "codex-mcp",
+        "codex-protocol"
+      ]
+    },
+    {
+      "name": "codex-attachment-store",
+      "path": "codex-rs/attachment-store",
+      "group": "历史存储与工作区",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 311,
+      "dependents": [
+        "codex-core",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-aws-auth",
+      "path": "codex-rs/aws-auth",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client"
+      ],
+      "rust_files": 6,
+      "rust_lines": 1313,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-model-provider"
+      ]
+    },
+    {
+      "name": "codex-backend-client",
+      "path": "codex-rs/backend-client",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-api",
+        "codex-backend-openapi-models",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-protocol"
+      ],
+      "rust_files": 21,
+      "rust_lines": 4988,
+      "dependents": [
+        "codex-app-server",
+        "codex-cloud-config",
+        "codex-cloud-tasks-client",
+        "codex-git-attribution",
+        "codex-memories-write",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-build-info",
+      "path": "codex-rs/build-info",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-install-context"
+      ],
+      "rust_files": 3,
+      "rust_lines": 360,
+      "dependents": [
+        "codex-cli",
+        "codex-exec-server",
+        "codex-realtime-webrtc",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-bwrap",
+      "path": "codex-rs/bwrap",
+      "group": "执行环境与权限",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 151,
+      "dependents": []
+    },
+    {
+      "name": "codex-chatgpt",
+      "path": "codex-rs/chatgpt",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-connectors",
+        "codex-core",
+        "codex-git-utils",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-plugin",
+        "codex-utils-cli"
+      ],
+      "rust_files": 8,
+      "rust_lines": 992,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-cli",
+      "path": "codex-rs/cli",
+      "group": "客户端与启动",
+      "deps": [
+        "codex-api",
+        "codex-app-server",
+        "codex-app-server-daemon",
+        "codex-app-server-protocol",
+        "codex-app-server-test-client",
+        "codex-arg0",
+        "codex-aws-auth",
+        "codex-build-info",
+        "codex-chatgpt",
+        "codex-cloud-config",
+        "codex-cloud-tasks",
+        "codex-config",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-execpolicy",
+        "codex-extension-api",
+        "codex-features",
+        "codex-git-attribution",
+        "codex-git-utils",
+        "codex-history",
+        "codex-home",
+        "codex-http-client",
+        "codex-install-context",
+        "codex-login",
+        "codex-mcp",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-models-manager",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-responses-api-proxy",
+        "codex-rmcp-client",
+        "codex-rollout",
+        "codex-rollout-trace",
+        "codex-sandboxing",
+        "codex-skills-extension",
+        "codex-state",
+        "codex-stdio-to-uds",
+        "codex-tcp-tunnel",
+        "codex-terminal-detection",
+        "codex-thread-store",
+        "codex-tui",
+        "codex-utils-absolute-path",
+        "codex-utils-cli",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-process",
+        "codex-utils-redacted-string",
+        "codex-websocket-auth",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 103,
+      "rust_lines": 41518,
+      "dependents": []
+    },
+    {
+      "name": "codex-cloud-client",
+      "path": "codex-rs/cloud-client",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client"
+      ],
+      "rust_files": 5,
+      "rust_lines": 693,
+      "dependents": []
+    },
+    {
+      "name": "codex-cloud-config",
+      "path": "codex-rs/cloud-config",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-async-utils",
+        "codex-backend-client",
+        "codex-config",
+        "codex-http-client",
+        "codex-login",
+        "codex-otel",
+        "codex-protocol"
+      ],
+      "rust_files": 10,
+      "rust_lines": 3353,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-exec",
+        "codex-tui",
+        "codex-windows-sandbox-service"
+      ]
+    },
+    {
+      "name": "codex-cloud-tasks-client",
+      "path": "codex-rs/cloud-tasks-client",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-api",
+        "codex-backend-client",
+        "codex-git-utils",
+        "codex-http-client"
+      ],
+      "rust_files": 3,
+      "rust_lines": 1117,
+      "dependents": [
+        "codex-cloud-tasks",
+        "codex-cloud-tasks-mock-client"
+      ]
+    },
+    {
+      "name": "codex-cloud-tasks-mock-client",
+      "path": "codex-rs/cloud-tasks-mock-client",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-cloud-tasks-client"
+      ],
+      "rust_files": 2,
+      "rust_lines": 270,
+      "dependents": [
+        "codex-cloud-tasks"
+      ]
+    },
+    {
+      "name": "codex-cloud-tasks",
+      "path": "codex-rs/cloud-tasks",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-cloud-tasks-client",
+        "codex-cloud-tasks-mock-client",
+        "codex-core",
+        "codex-git-utils",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-tui",
+        "codex-utils-cli"
+      ],
+      "rust_files": 11,
+      "rust_lines": 5403,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-code-mode-host",
+      "path": "codex-rs/code-mode-host",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-code-mode-protocol",
+        "codex-code-mode-runtime",
+        "codex-http-client",
+        "codex-otel",
+        "codex-otel-trace-websocket",
+        "codex-protocol"
+      ],
+      "rust_files": 34,
+      "rust_lines": 9984,
+      "dependents": []
+    },
+    {
+      "name": "codex-code-mode-protocol",
+      "path": "codex-rs/code-mode-protocol",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-protocol"
+      ],
+      "rust_files": 20,
+      "rust_lines": 5023,
+      "dependents": [
+        "codex-code-mode",
+        "codex-code-mode-host",
+        "codex-code-mode-runtime"
+      ]
+    },
+    {
+      "name": "codex-code-mode-runtime",
+      "path": "codex-rs/code-mode-runtime",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-code-mode-protocol",
+        "codex-protocol"
+      ],
+      "rust_files": 27,
+      "rust_lines": 8961,
+      "dependents": [
+        "codex-code-mode-host"
+      ]
+    },
+    {
+      "name": "codex-code-mode",
+      "path": "codex-rs/code-mode",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-code-mode-protocol",
+        "codex-http-client",
+        "codex-install-context",
+        "codex-otel",
+        "codex-protocol"
+      ],
+      "rust_files": 31,
+      "rust_lines": 9351,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-rollout-trace",
+        "codex-tools"
+      ]
+    },
+    {
+      "name": "codex-api",
+      "path": "codex-rs/codex-api",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-client",
+        "codex-http-client",
+        "codex-protocol",
+        "codex-utils-rustls-provider",
+        "codex-websocket-client"
+      ],
+      "rust_files": 53,
+      "rust_lines": 17386,
+      "dependents": [
+        "codex-app-server-transport",
+        "codex-backend-client",
+        "codex-cli",
+        "codex-cloud-tasks-client",
+        "codex-core",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-guardian-v2",
+        "codex-image-generation-extension",
+        "codex-mcp",
+        "codex-model-provider",
+        "codex-otel",
+        "codex-response-debug-context",
+        "codex-rmcp-client",
+        "codex-web-search-extension"
+      ]
+    },
+    {
+      "name": "codex-backend-openapi-models",
+      "path": "codex-rs/codex-backend-openapi-models",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 22,
+      "rust_lines": 1254,
+      "dependents": [
+        "codex-backend-client"
+      ]
+    },
+    {
+      "name": "codex-client",
+      "path": "codex-rs/codex-client",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client"
+      ],
+      "rust_files": 5,
+      "rust_lines": 300,
+      "dependents": [
+        "codex-api",
+        "codex-core",
+        "codex-history-notes-extension",
+        "codex-model-provider-info"
+      ]
+    },
+    {
+      "name": "codex-experimental-api-macros",
+      "path": "codex-rs/codex-experimental-api-macros",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 310,
+      "dependents": [
+        "codex-app-server-protocol"
+      ]
+    },
+    {
+      "name": "codex-home",
+      "path": "codex-rs/codex-home",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-extension-api",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 3,
+      "rust_lines": 325,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core-api",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-mcp",
+      "path": "codex-rs/codex-mcp",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-api",
+        "codex-async-utils",
+        "codex-config",
+        "codex-connectors",
+        "codex-diagnostics",
+        "codex-exec-server",
+        "codex-login",
+        "codex-model-provider",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rmcp-client",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-utils-process"
+      ],
+      "rust_files": 53,
+      "rust_lines": 26094,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-extension-api",
+        "codex-guardian-reviewer",
+        "codex-mcp-extension",
+        "codex-skills-extension"
+      ]
+    },
+    {
+      "name": "codex-collaboration-mode-templates",
+      "path": "codex-rs/collaboration-mode-templates",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 2,
+      "dependents": [
+        "codex-prompts"
+      ]
+    },
+    {
+      "name": "codex-config-schema",
+      "path": "codex-rs/config-schema",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-config"
+      ],
+      "rust_files": 1,
+      "rust_lines": 22,
+      "dependents": []
+    },
+    {
+      "name": "codex-config",
+      "path": "codex-rs/config",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-execpolicy",
+        "codex-features",
+        "codex-file-system",
+        "codex-git-utils",
+        "codex-model-provider-info",
+        "codex-network-proxy",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-redacted-string",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 96,
+      "rust_lines": 31232,
+      "dependents": [
+        "app_test_support",
+        "codex-agent-roles",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-cli",
+        "codex-cloud-config",
+        "codex-config-schema",
+        "codex-connectors",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-external-agent-migration",
+        "codex-guardian-v2",
+        "codex-hooks",
+        "codex-login",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-memories-write",
+        "codex-message-history",
+        "codex-plugin",
+        "codex-rmcp-client",
+        "codex-skills-extension",
+        "codex-tui",
+        "codex-windows-sandbox-service",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-connectors",
+      "path": "codex-rs/connectors",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-config",
+        "codex-login",
+        "codex-otel",
+        "codex-plugin",
+        "codex-protocol"
+      ],
+      "rust_files": 20,
+      "rust_lines": 5362,
+      "dependents": [
+        "codex-app-server",
+        "codex-chatgpt",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-tools",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-context-fragments",
+      "path": "codex-rs/context-fragments",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-string"
+      ],
+      "rust_files": 8,
+      "rust_lines": 518,
+      "dependents": [
+        "codex-core",
+        "codex-extension-api",
+        "codex-guardian-context",
+        "codex-guardian-v2",
+        "codex-prompts",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-core-api",
+      "path": "codex-rs/core-api",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-analytics",
+        "codex-app-server-protocol",
+        "codex-arg0",
+        "codex-config",
+        "codex-core",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-features",
+        "codex-history",
+        "codex-home",
+        "codex-image-generation-extension",
+        "codex-login",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-protocol",
+        "codex-state",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 1,
+      "rust_lines": 150,
+      "dependents": [
+        "codex-thread-manager-sample"
+      ]
+    },
+    {
+      "name": "codex-core-plugin-common",
+      "path": "codex-rs/core-plugin-common",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 4,
+      "rust_lines": 209,
+      "dependents": [
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-plugin"
+      ]
+    },
+    {
+      "name": "codex-core-plugins",
+      "path": "codex-rs/core-plugins",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-app-server-protocol",
+        "codex-config",
+        "codex-connectors",
+        "codex-core-plugin-common",
+        "codex-exec-server",
+        "codex-git-utils",
+        "codex-hooks",
+        "codex-http-client",
+        "codex-login",
+        "codex-mcp",
+        "codex-model-provider",
+        "codex-otel",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-utils-process"
+      ],
+      "rust_files": 93,
+      "rust_lines": 49027,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-external-agent-migration",
+        "codex-mcp-extension",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-core",
+      "path": "codex-rs/core",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-agent-graph-store",
+        "codex-agent-message-board-client",
+        "codex-agent-message-board-extension",
+        "codex-agent-roles",
+        "codex-analytics",
+        "codex-api",
+        "codex-app-server-protocol",
+        "codex-apply-patch",
+        "codex-async-utils",
+        "codex-attachment-store",
+        "codex-client",
+        "codex-code-mode",
+        "codex-config",
+        "codex-connectors",
+        "codex-context-fragments",
+        "codex-core-plugins",
+        "codex-diagnostics",
+        "codex-exec-server",
+        "codex-execpolicy",
+        "codex-extension-api",
+        "codex-extension-items",
+        "codex-features",
+        "codex-feedback",
+        "codex-file-system",
+        "codex-git-utils",
+        "codex-guardian-context",
+        "codex-guardian-reviewer",
+        "codex-history",
+        "codex-hooks",
+        "codex-http-client",
+        "codex-install-context",
+        "codex-login",
+        "codex-mcp",
+        "codex-memories-read",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-plugin",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-response-debug-context",
+        "codex-rmcp-client",
+        "codex-rollout",
+        "codex-rollout-trace",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-skills-extension",
+        "codex-state",
+        "codex-terminal-detection",
+        "codex-thread-store",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-audio",
+        "codex-utils-cache",
+        "codex-utils-git-discovery",
+        "codex-utils-home-dir",
+        "codex-utils-image",
+        "codex-utils-output-truncation",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-utils-process",
+        "codex-utils-pty",
+        "codex-utils-stream-parser",
+        "codex-utils-string",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 838,
+      "rust_lines": 443346,
+      "dependents": [
+        "app_test_support",
+        "codex-agent-extension",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-app-server-test-client",
+        "codex-app-server-transport",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-cloud-tasks",
+        "codex-core-api",
+        "codex-exec",
+        "codex-external-agent-migration",
+        "codex-goal-extension",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-image-generation-extension",
+        "codex-lmstudio",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-ollama",
+        "codex-queue-extension",
+        "codex-utils-oss",
+        "codex-web-search-extension",
+        "codex-windows-sandbox-service",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "core_test_support",
+      "path": "codex-rs/core/tests/common",
+      "group": "会话与智能体运行时",
+      "deps": [
+        "codex-analytics",
+        "codex-arg0",
+        "codex-attachment-store",
+        "codex-config",
+        "codex-core",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-features",
+        "codex-guardian-v2",
+        "codex-home",
+        "codex-hooks",
+        "codex-login",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-protocol",
+        "codex-thread-store",
+        "codex-utils-absolute-path",
+        "codex-utils-cargo-bin",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 19,
+      "rust_lines": 8700,
+      "dependents": [
+        "app_test_support"
+      ]
+    },
+    {
+      "name": "codex-diagnostics",
+      "path": "codex-rs/diagnostics",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 268,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-mcp"
+      ]
+    },
+    {
+      "name": "codex-exec-server-protocol",
+      "path": "codex-rs/exec-server-protocol",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-file-system",
+        "codex-install-context",
+        "codex-mxc-sandbox",
+        "codex-network-proxy",
+        "codex-protocol",
+        "codex-shell-command",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 10,
+      "rust_lines": 2923,
+      "dependents": [
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-utils-plugins"
+      ]
+    },
+    {
+      "name": "codex-exec-server",
+      "path": "codex-rs/exec-server",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-api",
+        "codex-build-info",
+        "codex-config",
+        "codex-core-plugin-common",
+        "codex-exec-server-protocol",
+        "codex-file-system",
+        "codex-file-watcher",
+        "codex-http-client",
+        "codex-linux-sandbox",
+        "codex-mxc-sandbox",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-protocol",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-uds",
+        "codex-utils-absolute-path",
+        "codex-utils-home-dir",
+        "codex-utils-path-uri",
+        "codex-utils-process",
+        "codex-utils-pty",
+        "codex-utils-redacted-string",
+        "codex-utils-rustls-provider",
+        "codex-websocket-auth",
+        "codex-websocket-client"
+      ],
+      "rust_files": 189,
+      "rust_lines": 66326,
+      "dependents": [
+        "app_test_support",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-apply-patch",
+        "codex-arg0",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-exec-server-test-support",
+        "codex-image-generation-extension",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-rmcp-client",
+        "codex-skills-extension",
+        "codex-tui",
+        "codex-utils-plugins",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-exec-server-test-support",
+      "path": "codex-rs/exec-server/tests/support",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-exec-server",
+        "codex-http-client"
+      ],
+      "rust_files": 2,
+      "rust_lines": 125,
+      "dependents": []
+    },
+    {
+      "name": "codex-exec",
+      "path": "codex-rs/exec",
+      "group": "客户端与启动",
+      "deps": [
+        "codex-app-server-client",
+        "codex-app-server-protocol",
+        "codex-arg0",
+        "codex-cloud-config",
+        "codex-config",
+        "codex-core",
+        "codex-features",
+        "codex-feedback",
+        "codex-git-utils",
+        "codex-history",
+        "codex-login",
+        "codex-model-provider-info",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-utils-absolute-path",
+        "codex-utils-cli",
+        "codex-utils-oss",
+        "codex-utils-path-uri",
+        "codex-utils-sandbox-summary",
+        "codex-worktree"
+      ],
+      "rust_files": 36,
+      "rust_lines": 12970,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-execpolicy",
+      "path": "codex-rs/execpolicy",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 13,
+      "rust_lines": 2975,
+      "dependents": [
+        "codex-cli",
+        "codex-config",
+        "codex-core",
+        "codex-prompts",
+        "codex-protocol"
+      ]
+    },
+    {
+      "name": "codex-agent-message-board-extension",
+      "path": "codex-rs/ext/agent-message-board",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-extension-api",
+        "codex-protocol",
+        "codex-state",
+        "codex-tools"
+      ],
+      "rust_files": 21,
+      "rust_lines": 4984,
+      "dependents": [
+        "codex-agent-message-board-client",
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-agent-extension",
+      "path": "codex-rs/ext/agent",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-core",
+        "codex-protocol"
+      ],
+      "rust_files": 2,
+      "rust_lines": 172,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-connectors-extension",
+      "path": "codex-rs/ext/connectors",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-connectors",
+        "codex-core-plugins",
+        "codex-file-system",
+        "codex-plugin",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 2,
+      "rust_lines": 74,
+      "dependents": [
+        "codex-mcp-extension"
+      ]
+    },
+    {
+      "name": "codex-extension-api",
+      "path": "codex-rs/ext/extension-api",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-api",
+        "codex-config",
+        "codex-context-fragments",
+        "codex-exec-server-protocol",
+        "codex-file-system",
+        "codex-guardian-context",
+        "codex-history",
+        "codex-mcp",
+        "codex-protocol",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 29,
+      "rust_lines": 3217,
+      "dependents": [
+        "codex-agent-message-board-client",
+        "codex-agent-message-board-extension",
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-git-attribution",
+        "codex-goal-extension",
+        "codex-guardian-reviewer",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-home",
+        "codex-image-generation-extension",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-queue-extension",
+        "codex-skills-extension",
+        "codex-web-search-extension",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-git-attribution",
+      "path": "codex-rs/ext/git-attribution",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-backend-client",
+        "codex-extension-api",
+        "codex-http-client",
+        "codex-login"
+      ],
+      "rust_files": 4,
+      "rust_lines": 437,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-goal-extension",
+      "path": "codex-rs/ext/goal",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-core",
+        "codex-extension-api",
+        "codex-otel",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-state",
+        "codex-tools",
+        "codex-utils-template"
+      ],
+      "rust_files": 14,
+      "rust_lines": 5876,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-guardian-reviewer",
+      "path": "codex-rs/ext/guardian-reviewer",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-extension-api",
+        "codex-feedback",
+        "codex-guardian-context",
+        "codex-mcp",
+        "codex-otel",
+        "codex-prompts",
+        "codex-protocol"
+      ],
+      "rust_files": 24,
+      "rust_lines": 3560,
+      "dependents": [
+        "codex-core",
+        "codex-guardian-v2"
+      ]
+    },
+    {
+      "name": "codex-guardian-v2",
+      "path": "codex-rs/ext/guardian-v2",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-api",
+        "codex-config",
+        "codex-context-fragments",
+        "codex-core",
+        "codex-extension-api",
+        "codex-features",
+        "codex-guardian-context",
+        "codex-guardian-reviewer",
+        "codex-history",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-websocket-client"
+      ],
+      "rust_files": 48,
+      "rust_lines": 16251,
+      "dependents": [
+        "codex-app-server",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-history-notes-extension",
+      "path": "codex-rs/ext/history-notes",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-client",
+        "codex-core",
+        "codex-extension-api",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-protocol",
+        "codex-tools",
+        "codex-utils-output-truncation"
+      ],
+      "rust_files": 8,
+      "rust_lines": 1583,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-image-generation-extension",
+      "path": "codex-rs/ext/image-generation",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-api",
+        "codex-core",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-extension-items",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-protocol",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-image",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 6,
+      "rust_lines": 1483,
+      "dependents": [
+        "codex-app-server",
+        "codex-core-api"
+      ]
+    },
+    {
+      "name": "codex-extension-items",
+      "path": "codex-rs/ext/items",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 5,
+      "rust_lines": 380,
+      "dependents": [
+        "codex-app-server-protocol",
+        "codex-core",
+        "codex-image-generation-extension",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-thread-store",
+        "codex-tools",
+        "codex-web-search-extension"
+      ]
+    },
+    {
+      "name": "codex-mcp-extension",
+      "path": "codex-rs/ext/mcp",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-config",
+        "codex-connectors",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-features",
+        "codex-mcp",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 16,
+      "rust_lines": 4275,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-memories-extension",
+      "path": "codex-rs/ext/memories",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-core",
+        "codex-extension-api",
+        "codex-features",
+        "codex-otel",
+        "codex-protocol",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-output-truncation",
+        "codex-utils-template"
+      ],
+      "rust_files": 19,
+      "rust_lines": 2597,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-queue-extension",
+      "path": "codex-rs/ext/queue",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-core",
+        "codex-extension-api",
+        "codex-protocol",
+        "codex-thread-store"
+      ],
+      "rust_files": 3,
+      "rust_lines": 1703,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-skills-extension",
+      "path": "codex-rs/ext/skills",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-analytics",
+        "codex-config",
+        "codex-exec-server",
+        "codex-extension-api",
+        "codex-mcp",
+        "codex-otel",
+        "codex-protocol",
+        "codex-skills",
+        "codex-tools",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-utils-string"
+      ],
+      "rust_files": 87,
+      "rust_lines": 23984,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-web-search-extension",
+      "path": "codex-rs/ext/web-search",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-api",
+        "codex-core",
+        "codex-extension-api",
+        "codex-extension-items",
+        "codex-http-client",
+        "codex-login",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-otel",
+        "codex-protocol",
+        "codex-tools"
+      ],
+      "rust_files": 6,
+      "rust_lines": 911,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-external-agent-migration",
+      "path": "codex-rs/external-agent-migration",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-analytics",
+        "codex-config",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-hooks",
+        "codex-login",
+        "codex-memories-write",
+        "codex-otel",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-thread-store",
+        "codex-utils-output-truncation"
+      ],
+      "rust_files": 64,
+      "rust_lines": 16374,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-features",
+      "path": "codex-rs/features",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-network-proxy",
+        "codex-protocol",
+        "codex-utils-redacted-string"
+      ],
+      "rust_files": 4,
+      "rust_lines": 3709,
+      "dependents": [
+        "app_test_support",
+        "codex-app-server",
+        "codex-cli",
+        "codex-config",
+        "codex-core",
+        "codex-core-api",
+        "codex-exec",
+        "codex-guardian-v2",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-tools",
+        "codex-tui",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-feedback",
+      "path": "codex-rs/feedback",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-http-client",
+        "codex-login",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-state"
+      ],
+      "rust_files": 12,
+      "rust_lines": 3519,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-core",
+        "codex-exec",
+        "codex-guardian-reviewer",
+        "codex-model-provider",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-file-search",
+      "path": "codex-rs/file-search",
+      "group": "工具与程序化调用",
+      "deps": [],
+      "rust_files": 5,
+      "rust_lines": 1484,
+      "dependents": [
+        "codex-app-server",
+        "codex-rollout",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-file-system",
+      "path": "codex-rs/file-system",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 4,
+      "rust_lines": 1152,
+      "dependents": [
+        "codex-agent-roles",
+        "codex-config",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-extension-api",
+        "codex-git-utils",
+        "codex-tools"
+      ]
+    },
+    {
+      "name": "codex-file-watcher",
+      "path": "codex-rs/file-watcher",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 1492,
+      "dependents": [
+        "codex-app-server",
+        "codex-exec-server"
+      ]
+    },
+    {
+      "name": "codex-git-utils",
+      "path": "codex-rs/git-utils",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-file-system",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-utils-process",
+        "codex-utils-pty"
+      ],
+      "rust_files": 17,
+      "rust_lines": 4770,
+      "dependents": [
+        "codex-analytics",
+        "codex-app-server",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-cloud-tasks",
+        "codex-cloud-tasks-client",
+        "codex-config",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-memories-write",
+        "codex-prompts",
+        "codex-rollout",
+        "codex-secrets",
+        "codex-thread-store",
+        "codex-tui",
+        "codex-utils-git-discovery",
+        "codex-worktree"
+      ]
+    },
+    {
+      "name": "codex-guardian-context",
+      "path": "codex-rs/guardian-context",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-context-fragments",
+        "codex-history",
+        "codex-protocol"
+      ],
+      "rust_files": 41,
+      "rust_lines": 8598,
+      "dependents": [
+        "codex-core",
+        "codex-extension-api",
+        "codex-guardian-reviewer",
+        "codex-guardian-v2",
+        "codex-prompts"
+      ]
+    },
+    {
+      "name": "codex-history",
+      "path": "codex-rs/history",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-protocol"
+      ],
+      "rust_files": 17,
+      "rust_lines": 4190,
+      "dependents": [
+        "codex-app-server-protocol",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-exec",
+        "codex-extension-api",
+        "codex-guardian-context",
+        "codex-guardian-v2",
+        "codex-rollout",
+        "codex-state",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-hooks",
+      "path": "codex-rs/hooks",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-config",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-output-truncation",
+        "codex-utils-path-uri",
+        "codex-utils-process",
+        "codex-utils-pty"
+      ],
+      "rust_files": 35,
+      "rust_lines": 16002,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-external-agent-migration",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-http-client",
+      "path": "codex-rs/http-client",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-utils-rustls-provider"
+      ],
+      "rust_files": 42,
+      "rust_lines": 11830,
+      "dependents": [
+        "codex-agent-identity",
+        "codex-agent-message-board-client",
+        "codex-analytics",
+        "codex-api",
+        "codex-app-server",
+        "codex-app-server-daemon",
+        "codex-app-server-transport",
+        "codex-aws-auth",
+        "codex-backend-client",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-client",
+        "codex-cloud-client",
+        "codex-cloud-config",
+        "codex-cloud-tasks",
+        "codex-cloud-tasks-client",
+        "codex-code-mode",
+        "codex-code-mode-host",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-exec-server-test-support",
+        "codex-feedback",
+        "codex-git-attribution",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-image-generation-extension",
+        "codex-lmstudio",
+        "codex-login",
+        "codex-model-provider",
+        "codex-models-manager",
+        "codex-ollama",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rmcp-client",
+        "codex-tui",
+        "codex-web-search-extension",
+        "codex-websocket-client",
+        "codex-windows-sandbox",
+        "codex-workload-identity"
+      ]
+    },
+    {
+      "name": "codex-install-context",
+      "path": "codex-rs/install-context",
+      "group": "客户端与启动",
+      "deps": [
+        "codex-utils-absolute-path",
+        "codex-utils-home-dir"
+      ],
+      "rust_files": 2,
+      "rust_lines": 956,
+      "dependents": [
+        "codex-app-server-daemon",
+        "codex-arg0",
+        "codex-build-info",
+        "codex-cli",
+        "codex-code-mode",
+        "codex-core",
+        "codex-exec-server-protocol",
+        "codex-linux-sandbox",
+        "codex-realtime-webrtc",
+        "codex-thread-store",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-keyring-store",
+      "path": "codex-rs/keyring-store",
+      "group": "模型传输与身份",
+      "deps": [],
+      "rust_files": 4,
+      "rust_lines": 453,
+      "dependents": [
+        "codex-login",
+        "codex-model-provider",
+        "codex-rmcp-client",
+        "codex-secrets"
+      ]
+    },
+    {
+      "name": "codex-linux-sandbox",
+      "path": "codex-rs/linux-sandbox",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-install-context",
+        "codex-network-proxy",
+        "codex-process-hardening",
+        "codex-protocol",
+        "codex-sandboxing",
+        "codex-uds",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 33,
+      "rust_lines": 13286,
+      "dependents": [
+        "codex-arg0",
+        "codex-exec-server"
+      ]
+    },
+    {
+      "name": "codex-lmstudio",
+      "path": "codex-rs/lmstudio",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-core",
+        "codex-http-client",
+        "codex-model-provider-info"
+      ],
+      "rust_files": 2,
+      "rust_lines": 470,
+      "dependents": [
+        "codex-utils-oss"
+      ]
+    },
+    {
+      "name": "codex-login",
+      "path": "codex-rs/login",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-agent-identity",
+        "codex-config",
+        "codex-http-client",
+        "codex-keyring-store",
+        "codex-model-provider-info",
+        "codex-otel",
+        "codex-protocol",
+        "codex-secrets",
+        "codex-terminal-detection",
+        "codex-utils-process",
+        "codex-utils-template",
+        "codex-workload-identity"
+      ],
+      "rust_files": 68,
+      "rust_lines": 21903,
+      "dependents": [
+        "app_test_support",
+        "codex-analytics",
+        "codex-app-server",
+        "codex-app-server-transport",
+        "codex-backend-client",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-cloud-config",
+        "codex-cloud-tasks",
+        "codex-connectors",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-external-agent-migration",
+        "codex-feedback",
+        "codex-git-attribution",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-image-generation-extension",
+        "codex-mcp",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-models-manager",
+        "codex-tui",
+        "codex-web-search-extension",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-memories-read",
+      "path": "codex-rs/memories/read",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-protocol",
+        "codex-shell-command",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 6,
+      "rust_lines": 293,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-memories-write",
+      "path": "codex-rs/memories/write",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-backend-client",
+        "codex-config",
+        "codex-core",
+        "codex-features",
+        "codex-git-utils",
+        "codex-login",
+        "codex-model-provider",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-rollout-trace",
+        "codex-secrets",
+        "codex-state",
+        "codex-terminal-detection",
+        "codex-utils-absolute-path",
+        "codex-utils-output-truncation",
+        "codex-utils-template"
+      ],
+      "rust_files": 27,
+      "rust_lines": 5897,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-external-agent-migration"
+      ]
+    },
+    {
+      "name": "codex-mermaid",
+      "path": "codex-rs/mermaid",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 11,
+      "rust_lines": 2425,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-message-history",
+      "path": "codex-rs/message-history",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-config"
+      ],
+      "rust_files": 4,
+      "rust_lines": 1437,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-model-provider-info",
+      "path": "codex-rs/model-provider-info",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-client",
+        "codex-protocol",
+        "codex-utils-redacted-string"
+      ],
+      "rust_files": 5,
+      "rust_lines": 1932,
+      "dependents": [
+        "codex-app-server",
+        "codex-config",
+        "codex-core",
+        "codex-core-api",
+        "codex-exec",
+        "codex-image-generation-extension",
+        "codex-lmstudio",
+        "codex-login",
+        "codex-model-provider",
+        "codex-ollama",
+        "codex-tui",
+        "codex-utils-oss",
+        "codex-web-search-extension",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-model-provider",
+      "path": "codex-rs/model-provider",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-agent-identity",
+        "codex-api",
+        "codex-aws-auth",
+        "codex-feedback",
+        "codex-http-client",
+        "codex-keyring-store",
+        "codex-login",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-otel",
+        "codex-protocol",
+        "codex-response-debug-context",
+        "codex-secrets",
+        "codex-utils-process"
+      ],
+      "rust_files": 31,
+      "rust_lines": 8346,
+      "dependents": [
+        "app_test_support",
+        "codex-analytics",
+        "codex-app-server",
+        "codex-app-server-transport",
+        "codex-backend-client",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-cloud-tasks",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-guardian-v2",
+        "codex-history-notes-extension",
+        "codex-image-generation-extension",
+        "codex-mcp",
+        "codex-memories-write",
+        "codex-tui",
+        "codex-web-search-extension"
+      ]
+    },
+    {
+      "name": "codex-models-manager",
+      "path": "codex-rs/models-manager",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client",
+        "codex-login",
+        "codex-otel",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-utils-output-truncation"
+      ],
+      "rust_files": 14,
+      "rust_lines": 3687,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-model-provider",
+        "codex-tui",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-mxc-sandbox",
+      "path": "codex-rs/mxc-sandbox",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-network-proxy",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 7,
+      "rust_lines": 1834,
+      "dependents": [
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-sandboxing"
+      ]
+    },
+    {
+      "name": "codex-network-proxy",
+      "path": "codex-rs/network-proxy",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-utils-absolute-path",
+        "codex-utils-home-dir",
+        "codex-utils-path-uri",
+        "codex-utils-rustls-provider"
+      ],
+      "rust_files": 65,
+      "rust_lines": 30938,
+      "dependents": [
+        "codex-app-server",
+        "codex-config",
+        "codex-core",
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-features",
+        "codex-linux-sandbox",
+        "codex-mxc-sandbox",
+        "codex-protocol",
+        "codex-rmcp-client",
+        "codex-sandboxing"
+      ]
+    },
+    {
+      "name": "codex-ollama",
+      "path": "codex-rs/ollama",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-core",
+        "codex-http-client",
+        "codex-model-provider-info"
+      ],
+      "rust_files": 7,
+      "rust_lines": 1107,
+      "dependents": [
+        "codex-utils-oss"
+      ]
+    },
+    {
+      "name": "codex-otel-trace-websocket",
+      "path": "codex-rs/otel-trace-websocket",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 179,
+      "dependents": [
+        "codex-code-mode-host"
+      ]
+    },
+    {
+      "name": "codex-otel",
+      "path": "codex-rs/otel",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-api",
+        "codex-http-client",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-stream-parser",
+        "codex-utils-string"
+      ],
+      "rust_files": 44,
+      "rust_lines": 10448,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-test-client",
+        "codex-cloud-config",
+        "codex-code-mode",
+        "codex-code-mode-host",
+        "codex-connectors",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-external-agent-migration",
+        "codex-goal-extension",
+        "codex-guardian-reviewer",
+        "codex-login",
+        "codex-mcp",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-models-manager",
+        "codex-rmcp-client",
+        "codex-rollout",
+        "codex-sandboxing",
+        "codex-skills-extension",
+        "codex-thread-store",
+        "codex-tui",
+        "codex-web-search-extension",
+        "codex-windows-sandbox"
+      ]
+    },
+    {
+      "name": "codex-plugin",
+      "path": "codex-rs/plugin",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-config",
+        "codex-core-plugin-common",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins"
+      ],
+      "rust_files": 6,
+      "rust_lines": 971,
+      "dependents": [
+        "codex-analytics",
+        "codex-app-server",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-connectors",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-external-agent-migration",
+        "codex-hooks",
+        "codex-mcp-extension",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-process-hardening",
+      "path": "codex-rs/process-hardening",
+      "group": "执行环境与权限",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 193,
+      "dependents": [
+        "codex-linux-sandbox",
+        "codex-responses-api-proxy",
+        "codex-voice-host"
+      ]
+    },
+    {
+      "name": "codex-prompts",
+      "path": "codex-rs/prompts",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-collaboration-mode-templates",
+        "codex-context-fragments",
+        "codex-execpolicy",
+        "codex-git-utils",
+        "codex-guardian-context",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-template"
+      ],
+      "rust_files": 23,
+      "rust_lines": 2766,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-goal-extension",
+        "codex-guardian-reviewer",
+        "codex-guardian-v2",
+        "codex-models-manager"
+      ]
+    },
+    {
+      "name": "codex-protocol",
+      "path": "codex-rs/protocol",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-async-utils",
+        "codex-execpolicy",
+        "codex-extension-items",
+        "codex-http-client",
+        "codex-network-proxy",
+        "codex-utils-absolute-path",
+        "codex-utils-image",
+        "codex-utils-path-uri",
+        "codex-utils-redacted-string",
+        "codex-utils-string"
+      ],
+      "rust_files": 79,
+      "rust_lines": 32464,
+      "dependents": [
+        "app_test_support",
+        "codex-agent-extension",
+        "codex-agent-graph-store",
+        "codex-agent-identity",
+        "codex-agent-message-board-client",
+        "codex-agent-message-board-extension",
+        "codex-analytics",
+        "codex-api",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-app-server-protocol",
+        "codex-app-server-test-client",
+        "codex-app-server-transport",
+        "codex-backend-client",
+        "codex-cli",
+        "codex-cloud-config",
+        "codex-code-mode",
+        "codex-code-mode-host",
+        "codex-code-mode-protocol",
+        "codex-code-mode-runtime",
+        "codex-config",
+        "codex-connectors",
+        "codex-context-fragments",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-extension-api",
+        "codex-external-agent-migration",
+        "codex-features",
+        "codex-feedback",
+        "codex-file-system",
+        "codex-git-utils",
+        "codex-goal-extension",
+        "codex-guardian-context",
+        "codex-guardian-reviewer",
+        "codex-guardian-v2",
+        "codex-history",
+        "codex-history-notes-extension",
+        "codex-hooks",
+        "codex-image-generation-extension",
+        "codex-linux-sandbox",
+        "codex-login",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-memories-read",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-mxc-sandbox",
+        "codex-otel",
+        "codex-plugin",
+        "codex-prompts",
+        "codex-queue-extension",
+        "codex-rmcp-client",
+        "codex-rollout",
+        "codex-rollout-trace",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-skills-extension",
+        "codex-state",
+        "codex-thread-store",
+        "codex-tools",
+        "codex-tui",
+        "codex-utils-approval-presets",
+        "codex-utils-audio",
+        "codex-utils-cli",
+        "codex-utils-output-truncation",
+        "codex-utils-sandbox-summary",
+        "codex-web-search-extension",
+        "codex-windows-sandbox",
+        "codex-worktree",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-realtime-webrtc",
+      "path": "codex-rs/realtime-webrtc",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-build-info",
+        "codex-install-context",
+        "codex-utils-pty"
+      ],
+      "rust_files": 14,
+      "rust_lines": 2105,
+      "dependents": [
+        "codex-tui",
+        "codex-voice-host"
+      ]
+    },
+    {
+      "name": "codex-response-debug-context",
+      "path": "codex-rs/response-debug-context",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-api"
+      ],
+      "rust_files": 1,
+      "rust_lines": 184,
+      "dependents": [
+        "codex-core",
+        "codex-model-provider"
+      ]
+    },
+    {
+      "name": "codex-responses-api-proxy",
+      "path": "codex-rs/responses-api-proxy",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-process-hardening"
+      ],
+      "rust_files": 4,
+      "rust_lines": 1007,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-rmcp-client",
+      "path": "codex-rs/rmcp-client",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-api",
+        "codex-config",
+        "codex-exec-server",
+        "codex-http-client",
+        "codex-keyring-store",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-protocol",
+        "codex-secrets",
+        "codex-utils-home-dir",
+        "codex-utils-path-uri",
+        "codex-utils-pty"
+      ],
+      "rust_files": 108,
+      "rust_lines": 39098,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-mcp"
+      ]
+    },
+    {
+      "name": "codex-rollout-trace",
+      "path": "codex-rs/rollout-trace",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-code-mode",
+        "codex-protocol"
+      ],
+      "rust_files": 34,
+      "rust_lines": 13304,
+      "dependents": [
+        "codex-cli",
+        "codex-core",
+        "codex-memories-write"
+      ]
+    },
+    {
+      "name": "codex-rollout",
+      "path": "codex-rs/rollout",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-extension-items",
+        "codex-file-search",
+        "codex-git-utils",
+        "codex-history",
+        "codex-otel",
+        "codex-protocol",
+        "codex-state",
+        "codex-utils-absolute-path",
+        "codex-utils-output-truncation",
+        "codex-utils-path",
+        "codex-utils-process",
+        "codex-utils-string"
+      ],
+      "rust_files": 39,
+      "rust_lines": 17779,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-protocol",
+        "codex-cli",
+        "codex-core",
+        "codex-exec",
+        "codex-external-agent-migration",
+        "codex-feedback",
+        "codex-goal-extension",
+        "codex-memories-write",
+        "codex-thread-store",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-sandboxing",
+      "path": "codex-rs/sandboxing",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-mxc-sandbox",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-protocol",
+        "codex-uds",
+        "codex-utils-absolute-path",
+        "codex-utils-home-dir",
+        "codex-utils-path-uri",
+        "codex-utils-pty",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 32,
+      "rust_lines": 11492,
+      "dependents": [
+        "codex-app-server",
+        "codex-arg0",
+        "codex-cli",
+        "codex-core",
+        "codex-exec-server",
+        "codex-linux-sandbox",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-secrets",
+      "path": "codex-rs/secrets",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-git-utils",
+        "codex-keyring-store"
+      ],
+      "rust_files": 3,
+      "rust_lines": 1025,
+      "dependents": [
+        "codex-app-server-protocol",
+        "codex-login",
+        "codex-memories-write",
+        "codex-model-provider",
+        "codex-rmcp-client"
+      ]
+    },
+    {
+      "name": "codex-shell-command",
+      "path": "codex-rs/shell-command",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 19,
+      "rust_lines": 10358,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-protocol",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-memories-read",
+        "codex-skills",
+        "codex-tui",
+        "codex-utils-cli"
+      ]
+    },
+    {
+      "name": "codex-skills",
+      "path": "codex-rs/skills",
+      "group": "扩展与外部能力",
+      "deps": [
+        "codex-protocol",
+        "codex-shell-command",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 17,
+      "rust_lines": 2672,
+      "dependents": [
+        "codex-app-server",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-skills-extension"
+      ]
+    },
+    {
+      "name": "codex-state",
+      "path": "codex-rs/state",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-history",
+        "codex-protocol",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 64,
+      "rust_lines": 27664,
+      "dependents": [
+        "codex-agent-graph-store",
+        "codex-agent-message-board-extension",
+        "codex-analytics",
+        "codex-app-server",
+        "codex-app-server-transport",
+        "codex-cli",
+        "codex-core",
+        "codex-core-api",
+        "codex-feedback",
+        "codex-goal-extension",
+        "codex-memories-write",
+        "codex-rollout",
+        "codex-thread-store",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-stdio-to-uds",
+      "path": "codex-rs/stdio-to-uds",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-uds"
+      ],
+      "rust_files": 3,
+      "rust_lines": 223,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-tcp-tunnel",
+      "path": "codex-rs/tcp-tunnel",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 5,
+      "rust_lines": 1318,
+      "dependents": [
+        "codex-cli"
+      ]
+    },
+    {
+      "name": "codex-terminal-detection",
+      "path": "codex-rs/terminal-detection",
+      "group": "客户端与启动",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 1299,
+      "dependents": [
+        "codex-cli",
+        "codex-core",
+        "codex-login",
+        "codex-memories-write",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-test-binary-support",
+      "path": "codex-rs/test-binary-support",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-arg0"
+      ],
+      "rust_files": 1,
+      "rust_lines": 77,
+      "dependents": []
+    },
+    {
+      "name": "codex-thread-manager-sample",
+      "path": "codex-rs/thread-manager-sample",
+      "group": "应用协议与宿主",
+      "deps": [
+        "codex-core-api"
+      ],
+      "rust_files": 1,
+      "rust_lines": 507,
+      "dependents": []
+    },
+    {
+      "name": "codex-thread-store",
+      "path": "codex-rs/thread-store",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-app-server-protocol",
+        "codex-extension-items",
+        "codex-git-utils",
+        "codex-install-context",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-state",
+        "codex-utils-absolute-path",
+        "codex-utils-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 71,
+      "rust_lines": 35593,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-external-agent-migration",
+        "codex-queue-extension",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-tools",
+      "path": "codex-rs/tools",
+      "group": "工具与程序化调用",
+      "deps": [
+        "codex-code-mode",
+        "codex-connectors",
+        "codex-extension-items",
+        "codex-features",
+        "codex-file-system",
+        "codex-protocol",
+        "codex-utils-output-truncation",
+        "codex-utils-path-uri",
+        "codex-utils-string"
+      ],
+      "rust_files": 43,
+      "rust_lines": 8051,
+      "dependents": [
+        "codex-agent-message-board-extension",
+        "codex-app-server",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-extension-api",
+        "codex-goal-extension",
+        "codex-history-notes-extension",
+        "codex-image-generation-extension",
+        "codex-memories-extension",
+        "codex-skills-extension",
+        "codex-web-search-extension"
+      ]
+    },
+    {
+      "name": "codex-tui",
+      "path": "codex-rs/tui",
+      "group": "客户端与启动",
+      "deps": [
+        "codex-ansi-escape",
+        "codex-app-server-client",
+        "codex-app-server-daemon",
+        "codex-app-server-protocol",
+        "codex-arg0",
+        "codex-backend-client",
+        "codex-build-info",
+        "codex-cloud-config",
+        "codex-config",
+        "codex-connectors",
+        "codex-context-fragments",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-features",
+        "codex-feedback",
+        "codex-file-search",
+        "codex-git-utils",
+        "codex-history",
+        "codex-http-client",
+        "codex-install-context",
+        "codex-login",
+        "codex-mermaid",
+        "codex-message-history",
+        "codex-model-provider",
+        "codex-model-provider-info",
+        "codex-models-manager",
+        "codex-otel",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-realtime-webrtc",
+        "codex-rollout",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-state",
+        "codex-terminal-detection",
+        "codex-uds",
+        "codex-utils-absolute-path",
+        "codex-utils-approval-presets",
+        "codex-utils-cli",
+        "codex-utils-elapsed",
+        "codex-utils-fuzzy-match",
+        "codex-utils-home-dir",
+        "codex-utils-oss",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-utils-sandbox-summary",
+        "codex-utils-sleep-inhibitor",
+        "codex-utils-string",
+        "codex-windows-sandbox",
+        "codex-worktree"
+      ],
+      "rust_files": 1123,
+      "rust_lines": 452797,
+      "dependents": [
+        "codex-cli",
+        "codex-cloud-tasks"
+      ]
+    },
+    {
+      "name": "codex-uds",
+      "path": "codex-rs/uds",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 6,
+      "rust_lines": 1090,
+      "dependents": [
+        "codex-app-server-client",
+        "codex-app-server-daemon",
+        "codex-app-server-transport",
+        "codex-exec-server",
+        "codex-linux-sandbox",
+        "codex-sandboxing",
+        "codex-stdio-to-uds",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-user-verification",
+      "path": "codex-rs/user-verification",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 19,
+      "rust_lines": 1248,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-utils-absolute-path",
+      "path": "codex-rs/utils/absolute-path",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 4,
+      "rust_lines": 1025,
+      "dependents": [
+        "codex-agent-roles",
+        "codex-app-server",
+        "codex-app-server-client",
+        "codex-app-server-protocol",
+        "codex-app-server-transport",
+        "codex-apply-patch",
+        "codex-arg0",
+        "codex-cli",
+        "codex-config",
+        "codex-core",
+        "codex-core-api",
+        "codex-core-plugin-common",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-execpolicy",
+        "codex-extension-api",
+        "codex-extension-items",
+        "codex-file-system",
+        "codex-git-utils",
+        "codex-home",
+        "codex-hooks",
+        "codex-image-generation-extension",
+        "codex-install-context",
+        "codex-linux-sandbox",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-memories-extension",
+        "codex-memories-read",
+        "codex-memories-write",
+        "codex-mxc-sandbox",
+        "codex-network-proxy",
+        "codex-otel",
+        "codex-plugin",
+        "codex-prompts",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-sandboxing",
+        "codex-shell-command",
+        "codex-skills",
+        "codex-skills-extension",
+        "codex-state",
+        "codex-thread-store",
+        "codex-tui",
+        "codex-utils-git-discovery",
+        "codex-utils-home-dir",
+        "codex-utils-path",
+        "codex-utils-path-uri",
+        "codex-utils-plugins",
+        "codex-websocket-auth",
+        "codex-windows-sandbox",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-utils-approval-presets",
+      "path": "codex-rs/utils/approval-presets",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol"
+      ],
+      "rust_files": 1,
+      "rust_lines": 77,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-audio",
+      "path": "codex-rs/utils/audio",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-cache",
+        "codex-utils-string"
+      ],
+      "rust_files": 2,
+      "rust_lines": 438,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-utils-cache",
+      "path": "codex-rs/utils/cache",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 269,
+      "dependents": [
+        "codex-core",
+        "codex-utils-audio",
+        "codex-utils-image"
+      ]
+    },
+    {
+      "name": "codex-utils-cargo-bin",
+      "path": "codex-rs/utils/cargo-bin",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 298,
+      "dependents": [
+        "app_test_support",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-utils-cli",
+      "path": "codex-rs/utils/cli",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol",
+        "codex-shell-command"
+      ],
+      "rust_files": 8,
+      "rust_lines": 682,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-test-client",
+        "codex-chatgpt",
+        "codex-cli",
+        "codex-cloud-tasks",
+        "codex-exec",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-elapsed",
+      "path": "codex-rs/utils/elapsed",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 71,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-fuzzy-match",
+      "path": "codex-rs/utils/fuzzy-match",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 163,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-git-discovery",
+      "path": "codex-rs/utils/git-discovery",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-git-utils",
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 2,
+      "rust_lines": 305,
+      "dependents": [
+        "codex-core"
+      ]
+    },
+    {
+      "name": "codex-utils-home-dir",
+      "path": "codex-rs/utils/home-dir",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 1,
+      "rust_lines": 134,
+      "dependents": [
+        "codex-app-server-daemon",
+        "codex-arg0",
+        "codex-core",
+        "codex-exec-server",
+        "codex-install-context",
+        "codex-network-proxy",
+        "codex-rmcp-client",
+        "codex-sandboxing",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-image",
+      "path": "codex-rs/utils/image",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-utils-cache"
+      ],
+      "rust_files": 4,
+      "rust_lines": 1083,
+      "dependents": [
+        "codex-core",
+        "codex-image-generation-extension",
+        "codex-protocol"
+      ]
+    },
+    {
+      "name": "codex-utils-json-to-toml",
+      "path": "codex-rs/utils/json-to-toml",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 83,
+      "dependents": [
+        "codex-app-server"
+      ]
+    },
+    {
+      "name": "codex-utils-oss",
+      "path": "codex-rs/utils/oss",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-core",
+        "codex-lmstudio",
+        "codex-model-provider-info",
+        "codex-ollama"
+      ],
+      "rust_files": 1,
+      "rust_lines": 62,
+      "dependents": [
+        "codex-exec",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-output-truncation",
+      "path": "codex-rs/utils/output-truncation",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-string"
+      ],
+      "rust_files": 2,
+      "rust_lines": 769,
+      "dependents": [
+        "codex-core",
+        "codex-external-agent-migration",
+        "codex-history-notes-extension",
+        "codex-hooks",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-models-manager",
+        "codex-rollout",
+        "codex-tools"
+      ]
+    },
+    {
+      "name": "codex-utils-path-uri",
+      "path": "codex-rs/utils/path-uri",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 10,
+      "rust_lines": 4229,
+      "dependents": [
+        "codex-agent-roles",
+        "codex-analytics",
+        "codex-app-server",
+        "codex-app-server-protocol",
+        "codex-apply-patch",
+        "codex-cli",
+        "codex-config",
+        "codex-connectors-extension",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec",
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-extension-api",
+        "codex-file-system",
+        "codex-git-utils",
+        "codex-hooks",
+        "codex-image-generation-extension",
+        "codex-mcp",
+        "codex-mcp-extension",
+        "codex-mxc-sandbox",
+        "codex-network-proxy",
+        "codex-plugin",
+        "codex-protocol",
+        "codex-rmcp-client",
+        "codex-sandboxing",
+        "codex-skills",
+        "codex-skills-extension",
+        "codex-thread-store",
+        "codex-tools",
+        "codex-tui",
+        "codex-utils-plugins",
+        "codex-utils-sandbox-summary",
+        "core_test_support"
+      ]
+    },
+    {
+      "name": "codex-utils-path",
+      "path": "codex-rs/utils/path-utils",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 5,
+      "rust_lines": 594,
+      "dependents": [
+        "codex-cli",
+        "codex-config",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-rollout",
+        "codex-thread-store",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-plugins",
+      "path": "codex-rs/utils/plugins",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-exec-server",
+        "codex-exec-server-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 4,
+      "rust_lines": 446,
+      "dependents": [
+        "codex-core",
+        "codex-core-plugins",
+        "codex-mcp",
+        "codex-plugin",
+        "codex-skills-extension",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-process",
+      "path": "codex-rs/utils/process",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 2,
+      "rust_lines": 80,
+      "dependents": [
+        "codex-app-server",
+        "codex-cli",
+        "codex-core",
+        "codex-core-plugins",
+        "codex-exec-server",
+        "codex-git-utils",
+        "codex-hooks",
+        "codex-login",
+        "codex-mcp",
+        "codex-model-provider",
+        "codex-rollout",
+        "codex-windows-sandbox"
+      ]
+    },
+    {
+      "name": "codex-utils-pty",
+      "path": "codex-rs/utils/pty",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 37,
+      "rust_lines": 9720,
+      "dependents": [
+        "codex-app-server",
+        "codex-arg0",
+        "codex-core",
+        "codex-exec-server",
+        "codex-git-utils",
+        "codex-hooks",
+        "codex-realtime-webrtc",
+        "codex-rmcp-client",
+        "codex-sandboxing",
+        "codex-windows-sandbox"
+      ]
+    },
+    {
+      "name": "codex-utils-readiness",
+      "path": "codex-rs/utils/readiness",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 336,
+      "dependents": []
+    },
+    {
+      "name": "codex-utils-redacted-string",
+      "path": "codex-rs/utils/redacted-string",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 49,
+      "dependents": [
+        "codex-app-server-protocol",
+        "codex-cli",
+        "codex-config",
+        "codex-exec-server",
+        "codex-features",
+        "codex-model-provider-info",
+        "codex-protocol"
+      ]
+    },
+    {
+      "name": "codex-utils-rustls-provider",
+      "path": "codex-rs/utils/rustls-provider",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 3,
+      "rust_lines": 81,
+      "dependents": [
+        "codex-api",
+        "codex-app-server-client",
+        "codex-app-server-transport",
+        "codex-exec-server",
+        "codex-http-client",
+        "codex-network-proxy"
+      ]
+    },
+    {
+      "name": "codex-utils-sandbox-summary",
+      "path": "codex-rs/utils/sandbox-summary",
+      "group": "配置协议与基础设施",
+      "deps": [
+        "codex-protocol",
+        "codex-utils-path-uri"
+      ],
+      "rust_files": 2,
+      "rust_lines": 323,
+      "dependents": [
+        "codex-exec",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-sleep-inhibitor",
+      "path": "codex-rs/utils/sleep-inhibitor",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 6,
+      "rust_lines": 608,
+      "dependents": [
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "codex-utils-stream-parser",
+      "path": "codex-rs/utils/stream-parser",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 8,
+      "rust_lines": 1506,
+      "dependents": [
+        "codex-core",
+        "codex-otel"
+      ]
+    },
+    {
+      "name": "codex-utils-string",
+      "path": "codex-rs/utils/string",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 4,
+      "rust_lines": 687,
+      "dependents": [
+        "codex-context-fragments",
+        "codex-core",
+        "codex-otel",
+        "codex-protocol",
+        "codex-rollout",
+        "codex-skills-extension",
+        "codex-tools",
+        "codex-tui",
+        "codex-utils-audio",
+        "codex-utils-output-truncation",
+        "codex-windows-sandbox"
+      ]
+    },
+    {
+      "name": "codex-utils-template",
+      "path": "codex-rs/utils/template",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 442,
+      "dependents": [
+        "codex-goal-extension",
+        "codex-login",
+        "codex-memories-extension",
+        "codex-memories-write",
+        "codex-prompts"
+      ]
+    },
+    {
+      "name": "codex-v8-poc",
+      "path": "codex-rs/v8-poc",
+      "group": "配置协议与基础设施",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 92,
+      "dependents": []
+    },
+    {
+      "name": "codex-voice-host",
+      "path": "codex-rs/voice-host",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-process-hardening",
+        "codex-realtime-webrtc"
+      ],
+      "rust_files": 33,
+      "rust_lines": 6182,
+      "dependents": []
+    },
+    {
+      "name": "codex-websocket-auth",
+      "path": "codex-rs/websocket-auth",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-utils-absolute-path"
+      ],
+      "rust_files": 2,
+      "rust_lines": 767,
+      "dependents": [
+        "codex-app-server",
+        "codex-app-server-transport",
+        "codex-cli",
+        "codex-exec-server"
+      ]
+    },
+    {
+      "name": "codex-websocket-client",
+      "path": "codex-rs/websocket-client",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client"
+      ],
+      "rust_files": 6,
+      "rust_lines": 1728,
+      "dependents": [
+        "codex-api",
+        "codex-app-server-transport",
+        "codex-exec-server",
+        "codex-guardian-v2"
+      ]
+    },
+    {
+      "name": "codex-windows-sandbox",
+      "path": "codex-rs/windows-sandbox-rs",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-http-client",
+        "codex-otel",
+        "codex-protocol",
+        "codex-utils-absolute-path",
+        "codex-utils-process",
+        "codex-utils-pty",
+        "codex-utils-string"
+      ],
+      "rust_files": 120,
+      "rust_lines": 30324,
+      "dependents": [
+        "codex-app-server",
+        "codex-arg0",
+        "codex-cli",
+        "codex-config",
+        "codex-core",
+        "codex-mxc-sandbox",
+        "codex-sandboxing",
+        "codex-tui",
+        "codex-windows-sandbox-service"
+      ]
+    },
+    {
+      "name": "codex-windows-sandbox-test-support",
+      "path": "codex-rs/windows-sandbox-rs/tests/support",
+      "group": "执行环境与权限",
+      "deps": [],
+      "rust_files": 1,
+      "rust_lines": 49,
+      "dependents": []
+    },
+    {
+      "name": "codex-windows-sandbox-service",
+      "path": "codex-rs/windows-sandbox-service",
+      "group": "执行环境与权限",
+      "deps": [
+        "codex-cloud-config",
+        "codex-config",
+        "codex-core",
+        "codex-windows-sandbox"
+      ],
+      "rust_files": 29,
+      "rust_lines": 5865,
+      "dependents": []
+    },
+    {
+      "name": "codex-workload-identity",
+      "path": "codex-rs/workload-identity",
+      "group": "模型传输与身份",
+      "deps": [
+        "codex-http-client"
+      ],
+      "rust_files": 4,
+      "rust_lines": 972,
+      "dependents": [
+        "codex-login"
+      ]
+    },
+    {
+      "name": "codex-worktree",
+      "path": "codex-rs/worktree",
+      "group": "历史存储与工作区",
+      "deps": [
+        "codex-git-utils",
+        "codex-protocol"
+      ],
+      "rust_files": 8,
+      "rust_lines": 2118,
+      "dependents": [
+        "codex-exec",
+        "codex-tui"
+      ]
+    },
+    {
+      "name": "argument_comment_lint",
+      "path": "tools/argument-comment-lint",
+      "group": "工具与程序化调用",
+      "deps": [],
+      "rust_files": 13,
+      "rust_lines": 841,
+      "dependents": []
+    }
+  ]
+}

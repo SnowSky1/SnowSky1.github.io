@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-11",
+  "method": "Playwright CLI using a temporary loopback HTTP server, plus visual screenshot inspection",
+  "scope": "The generated report and dependency browser, not the Codex product",
+  "checks": [
+    {
+      "name": "reader_structure",
+      "result": "passed",
+      "observed": {
+        "articles": 13,
+        "source_links": 290,
+        "manifest_links": 161,
+        "horizontal_page_overflow_at_1440px": false
+      }
+    },
+    {
+      "name": "reader_search",
+      "query": "ApplyPatchFailure",
+      "result": "passed",
+      "observed": {
+        "visible_articles": 2,
+        "visible_navigation_entries": 2
+      }
+    },
+    {
+      "name": "dependency_browser",
+      "result": "passed",
+      "observed": {
+        "package_count": 161,
+        "initial_package": "codex-core",
+        "core_dependents": 26,
+        "core_dependencies": 69,
+        "clicked_dependency": "codex-tools",
+        "selected_after_click": "codex-tools",
+        "tools_dependents": 11,
+        "tools_dependencies": 9,
+        "horizontal_page_overflow_at_1440px": false
+      }
+    },
+    {
+      "name": "source_link_navigation",
+      "result": "passed",
+      "observed": {
+        "clicked_source": "S17",
+        "destination_hash": "#S17",
+        "heading": "S17 · codex-rs/core/src/tools/spec_plan.rs",
+        "source_and_manifest_sections": 259,
+        "horizontal_page_overflow_at_1440px": false
+      }
+    },
+    {
+      "name": "architecture_diagram",
+      "result": "rendered_and_visually_reviewed",
+      "note": "Standalone SVG navigation reached the correct document but Playwright's navigation wait timed out; screenshot capture succeeded. A long heading was shortened following visual inspection."
+    }
+  ],
+  "screenshots": [
+    "output/playwright/reader.png",
+    "output/playwright/dependencies.png",
+    "assets/system-map.png"
+  ]
+}

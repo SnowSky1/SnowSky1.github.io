@@ -1,0 +1,28 @@
+{
+  "package": "three",
+  "version": "0.184.0",
+  "tarball": "https://registry.npmjs.org/three/-/three-0.184.0.tgz",
+  "integrity": "sha512-wtTRjG92pM5eUg/KuUnHsqSAlPM296brTOcLgMRqEeylYTh/CdtvKUvCyyCQTzFuStieWxvZb8mVTMvdPyUpxg==",
+  "files": [
+    {
+      "path": "assets/vendor/three/build/three.webgpu.js",
+      "sha256": "444f623f1dc99228ee6fc68b68f83a8e1741059363df9796c48a68925ca05363"
+    },
+    {
+      "path": "assets/vendor/three/build/three.core.js",
+      "sha256": "368dc78835287709a48939e8eb9a7a61d0732098bdf916e56840d458aae9ccf3"
+    },
+    {
+      "path": "assets/vendor/three/build/three.tsl.js",
+      "sha256": "e6c3b8f03ef9e4a2fdf5500db72399a2e36574287e55190c9e641bc72968e436"
+    },
+    {
+      "path": "assets/vendor/three/examples/jsm/objects/SkyMesh.js",
+      "sha256": "a44cb7c543d04b2690b0079b8b473da9a36660629b2eb091f7eab8b4111d7b7a"
+    },
+    {
+      "path": "assets/vendor/three/LICENSE",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    }
+  ]
+}

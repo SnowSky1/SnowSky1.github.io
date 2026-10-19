@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>来源与适用范围 · ComfyUI 指南</title>
+  <meta name="description" content="从零上手 ComfyUI:节点式工作流、最小示例、采样/CFG/提示词、ControlNet、LoRA、放大、局部重绘等各种生成质量控制方法,附大量具体配方。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container space-y-8"><h1 class="page-title">来源与适用范围</h1><p>独立学习指南 · 整理于 2026-10-14</p><div class="callout note"><p>参数仅是对照实验起点；本次没有下载模型或验证实际出图。基础示例使用核心节点，高级扩展需要另行确认版本。</p></div><ul><li><a href="https://docs.comfy.org/" target="_blank" rel="noopener noreferrer">ComfyUI 官方文档</a></li><li><a href="https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py" target="_blank" rel="noopener noreferrer">ComfyUI 核心节点</a></li><li><a href="https://comfyanonymous.github.io/ComfyUI_examples/" target="_blank" rel="noopener noreferrer">官方工作流示例</a></li><li><a href="https://github.com/lllyasviel/ControlNet" target="_blank" rel="noopener noreferrer">ControlNet</a></li><li><a href="https://github.com/tencent-ailab/IP-Adapter" target="_blank" rel="noopener noreferrer">IP-Adapter</a></li><li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">LoRA 论文</a></li></ul><p><a href="examples/basic-text-to-image-api.json">下载基础 API 请求示例</a> · <a href="THIRD_PARTY_NOTICES.md">第三方声明</a> · <a href="SOURCES.md">详细来源说明</a></p></div>
+</main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>
+    // 把首页里用 data-i 标记的占位符替换成图标
+    document.querySelectorAll("[data-i]").forEach(function(el){ el.innerHTML = window.cuiIcon(el.getAttribute("data-i")); });
+  </script>
+</body>
+</html>

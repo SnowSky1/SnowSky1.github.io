@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="robots"
+      content="index, follow"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="在蝴蝶飞行的时间切片里，阅读关于 Agent 与 AI 的技术笔记和个人思考。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Agent 与 AI" />
+    <meta
+      property="og:description"
+      content="Agent 与 AI 的技术笔记、个人思考与交互时间切片。"
+    />
+    <script src="./startup-guard.js"></script>
+    <title>Agent 与 AI</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+    <link rel="stylesheet" href="./assets/vendor/quill.core.css" />
+    <link
+      rel="stylesheet"
+      href="./assets/document-experience.css?v=20261007-article-reading-2"
+    />
+    <link rel="stylesheet" href="./assets/admin-studio.css?v=20260930-lanting-complete-31" />
+    <link rel="stylesheet" href="./assets/fonts/lanting-title.css?v=20260930-lanting-complete-31" />
+  </head>
+  <body>
+    <main id="app">
+      <div
+        id="scene"
+        role="img"
+        aria-label="蝴蝶事件的立体时间切片交互模型；滚轮浏览时间，点击检视单帧，管理员可双击编辑文稿"
+      ></div>
+      <header class="mobile-experience-title">
+        <div class="mobile-experience-title__copy">
+          <h1>时间切片</h1>
+          <span>从时间之外，看见蝴蝶飞过的每一刻</span>
+        </div>
+      </header>
+      <div id="interaction-hint" class="interaction-hint">
+        <span
+          id="overview-ready-guide"
+          class="overview-ready-guide"
+          hidden
+          aria-hidden="true"
+        >
+          <span class="overview-ready-guide__step">
+            <span>左右拖拽观察</span>
+          </span>
+          <i class="overview-ready-guide__divider" aria-hidden="true">｜</i>
+          <span class="overview-ready-guide__step">
+            <span>上下滑动浏览</span>
+          </span>
+        </span>
+        <span
+          id="interaction-hint-copy"
+          class="interaction-hint__copy"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="interaction-step">
+            <span
+              class="gesture-cue gesture-cue--hold"
+              aria-hidden="true"
+            ></span>
+            <span class="interaction-step__copy">
+              <span class="interaction-action">按住，时间开始流动</span>
+              <span class="interaction-result"
+                >上移前进 · 下移倒退 · 松手停住</span
+              >
+            </span>
+          </span>
+        </span>
+        <span
+          id="overview-frame-status"
+          class="overview-frame-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+          >FRAME 01 / 76 · T+0.00S</span
+        >
+        <button
+          id="interaction-return"
+          class="interaction-return"
+          type="button"
+          hidden
+        >
+          ← 返回切片浏览
+        </button>
+      </div>
+      <div
+        id="touch-capture-indicator"
+        class="touch-capture-indicator"
+        hidden
+        aria-hidden="true"
+      >
+        <svg
+          class="touch-capture-indicator__ring"
+          viewBox="0 0 44 44"
+          aria-hidden="true"
+        >
+          <circle
+            class="touch-capture-indicator__track"
+            cx="22"
+            cy="22"
+            r="18"
+            pathLength="100"
+          ></circle>
+          <circle
+            class="touch-capture-indicator__progress"
+            cx="22"
+            cy="22"
+            r="18"
+            pathLength="100"
+          ></circle>
+        </svg>
+        <span id="touch-capture-label">上移前进 · 下移倒退 · 松开停住</span>
+      </div>
+      <section
+        id="agent-title-layer"
+        class="agent-title-layer document-experience-ui"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div id="agent-title-current" class="agent-title-card">
+          <span id="agent-title-frame" class="agent-title-card__frame"
+            >FRAME 01</span
+          >
+          <span id="agent-title-cn" class="agent-title-card__cn"
+            ></span
+          >
+          <span id="agent-title-en" class="agent-title-card__en"
+            ></span
+          >
+        </div>
+        <div
+          id="agent-title-overview"
+          class="agent-title-overview"
+          aria-hidden="true"
+        ></div>
+      </section>
+
+      <div id="agent-inline-edit-tools" class="agent-inline-edit-tools" hidden>
+        <span id="agent-inline-edit-status" role="status" aria-live="polite">正在编辑</span>
+        <button id="agent-inline-edit-finish" type="button">完成编辑</button>
+      </div>
+
+      <section
+        id="agent-article-reader"
+        class="agent-article-reader document-experience-ui"
+        aria-hidden="true"
+      >
+        <div class="agent-article-reader__veil" aria-hidden="true"></div>
+        <div class="agent-article-reader__viewport">
+          <header class="agent-article-reader__header">
+            <span id="agent-reader-frame">FRAME 01 / 76</span>
+            <span id="agent-reader-progress">向下滚动阅读</span>
+          </header>
+          <article
+            id="agent-article-content"
+            class="agent-article-content"
+            tabindex="0"
+          >
+            <p id="agent-reader-eyebrow" class="agent-article-content__eyebrow">
+              AGENT FIELD NOTES
+            </p>
+            <h1 id="agent-reader-title"></h1>
+            <p id="agent-reader-english" class="agent-article-content__english">
+            </p>
+            <div id="agent-reader-body" class="agent-article-content__body"></div>
+          </article>
+          <div
+            class="agent-article-reader__scroll-mark"
+            aria-hidden="true"
+          ></div>
+        </div>
+      </section>
+
+      <dialog id="agent-admin-login" aria-labelledby="agent-admin-login-title">
+        <form id="agent-admin-login-form">
+          <span class="admin-eyebrow">PRIVATE STUDIO</span>
+          <h2 id="agent-admin-login-title">进入管理</h2>
+          <label for="agent-admin-password">管理密码</label>
+          <input id="agent-admin-password" type="password" autocomplete="current-password" aria-describedby="agent-admin-login-status" required />
+          <p id="agent-admin-login-status" role="status" aria-live="polite"></p>
+          <div class="admin-login-actions">
+            <button id="agent-admin-login-cancel" type="button" tabindex="-1">取消</button>
+            <button id="agent-admin-login-submit" type="submit" tabindex="-1">进入</button>
+          </div>
+        </form>
+      </dialog>
+      <button id="agent-admin-exit" type="button" hidden aria-label="退出管理模式">exit</button>
+
+      <button
+        id="agent-document-toggle"
+        class="agent-document-toggle document-experience-ui"
+        type="button"
+        aria-controls="agent-document-studio"
+        aria-expanded="false"
+        hidden
+      >
+        文稿
+      </button>
+
+      <aside
+        id="agent-document-studio"
+        class="agent-document-studio document-experience-ui"
+        hidden
+        aria-hidden="true"
+        aria-labelledby="agent-document-studio-title"
+      >
+        <header class="agent-document-studio__header">
+          <div>
+            <span class="agent-document-studio__kicker">DOCUMENT → TIMELINE</span>
+            <h2 id="agent-document-studio-title">文稿</h2>
+            <p>Word 一级标题映射主轴画面，标题后的内容映射单帧文章。</p>
+          </div>
+          <button
+            id="agent-document-close"
+            class="agent-document-studio__close"
+            type="button"
+            aria-label="关闭文稿面板"
+          >
+            ×
+          </button>
+        </header>
+
+        <div class="agent-document-studio__actions">
+          <button id="agent-document-upload" type="button">
+            上传整个 Word 文档
+          </button>
+          <button id="agent-document-export" type="button">导出内容备份</button>
+          <button id="agent-history-open" type="button">版本历史</button>
+          <button id="agent-site-open" type="button">全站设置</button>
+          <input
+            id="agent-document-file"
+            type="file"
+            accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            hidden
+          />
+        </div>
+
+        <div class="agent-document-studio__mapping">
+          <strong>自动排版规则</strong>
+          <span>标题 1 → 主轴标题</span>
+          <span>标题 2 / 标题 3 → 单帧小标题</span>
+          <span>正文、列表、图片、引用 → 单帧正文</span>
+          <span>第一帧留白 · 第二帧起循环映射 75 个画面</span>
+        </div>
+
+        <nav class="agent-document-studio__chapter-nav" aria-label="章节导航">
+          <button id="agent-document-prev" type="button">←</button>
+          <span id="agent-document-chapter-status">章节 01 / 12</span>
+          <button id="agent-document-next" type="button">→</button>
+        </nav>
+        <label class="agent-document-studio__field">
+          <span>章节目录</span>
+          <select id="agent-document-chapter-select" aria-label="按分组选择章节"></select>
+        </label>
+        <div class="agent-document-studio__chapter-actions">
+          <button id="agent-document-move-up" type="button">上移章节</button>
+          <button id="agent-document-move-down" type="button">下移章节</button>
+          <button id="agent-document-add" type="button">新建一级标题</button>
+          <button id="agent-document-delete" type="button">删除本章</button>
+        </div>
+
+        <label class="agent-document-studio__field">
+          <span>所属分组</span>
+          <input id="agent-document-group" type="text" maxlength="120" autocomplete="off" placeholder="例如：I · Generation" />
+        </label>
+        <label class="agent-document-studio__field">
+          <span>一级标题 / 中文</span>
+          <input id="agent-document-title" type="text" autocomplete="off" />
+        </label>
+        <label class="agent-document-studio__field">
+          <span>英文铜版手写标题</span>
+          <input
+            id="agent-document-english"
+            type="text"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="agent-document-toolbar" role="toolbar" aria-label="正文格式">
+          <button type="button" data-agent-format="undo" title="Ctrl+Z">撤销</button>
+          <button type="button" data-agent-format="redo" title="Ctrl+Shift+Z">重做</button>
+          <button type="button" data-agent-format="formatBlock" data-value="P">
+            正文
+          </button>
+          <button type="button" data-agent-format="formatBlock" data-value="H2">
+            标题 2
+          </button>
+          <button type="button" data-agent-format="formatBlock" data-value="H3">
+            标题 3
+          </button>
+          <button type="button" data-agent-format="bold">加粗</button>
+          <button type="button" data-agent-format="italic">斜体</button>
+          <button
+            type="button"
+            data-agent-format="formatBlock"
+            data-value="BLOCKQUOTE"
+          >
+            引用
+          </button>
+          <button type="button" data-agent-format="insertUnorderedList">
+            列表
+          </button>
+          <button type="button" data-agent-format="createLink">链接</button>
+          <button type="button" data-agent-format="code">代码</button>
+          <button id="agent-document-image" type="button">图片</button>
+        </div>
+
+        <div
+          id="agent-document-editor"
+          class="agent-document-editor"
+          role="textbox"
+          aria-multiline="true"
+          spellcheck="true"
+        ></div>
+        <input id="agent-document-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+        <details class="agent-document-source">
+          <summary>正文 HTML · 表格与复杂格式</summary>
+          <p>保留 Word 表格和自定义正文结构。保存时过滤脚本与事件属性。</p>
+          <textarea id="agent-document-source" spellcheck="false" aria-label="正文 HTML"></textarea>
+          <button id="agent-document-source-save" type="button">应用正文结构</button>
+        </details>
+
+        <details class="agent-document-fonts">
+          <summary>标题字体</summary>
+          <p>
+            中文标题已选用覆盖较完整的兰亭集序书法字体，英文字体保持原样。这里上传的新字体用于当前浏览器预览。
+          </p>
+          <p id="agent-font-chinese-status" role="status" aria-live="polite">
+            兰亭集序书法字体：9,213 个有效汉字，当前标题用字完整覆盖。
+          </p>
+          <div>
+            <button id="agent-font-english-upload" type="button">
+              上传英文字体
+            </button>
+            <button id="agent-font-chinese-upload" type="button">
+              预览另一份中文字体
+            </button>
+            <button id="agent-font-reset" type="button">恢复网站字体</button>
+          </div>
+          <input id="agent-font-english-file" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden />
+          <input id="agent-font-chinese-file" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden />
+        </details>
+        <section id="agent-history-panel" hidden aria-labelledby="agent-history-title">
+          <header><h3 id="agent-history-title">版本历史</h3><button id="agent-history-close" type="button">收起</button></header>
+          <p>保存整站快照。恢复会创建新版本，旧记录继续保留。</p>
+          <div class="history-checkpoint">
+            <input id="agent-history-note" type="text" maxlength="500" placeholder="为当前版本写备注" aria-label="版本备注" />
+            <button id="agent-history-checkpoint" type="button">保存检查点</button>
+          </div>
+          <p id="agent-history-status" role="status"></p>
+          <div id="agent-history-list"></div>
+          <button id="agent-history-more" type="button" hidden>加载更早版本</button>
+          <section id="agent-history-preview" hidden>
+            <h4 id="agent-history-preview-title"></h4>
+            <div id="agent-history-diff"></div>
+            <div id="agent-history-preview-copy"></div>
+            <button id="agent-history-restore" type="button">恢复此版本</button>
+            <button id="agent-history-download" type="button">导出此版本</button>
+          </section>
+        </section>
+
+        <section id="agent-site-settings" hidden aria-labelledby="agent-site-settings-title">
+          <header><h3 id="agent-site-settings-title">全站设置</h3><button id="agent-site-close" type="button">收起</button></header>
+          <label>网站名称<input id="agent-site-name" type="text" /></label>
+          <label>正文宽度<input id="agent-site-width" type="range" min="540" max="1000" step="10" /><output id="agent-site-width-value"></output></label>
+          <label>正文字号<input id="agent-site-size" type="range" min="17" max="28" step="1" /><output id="agent-site-size-value"></output></label>
+          <label>行距<input id="agent-site-leading" type="range" min="1.5" max="2.3" step="0.05" /><output id="agent-site-leading-value"></output></label>
+          <label>阅读时蝴蝶保留<input id="agent-site-background" type="range" min="0.12" max="0.4" step="0.01" /><output id="agent-site-background-value"></output></label>
+          <label>文字颜色<input id="agent-site-ink" type="color" /></label>
+          <button id="agent-site-visual-edit" type="button" aria-pressed="false">点选页面文字编辑</button>
+          <p>开启后点选标题、正文或页面文字。文章打开当前章节，界面文字单独保存。按 Esc 结束点选。</p>
+          <button id="agent-site-scene-save" type="button">保存当前场景参数</button>
+          <p>按 H 打开蝴蝶、底座、视角和背景参数面板；保存后访客使用同一组参数。</p>
+          <button id="agent-local-draft-import" type="button">导入原浏览器文稿</button>
+          <button id="agent-json-import" type="button">导入 JSON 备份</button>
+          <input id="agent-json-file" type="file" accept=".json,application/json" hidden />
+        </section>
+        <footer class="agent-document-studio__footer">
+          <p id="agent-document-status" role="status" aria-live="polite">
+            登录后编辑，保存同步到公开页面。
+          </p>
+          <button id="agent-document-reset" type="button">恢复示例文稿</button>
+          <button id="agent-document-save" type="button">保存本章</button>
+        </footer>
+      </aside>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+    </main>
+    <script
+      defer
+      src="./assets/vendor/mammoth.browser.min.js?v=1.12.3"
+    ></script>
+    <script defer src="./assets/vendor/quill.js?v=2.0.3"></script>
+    <script defer src="./assets/admin-client.js?v=20260930-inline-edit-28"></script>
+    <script
+      defer
+      src="./assets/document-experience.js?v=20261007-content-skeleton-1"
+    ></script>
+    <script
+      defer
+      src="./assets/main.js?v=20260930-preview-sync-33"
+    ></script>
+  </body>
+</html>

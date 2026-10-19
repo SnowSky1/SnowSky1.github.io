@@ -1,0 +1,17 @@
+{
+  "checked_on": "2026-10-11",
+  "timezone": "Asia/Hong_Kong",
+  "purpose": "Verify official open-source boundaries and app-server integration concepts. Concrete implementation claims are grounded in the pinned local source instead.",
+  "pages": [
+    {
+      "requested_url": "https://developers.openai.com/codex/open-source",
+      "resolved_url": "https://learn.chatgpt.com/docs/open-source",
+      "observed": "Official component list points to openai/codex for CLI, SDK and app-server; explicitly marks IDE extension and Codex cloud as not open source."
+    },
+    {
+      "requested_url": "https://developers.openai.com/codex/app-server",
+      "resolved_url": "https://learn.chatgpt.com/docs/app-server",
+      "observed": "Official application interface describes initialization, threads, turns, notifications and approval/dynamic-tool interaction."
+    }
+  ]
+}

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="从分词、词袋、TF-IDF 到 Transformer、GPT、DeepSeek、Claude Opus —— 一份用苹果设计美学打造、可交互、离线可用的大语言模型可视化教程。">
+<title>大语言模型是怎样炼成的 · 从分词到 Opus 的可视化之旅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a84ff'/%3E%3Cstop offset='0.55' stop-color='%23bf5af2'/%3E%3Cstop offset='1' stop-color='%23ff375f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ELLM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/components.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+
+<!-- ============================ 导航 ============================ -->
+<nav class="nav">
+  <a href="#top" class="nav-brand"><span class="logo">LLM</span><span>可视化之旅</span></a>
+  <div class="nav-links">
+    <a href="#intro">导言</a>
+    <a href="#represent">文字→向量</a>
+    <a href="#transformer">Transformer</a>
+    <a href="#training">训练</a>
+    <a href="#gpt">GPT 生成</a>
+    <a href="#deepseek">DeepSeek</a>
+    <a href="#alignment">对齐 · Claude</a>
+    <a href="#rag">RAG</a>
+    <a href="#pipeline">总装</a>
+  </div>
+  <div class="nav-tools">
+    <button class="icon-btn" data-theme-toggle title="切换主题"><span class="ti">◐</span></button>
+    <button class="icon-btn nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<!-- ============================ 英雄区 ============================ -->
+<header class="hero hero-story" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">一份给有计算机基础读者的完整可视化</div>
+      <h1>一个词，怎样经过整台 Transformer，<span class="gradient">成为答案？</span></h1>
+      <p class="hero-sub">跟住同一组 token：从文字、向量与注意力，一路看到 logits 如何选出下一个词。</p>
+      <div class="hero-cta">
+        <a href="#transformer-story-anchor" class="btn btn-primary">进入计算主舞台 ↓</a>
+        <a href="#pipeline" class="btn btn-ghost">直接看总装图</a>
+      </div>
+    </div>
+    <div class="hero-visual-wrap"><div data-viz="hero-predict"></div></div>
+  </div>
+  <div class="scroll-hint"><span>先猜答案，再向下追踪它的来路</span><span style="font-size:1.2rem">⌄</span></div>
+</header>
+
+<!-- ============================ 0. 导言 ============================ -->
+<section class="section" id="intro">
+  <div class="container readwidth">
+    <div class="section-kicker reveal"><span class="num">0</span>导言 · 一个朴素到极点的目标</div>
+    <h2 class="section-title reveal">先把一个错觉拿掉</h2>
+    <p class="section-lede reveal">模型不是先“想好答案”再把它写出来。每一轮，它只给词表里所有候选 token 打分，选一个接到末尾，然后重新计算。复杂能力正是从这个朴素循环中长出来的。</p>
+
+    <div class="prose reveal" style="margin-top:32px">
+      <p>当你问它“法国的首都是？”，它并没有去数据库里查表，而是在心里算：跟在这句话后面，哪个词的概率最高——是“巴黎”。然后把“巴黎”接上去，再算下一个词，如此循环，直到一句完整的话长出来。</p>
+      <p>理解它，最好的方式是<b>跟着一句话走完整条主线</b>。而沿途的每一个环节，都会“衍生”出一批关键技术——我们就<b>在梳理主线的过程中，顺手把这些「衍生技术」讲清楚</b>。下面是这趟旅程的地图：<b>第一~四程是必经的「主线」</b>，之后再分出<b>「前沿」</b>（更强 / 更省 / 更听话）与<b>「应用」</b>（RAG）两支，终点把全部零件总装一遍；每一程旁边挂着的，就是该处衍生出的关键技术。</p>
+    </div>
+
+    <div class="journey reveal" style="margin-top:28px">
+      <div class="jstage">
+        <div class="jdot">1</div>
+        <a class="jhead" href="#represent"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:var(--c-accent-soft);color:var(--c-accent-text);vertical-align:middle;margin-right:8px">主线</span>把文字变成向量 <span class="en">Text → Vector</span></div>
+        <div class="jsub">计算机只认数字，要先把词变成能表达“语义”的向量。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">分词 / BPE</span><span class="dchip">One-Hot</span><span class="dchip">词袋</span><span class="dchip">TF-IDF</span><span class="dchip">Word2Vec 词向量</span><span class="dchip">字节·数不清字母</span><span class="dchip">N-gram 爆炸</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">2</div>
+        <a class="jhead" href="#transformer"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:var(--c-accent-soft);color:var(--c-accent-text);vertical-align:middle;margin-right:8px">主线</span>理解上下文：Transformer <span class="en">从输入到输出</span></div>
+        <div class="jsub">让每个词按相关性融合其他词，一次前向把文字算成 logits。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">位置编码 / RoPE</span><span class="dchip">自注意力 QKV</span><span class="dchip">多头</span><span class="dchip">因果掩码</span><span class="dchip">残差 / 层归一化</span><span class="dchip">前馈网络</span><span class="dchip">GQA·MQA·MLA</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">3</div>
+        <a class="jhead" href="#training"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:var(--c-accent-soft);color:var(--c-accent-text);vertical-align:middle;margin-right:8px">主线</span>学会预测：训练 <span class="en">Training</span></div>
+        <div class="jsub">在海量文本上“预测下一个词”，用反向传播把知识烤进参数。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">Softmax</span><span class="dchip">交叉熵损失</span><span class="dchip">反向传播</span><span class="dchip">梯度下降</span><span class="dchip">缩放定律</span><span class="dchip">LoRA 微调</span><span class="dchip">困惑度</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">4</div>
+        <a class="jhead" href="#gpt"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:var(--c-accent-soft);color:var(--c-accent-text);vertical-align:middle;margin-right:8px">主线</span>生成回答：GPT <span class="en">自回归生成</span></div>
+        <div class="jsub">把前向通路套进循环，一个词一个词把答案接出来。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">温度</span><span class="dchip">Top-k / Top-p</span><span class="dchip">KV 缓存</span><span class="dchip">自回归循环</span><span class="dchip">上下文学习·CoT</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">5</div>
+        <a class="jhead" href="#deepseek"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:rgba(88,86,214,.16);color:var(--system-indigo);vertical-align:middle;margin-right:8px">前沿</span>更强、更省：DeepSeek <span class="en">效率工程</span></div>
+        <div class="jsub">同一内核，用 MoE / MLA 等把“大模型”和“低成本”同时做到。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">MoE 混合专家</span><span class="dchip">MLA</span><span class="dchip">量化 INT8/4</span><span class="dchip">MTP / FP8</span><span class="dchip">GRPO / R1 推理</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">6</div>
+        <a class="jhead" href="#alignment"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:rgba(88,86,214,.16);color:var(--system-indigo);vertical-align:middle;margin-right:8px">前沿</span>更听话：对齐与 Claude / Opus <span class="en">Alignment</span></div>
+        <div class="jsub">把“博学的书呆子”调教成有用、诚实、无害的助手。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">SFT 指令微调</span><span class="dchip">RLHF</span><span class="dchip">宪法 AI</span><span class="dchip">扩展思考</span><span class="dchip">工具使用 / 智能体</span><span class="dchip">1M 上下文</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">7</div>
+        <a class="jhead" href="#rag"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:rgba(52,199,89,.18);color:#1d8a44;vertical-align:middle;margin-right:8px">应用</span>给模型外接知识：RAG <span class="en">检索增强</span></div>
+        <div class="jsub">不改权重，靠“边查边答”用上外部 / 私有 / 最新知识。</div></a>
+        <div class="jderiv"><span class="dlabel">衍生技术</span><span class="dchip">向量检索</span><span class="dchip">文档切块</span><span class="dchip">重排 Rerank</span><span class="dchip">出处溯源</span></div>
+      </div>
+      <div class="jstage">
+        <div class="jdot">✓</div>
+        <a class="jhead" href="#pipeline"><div class="jtitle"><span style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:1px 8px;border-radius:980px;background:var(--c-bg-sunken-2);color:var(--c-text-3);vertical-align:middle;margin-right:8px">终点</span>端到端总装 <span class="en">Putting it all together</span></div>
+        <div class="jsub">把所有零件串起来，看一个 prompt 从输入到输出的完整旅程。</div></a>
+      </div>
+    </div>
+
+    <div class="callout analogy reveal" style="margin-top:32px">
+      <span class="lbl">贯穿全文的小例子</span>
+      为了让你看清每一步，我们会反复用同一句话——<b>「我 爱 学习」</b>——走完从输入到输出的全过程；讲注意力时再用<b>「小猫 追 老鼠，因为 它 很 饿」</b>来演示“它”指代谁。盯住这两句，你就能把所有零件串起来。
+    </div>
+    <div class="callout tip reveal">
+      <span class="lbl">怎么读这份教程</span>
+      文字讲直觉，🍎 类比帮你“秒懂”，公式用<b>空间化排版</b>（上下叠放的分数、带根号的式子）让你一眼看懂结构，每个深蓝色卡片都是<b>可交互的演示</b>——大胆拖动、点击、输入。看不懂公式没关系，玩演示就够建立直觉。
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 1. 分词 ============================ -->
+<section class="section alt" id="represent">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">1</span>主线 · 第一程</div>
+    <h2 class="section-title reveal">把文字变成向量</h2>
+    <p class="section-lede reveal">计算机只认数字，不认识文字。这一程的主线只有一个目标：<b>把每个词变成一个能表达“语义”的向量</b>。沿途会顺势衍生出分词、独热、词袋、TF-IDF 等技术，最后落到真正好用的<b>词向量</b>。</p>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">分词 Tokenization：先把文字切成 token</h3>
+      <p class="prose readwidth" style="margin-bottom:0">计算机第一步要把一串字符切成一个个<b>词元（token）</b>，再给每个 token 一个整数编号。</p>
+      <div class="prose readwidth reveal" style="margin-top:16px">
+      <p>怎么切？有三种思路：按<b>字符</b>切（词表小但序列长）、按<b>词</b>切（词表爆炸、还有生词问题）、或者折中的<b>子词（subword）</b>切分——这是现代模型的主流。GPT 用的 <span class="term">BPE<span class="en">Byte-Pair Encoding，字节对编码</span></span> 就属于子词：常见词整体作一个 token，生僻长词被拆成几个子词块。GPT-2/GPT-3 的词表约有 <b>50,257</b> 个 token。</p>
+    </div>
+
+    <div class="callout analogy readwidth reveal">
+      <span class="lbl">类比</span>
+      分词像把句子拆成“乐高积木”。字符级是最小颗粒（一块块小方砖，拼什么都行但很慢）；词级是大块预制件（快，但缺了某块就没法拼）；子词是中等积木——既能拼出常见词，又能用碎块拼出没见过的新词。
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">实时分词器</span><span class="demo-badge">动手玩</span></div>
+      <div class="demo-body"><div data-viz="tokenizer"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">BPE 是怎么“学会”切分的？</h3>
+    <p class="prose readwidth reveal">BPE 不是人工定规则，而是<b>从数据里统计学出来</b>的：从单个字符出发，反复把“最常一起出现的相邻对”合并成一个新符号，合并几万次，就得到了一套子词词表。下面这个经典玩具例子，点几下就明白了。</p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">BPE 合并 · 步进演示</span><span class="demo-badge">点击推进</span></div>
+      <div class="demo-body"><div data-viz="bpe"></div></div>
+    </div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">再往下看：token 其实是字节，于是它“数不清字母”</h3>
+      <p class="prose readwidth">把 token 再往下拆，底层其实是 <b>UTF-8 字节</b>（英文 1 字节 / 汉字 3 字节）。也正因为模型只看到“整块 token 的 ID”、看不见单个字母，才有那个著名翻车——它数不清 strawberry 里有几个 r。亲手试试：</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">字节视图 · 为什么它数不清字母</span><span class="demo-badge">输入试试</span></div><div class="demo-body"><div data-viz="tokbytes"></div></div></div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">最早的数值化：独热、词袋与 TF-IDF</h3>
+      <p class="prose readwidth">有了 token，怎么把它变成向量？先看三种“前深度学习时代”的经典做法——它们简单、直观，也暴露了根本缺陷，从而引出真正的词向量。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <h4>独热编码 One-Hot</h4>
+      <p>词表里有 V 个词，就给每个词一个长度 V 的向量：只有它自己那一位是 1，其余全 0。简单，但有两个硬伤：向量<b>又长又稀疏</b>（V=5 万时 99.998% 都是 0），而且任意两个词都“正交”——<code>cat·dog = 0</code>，跟 <code>cat·banana = 0</code> 完全一样，<b>编码不出任何相似性</b>。</p>
+      <h4>词袋 Bag-of-Words</h4>
+      <p>把一篇文档表示成“每个词出现了几次”。问题是它<b>完全无视词序</b>：“猫吃鱼”和“鱼吃猫”在词袋里一模一样。</p>
+      <h4>TF-IDF：给词的重要性打分</h4>
+      <p>词袋里“的、了、是”这种到处都有的词淹没了真正有信息量的词。TF-IDF 的洞见是：一个词<b>在本文档里越频繁（TF 高）、在所有文档里越罕见（IDF 高）</b>，就越能代表这篇文档。</p>
+    </div>
+
+    <div class="formula reveal readwidth">
+      <div class="expr">tf-idf = tf <span class="op">×</span> log<sub>10</sub><span class="frac"><span class="num">N</span><span class="den">df</span></span></div>
+      <div class="read"><b>tf</b> = 该词在本文档出现次数；<b>N</b> = 文档总数；<b>df</b> = 含该词的文档数。<br>某词到处都有 → df 接近 N → 分数 N/df 接近 1 → log 接近 0 → 该词被判为“没区分度”。</div>
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">One-Hot / 词袋 / TF-IDF · 实时矩阵</span><span class="demo-badge">可编辑文档</span></div>
+      <div class="demo-body"><div data-viz="textrep"></div></div>
+    </div>
+
+    <div class="callout warn readwidth reveal">
+      <span class="lbl">共同的死穴</span>
+      这三种方法都建立在独热之上，<b>词与词之间没有任何语义关联</b>——模型不知道“猫”和“狗”比“猫”和“水泥”更接近。要让计算机“懂”语义，我们需要<b>稠密向量</b>——这就引出了这一程真正的主线落点：词向量。
+    </div>
+    </div>
+
+    <h2 class="section-title reveal" id="embedding" style="margin-top:12px">🎯 主线落点 · 词向量 Embeddings</h2>
+    <p class="section-lede reveal">把每个词映射成一个几百维的<b>稠密向量</b>，让“意思接近的词，在空间里也接近”——这是现代 NLP 的奠基性飞跃，也是这一程真正的目的地。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>核心思想叫<span class="term">分布式假设<span class="en">Distributional Hypothesis</span></span>：“一个词的含义，由它周围常出现的词决定（You shall know a word by the company it keeps）。”既然“咖啡”和“茶”总出现在“我每天早上喝__”这样的上下文里，模型就把它们的向量拉近；“水泥”几乎从不出现在这里，向量被推远。<span class="term">Word2Vec</span> 等方法正是靠“预测上下文”这个任务，自动学出了这些向量。</p>
+      <p>怎么衡量两个向量“方向”接近？用<b>余弦相似度</b>——只看夹角、不看长度：</p>
+    </div>
+
+    <div class="formula reveal readwidth">
+      <div class="expr">cos θ = <span class="frac"><span class="num">a <span class="op">·</span> b</span><span class="den">‖a‖ <span class="op">×</span> ‖b‖</span></span></div>
+      <div class="read">分子是<b>点积</b>（对应分量相乘再相加）；分母是两个向量的<b>长度</b>。结果在 −1～1 之间：<b>1</b>=方向相同（很相似），<b>0</b>=垂直（无关），<b>−1</b>=相反（对立）。</div>
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">余弦相似度 · 拖动两个向量</span><span class="demo-badge">可拖拽</span></div>
+      <div class="demo-body"><div data-viz="cosine"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">在地图上看语义</h3>
+    <p class="prose readwidth reveal">真实词向量有几百上千维，人脑想象不了。我们把它压到 2 维画成地图——你会看到动物、王室、国家、食物各自聚成一团。</p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">2D 词向量地图 · 悬停看最近邻</span><span class="demo-badge">悬停</span></div>
+      <div class="demo-body"><div data-viz="embedmap"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">最神奇的性质：方向编码了“关系”</h3>
+    <p class="prose readwidth reveal">词向量里，“男人→女人”的位移和“国王→女王”的位移几乎是同一个箭头（一个“性别方向”）。于是有了那个著名的等式：</p>
+    <div class="formula reveal readwidth"><div class="expr"><span class="tag-q">国王</span> <span class="op">−</span> 男人 <span class="op">+</span> 女人 <span class="op">≈</span> <span style="color:var(--role-value)">女王</span></div>
+      <div class="read">用 4 个 3 维玩具向量验证（三个维度可理解为：王室属性 / 性别 / 其它）：<br>king=[0.92, 0.55, 0.30]、man=[0.20, 0.60, 0.10]、woman=[0.18, −0.55, 0.12]、queen=[0.90, −0.50, 0.32]。<br>于是 king−man+woman = [0.90, −0.60, 0.32]，它与 <b>queen</b> 的余弦相似度高达 <b>0.997</b>，远高于与其它词——结果就落在“女王”附近。</div></div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">向量运算 · 平行四边形</span><span class="demo-badge">切换示例</span></div>
+      <div class="demo-body"><div data-viz="vecarith"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">这些向量是怎么"学"出来的？Word2Vec</h3>
+    <div class="prose readwidth reveal">
+      <p>Word2Vec 用一个简单任务逼模型学出好向量，有两种方向：<b>CBOW</b>（用上下文预测中心词）和 <b>Skip-gram</b>（用中心词预测上下文）。以"the cat sat on the mat"、窗口=2、中心词"sat"为例：CBOW 拿 {the, cat, on, the} 去预测"sat"；Skip-gram 反过来，用"sat"分别去预测 the、cat、on、the。海量句子训练后，"猫""狗"因常出现在相似上下文，向量自然被拉到一起——<b>没人告诉模型它们相似，是统计共现自己"长"出来的</b>。</p>
+      <p><b>维度选多少？</b>同一个 1 万词的词表，用 2 维根本放不下"王室 / 性别 / 时态 / 情感"等众多语义轴，国王和皇帝可能被迫重合；用 300 维则有 300 万个参数，足以让每个语义轴各占几维。经验上 50→300 维质量明显提升，再往上收益递减——所以 300 维是静态词向量常用的"甜点值"。</p>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">为什么必须“学”，不能直接查表？</h3>
+      <p class="prose readwidth">最朴素的“预测下一个词”就是查表统计。但词表一大，n 元组的组合数<b>指数爆炸</b>，根本存不下——这正是为什么后面的模型要把规律<b>压进有限的参数</b>去“算”，而不是背一张天文数字的大表。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">N-gram 组合爆炸</span><span class="demo-badge">拖动 n</span></div><div class="demo-body"><div data-viz="ngram"></div></div></div>
+    </div>
+
+    <div class="callout key readwidth reveal">
+      <span class="lbl">还差最后一块拼图</span>
+      Word2Vec 这类是<b>静态</b>词向量——“苹果”无论指水果还是公司，向量都一样。但“它”在不同句子里指代不同对象，“bank”可以是银行也可以是河岸。我们需要<b>随上下文而变</b>的向量。这正是 Transformer 的<b>注意力机制</b>要解决的——下一站，我们就带着这些词向量，跟着一句话走一遍 Transformer <b>从输入到输出</b>的完整通路。
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 主线 2. Transformer：从输入到输出 ============================ -->
+<section class="section" id="transformer">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">2</span>主线 · 第二程 · 从输入到输出</div>
+    <h2 class="section-title reveal">Transformer：从输入到输出</h2>
+    <p class="section-lede reveal">现在把零件组装成引擎。跟着「我 爱 学习」走一遍<b>完整的前向传播</b>——看一串文字如何一步步变成“下一个词的概率”。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>2017 年的原始 Transformer 是“编码器-解码器”结构（为翻译设计）。现代大模型去掉编码器，只保留<b>仅解码器（decoder-only）</b>堆栈：靠<b>因果掩码（causal mask）</b>强制位置 i 只能看到 ≤ i 的 token，从而能逐词生成。下面这张全景图先给你<b>整条通路</b>，再逐站拆开细看。</p>
+    </div>
+
+    <div id="transformer-story-anchor" class="story-shell reveal">
+      <div class="story-intro"><span class="story-intro-label">贯穿主舞台</span><h3>别换图。跟住同一组 token。</h3><p>向下滚动，看「我 爱 学习」保持身份不变，却一步步获得位置、上下文与下一个 token 的概率。右侧每一站也可点击，键盘方向键同样可用。</p></div>
+      <div data-viz="transformer-story"></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">第 ① 站 · 输入：词嵌入 + 位置编码</h3>
+    <div class="prose readwidth reveal">
+      <p>上一站我们已把每个词变成了向量，这就是 Transformer 的输入。但有个问题：<b>注意力是集合操作</b>——打乱输入顺序，输出竟然不变！所以必须额外注入<b>位置信息</b>。原版用<b>正弦位置编码</b>，给每个位置一个由不同频率正弦波组成的独特“指纹”，加到词向量上。</p>
+    </div>
+    <div class="formula reveal readwidth">
+      <div class="expr">PE<span class="op">(</span>pos, 2i<span class="op">)</span> = sin<span class="op">(</span><span class="frac"><span class="num">pos</span><span class="den">10000<sup>2i/d</sup></span></span><span class="op">)</span></div>
+      <div class="read">偶数维用 sin、奇数维用 cos。低频维度区分远处位置，高频维度区分相邻位置，组合起来唯一标定任意位置。现代模型也常用可学习位置嵌入或 <b>RoPE 旋转位置编码</b>。</div>
+    </div>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">正弦位置编码 · 每个位置的“指纹”</span><span class="demo-badge">拖动滑块</span></div>
+      <div class="demo-body"><div data-viz="posenc"></div></div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">RoPE：把“位置”变成“旋转角度”</h3>
+      <p class="prose readwidth">正弦编码是“加”到向量上；而现代主流模型（LLaMA / DeepSeek / Qwen）改用 <b>RoPE 旋转位置编码</b>——按位置把向量<b>旋转</b>一个角度。妙处：两个词的注意力点积只取决于它们的<b>相对距离</b>（夹角差），于是更容易外推到训练时没见过的更长序列。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">RoPE · 相对位置 = 夹角</span><span class="demo-badge">拖动位置</span></div><div class="demo-body"><div data-viz="rope"></div></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">第 ② 站 · 核心：自注意力 Self-Attention</h3>
+    <p class="prose readwidth reveal">这是 Transformer 的心脏：让序列里<b>每个词都能直接“看到”并按相关性融合其他词</b>的信息——这一步到位，不像旧式 RNN 要逐字传递、越远越模糊。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:18px">
+      <p>理解“小猫 追 老鼠，因为 <b>它</b> 很 饿”里的“它”指谁，RNN 要把“小猫”的信息沿着好几个时间步一路传到“它”，容易丢失。自注意力让“它”<b>一步</b>就对“小猫”打出高权重，直接绑定。</p>
+      <h4>Query / Key / Value：一次“带着问题的检索”</h4>
+      <p>每个 token 会算出三个向量：<span class="tag-q">Query（查询）</span>=“我想找什么”、<span class="tag-k">Key（键）</span>=“我是什么、能匹配什么”、<span class="tag-v">Value（值）</span>=“我携带的信息”。某个 token 用自己的 Query 去和所有 token 的 Key 算匹配度，匹配度越高，就越多地取走对方的 Value。</p>
+      <p><b>这三个向量哪来的？</b>把该 token 的词向量分别乘上三个<b>可学习的权重矩阵 W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub></b> 得到。训练要学的，正是这三个矩阵——所以“该关注谁”不是人写死的规则，而是模型自己学出来的。</p>
+      <p class="muted" style="font-size:.86rem"><b>记号约定：</b>我们把词向量的维度记作 <b>d<sub>model</sub></b>（如 512），每个注意力头里 Q/K/V 的维度记作 <b>d<sub>k</sub></b>。后面公式里见到这两个字母，指的就是它们。</p>
+    </div>
+
+    <div class="callout analogy readwidth reveal">
+      <span class="lbl">类比 · 档案柜检索</span>
+      Query 像你手里写着主题的<b>便利贴</b>，Key 像每个<b>文件夹的标签</b>，Value 是<b>文件夹里的内容</b>。你拿便利贴去比对所有标签，越匹配的文件夹，你就抄走它越多的内容。
+    </div>
+
+    <div class="formula reveal readwidth">
+      <div class="expr">Attention(Q,K,V) = softmax<span class="op">(</span><span class="frac"><span class="num">Q K<sup>T</sup></span><span class="den"><span class="sqrt"><span class="radicand">d<sub>k</sub></span></span></span></span><span class="op">)</span> V</div>
+      <div class="read">① <b>QKᵀ</b>：用点积算相似度，得到一张 n×n 的分数表（第 i 行第 j 列 = token i 对 token j 的关注分）。② <b>÷√d<sub>k</sub></b>：缩放，防止维度一高点积过大、softmax“饱和”到只剩一个赢家、梯度消失。③ <b>softmax</b>：把这张表<b>按行</b>归一化，让每个 token 分给其他所有 token 的注意力加起来等于 1。④ <b>×V</b>：按权重对所有 Value 加权求和，得到每个 token 的新表示——<b>这个融合了上下文的新表示，正是上一站期待的“随上下文而变的向量”</b>：同样是“它”，在不同句子里得到的输出就不同了。</div>
+    </div>
+
+    <div class="callout tip readwidth reveal">
+      <span class="lbl">为什么偏偏除以 √d<sub>k</sub>？</span>
+      若 Q、K 各分量相互独立、方差为 1，点积 q·k 的方差会随维度 d<sub>k</sub> 增大而变成 d<sub>k</sub>。除以 √d<sub>k</sub> 正好把方差拉回 1。🍎 像给麦克风加自动音量控制：维度越高“嗓门”越大，softmax 这个听众会被震得只听见最响的一个，其余全静音；调回正常音量，才能听清每个声音的相对大小、保留可学习的梯度。
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">真实数字，一步步算给你看</h3>
+    <p class="prose readwidth reveal">用 3 个 token 的 3 维输入、d<sub>k</sub>=2 的微型例子，把上面公式的每一步都算出来。先看同一个输入 X 怎样乘三组<b>可学习权重</b>得到 Q、K、V——它们不是 token 自带的三种属性——再点“下一步”完成相似度、缩放、softmax 和加权求和；还可勾选“因果掩码”观察解码器版本。</p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">缩放点积注意力 · 完整数值算例</span><span class="demo-badge">步进</span></div>
+      <div class="demo-body"><div data-viz="attn-tiny"></div></div>
+    </div>
+
+    <div class="callout readwidth reveal" style="margin-top:8px"><span class="lbl">📐 你手算的这一步，在真模型里重复了几百亿次</span>这里 d<sub>k</sub>=2 只是玩具尺寸。GPT-3 的词向量是 <b>12288 维</b>、每个注意力头 <b>128 维</b>（所以缩放是 ÷√128）、每层 <b>96 个头</b>、堆 <b>96 层</b>——光注意力就约 <b>580 亿</b>参数。你刚才一步步算的，模型在一次前向里要重复天文数字次。</div>
+
+    <h3 class="reveal" style="margin-top:48px">多头注意力，与“它”指代谁</h3>
+    <p class="prose readwidth reveal">实际中会并行跑多个注意力<b>头（head）</b>，把 d_model 维切成几段各自算注意力——不同的头学会关注不同关系：有的管指代，有的管语序，有的管动宾。下面切换不同的头，悬停“它”看它把注意力投向了谁。</p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">注意力热图 · 悬停看“谁在看谁”</span><span class="demo-badge">悬停 + 切换头</span></div>
+      <div class="demo-body"><div data-viz="attn-heatmap"></div></div>
+      <div class="demo-note">⚠️ 此处注意力权重为<b>教学示意</b>（手工设计的典型模式），用于直观说明“不同头关注不同关系”，非真实模型输出。</div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">多头很费显存：MQA / GQA / MLA 怎么省</h3>
+      <p class="prose readwidth">多头注意力每个头都要缓存一份 Key/Value，长上下文时显存吃紧。省显存的关键是<b>让多个 query 头共享 KV</b>：<b>MQA</b> 全共享（最省但损表达力）、<b>GQA</b> 分组折中（Llama / Qwen 默认）、<b>MLA</b> 压成低秩潜向量（DeepSeek，第五程细讲）。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">MHA / MQA / GQA / MLA · 省 KV 缓存</span><span class="demo-badge">调分组</span></div><div class="demo-body"><div data-viz="attn-variants"></div></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">第 ③ 站 · 一个“块”的内部：残差 + 层归一化 + 前馈</h3>
+    <div class="prose readwidth reveal">
+      <p>一个块的标准顺序（Pre-LN）：输入 <b>x</b> 先<b>存一份副本</b> → 层归一化 → 多头注意力 → 把结果<b>加回那份副本</b>（这就是“残差相加”）→ 得到 x′ → x′ 再存副本 → 层归一化 → 前馈网络 → 加回副本。两个关键配角：</p>
+      <ul>
+        <li><b>残差连接</b> <code>out = input + 子层(input)</code>：给梯度一条“直通高速路”，让几十上百层也能训练；贯穿全程的主干叫“残差流”。</li>
+        <li><b>层归一化 LayerNorm</b>：对每个 token 向量减均值、除标准差，再缩放，稳住数值范围。</li>
+        <li><b>前馈网络 FFN</b>：对每个位置<b>独立</b>地先升维约 4 倍（512→2048）再降回，做非线性变换、存取知识，占了约 ⅔ 的参数。</li>
+      </ul>
+    </div>
+
+    <div class="demo reveal residual-feature">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">Residual Stream · 真模型中的两次写回</span><span class="demo-badge">真实 48 维 activation</span></div>
+      <div class="demo-body"><div data-viz="residual-journey"></div></div>
+      <div class="demo-note">数值来自本页 85,731 参数 nanoGPT 的真实前向；“保留 / 加写 / 加工”是教学解释，不把隐藏维度臆解为具体人类概念。</div>
+    </div>
+
+    <h4 class="reveal" style="margin-top:36px">把 LayerNorm 与 FFN 的计算摊开看</h4>
+    <p class="prose readwidth reveal">这两个子层最容易“听过但没真算过”。先看层归一化怎么把任意尺度拉回稳定范围（改改数字试试）：</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">层归一化 LayerNorm · 逐步演算</span><span class="demo-badge">改输入</span></div>
+      <div class="demo-body"><div data-viz="layernorm"></div></div>
+    </div>
+    <div class="callout readwidth reveal"><span class="lbl">🧮 FFN 的一次前向（具体数字）</span>
+      设某位置向量 <b>x = [1, 2]</b>。FFN 先<b>升维</b>（W₁ 把 2 维升到 3 维）：中间 = [1·1+0·2, 0·1+1·2, 1·1+1·2] = [1, 2, 3]，过 ReLU 仍是 [1, 2, 3]；再<b>降维</b>（W₂ 把 3 维降回 2 维）：输出 = [1·1+0·2+1·3, 0·1+1·2+(−1)·3] = <b>[4, −1]</b>。
+      真实 FFN 把 512 维升到 2048 再降回，原理一模一样——就是两次矩阵乘法夹一个激活。<b>它怎么"学"出这些权重？正是下一程的反向传播。</b>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">第 ④ 站 · 堆叠 N 层 → 输出 logits</h3>
+    <div class="callout key readwidth reveal">
+      <span class="lbl">为什么“堆层数”有用</span>
+      把上面这个块<b>原样堆叠 N 次</b>（形状始终不变，所以能一直往上摞）。底层捕捉局部模式（词性、搭配），中层组合出短语、指代关系，高层形成抽象语义乃至推理链——和卷积网络“边缘→纹理→部件→物体”是同一思想。原始 base 模型仅 6 层，GPT-3 堆到 <b>96 层</b>。
+    </div>
+    <div class="prose readwidth reveal">
+      <p>走完 N 层后，再过一次<b>最终层归一化</b>，然后乘以<b>反嵌入矩阵</b>把每个位置的向量投影回“词表大小”维，得到 <b>logits</b>（每个候选词的原始分数）。<b>到这里，“输入 → 输出”的前向传播就完整了</b>：文字 → 向量 → N 层加工 → 每个位置一行 logits。接下来两站回答两个问题：这台机器<b>怎么学会</b>给对的词打高分（训练），以及它<b>怎么用</b>这些 logits 真正把文字一个个生成出来（GPT）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. 训练 ============================ -->
+<section class="section" id="training">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">3</span>主线 · 第三程 · 模型怎么“学会”</div>
+    <h2 class="section-title reveal">训练：预测下一个词</h2>
+    <p class="section-lede reveal">训练目标朴素到极点：让真实的下一个 token 概率最大。标签就是文本自己右移一位——无需人工标注，这叫<b>自监督</b>。</p>
+    <div class="callout tip readwidth reveal" style="margin-top:20px"><span class="lbl">“右移一位”是什么意思？</span>拿“我 爱 学习”当训练数据：让模型看到“我”时预测“爱”、看到“我 爱”时预测“学习”。每个位置的“正确答案”就是它<b>右边那个词</b>——答案直接来自原文，不用人去标注，所以叫自监督。一句话能同时产生多个这样的预测任务。</div>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>给定上文，模型对整个词表输出一串分数 <span class="term">logits<span class="en">原始分数</span></span>。用 <b>softmax</b> 转成概率分布：</p>
+    </div>
+    <div class="formula reveal readwidth">
+      <div class="expr">p<sub>i</sub> = <span class="frac"><span class="num">e<sup>z<sub>i</sub></sup></span><span class="den">Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></span></span></div>
+      <div class="read">先取指数（放大差距、保证为正），再除以总和（归一化成和为 1）。logit 越大，概率越高，且差距被指数拉开。</div>
+    </div>
+    <p class="prose readwidth reveal">用<b>交叉熵损失</b>衡量预测和真相的差距——其实就是对正确词的概率取负对数：</p>
+    <div class="formula reveal readwidth">
+      <div class="expr">Loss = <span class="op">−</span>log<span class="op">(</span>p<sub>正确词</sub><span class="op">)</span></div>
+      <div class="read">模型给正确答案的概率越高，损失越小（p=1 时损失=0）；越接近 0，−log 越趋于无穷，惩罚越重。🍎 像考试按“你对正确选项给的信心”扣分：给 90% 几乎不扣，只给 1% 就被狠狠扣（−log0.01≈4.6）。</div>
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">下一个 token 预测 + 交叉熵损失</span><span class="demo-badge">拖动 logit</span></div>
+      <div class="demo-body"><div data-viz="xent"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">不止交叉熵：损失函数全家桶</h3>
+    <p class="prose readwidth reveal">交叉熵是大模型的标准损失（“预测下一个词”本质是个几万类的超大分类问题）。但损失函数有一大家子，要<b>按任务挑</b>——它决定了“错得多离谱”如何换算成一个待最小化的数。</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>损失</th><th>公式（单样本）</th><th>主要用于</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>均方误差 MSE（L2）</td><td class="mono">(ŷ − y)²</td><td>回归（预测连续值）</td><td>大误差被平方放大、光滑好优化，但怕离群点</td></tr>
+          <tr><td>绝对误差 MAE（L1）</td><td class="mono">|ŷ − y|</td><td>回归</td><td>对离群点稳健；在 0 处不可导</td></tr>
+          <tr><td>Huber</td><td class="mono">近 MSE，远 MAE</td><td>回归</td><td>取两者之长：近处光滑、远处抗噪</td></tr>
+          <tr><td>交叉熵 Cross-Entropy</td><td class="mono">−Σ y·log(p)</td><td>分类 / 预测下一个 token</td><td><b>LLM 的标准损失</b>；对“自信地答错”重罚</td></tr>
+          <tr><td>KL 散度</td><td class="mono">Σ p·log(p/q)</td><td>衡量两个分布的差距</td><td>知识蒸馏、RLHF 里“别偏离原模型太远”的约束项</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose readwidth reveal">下图把它们画出来：拖动竖线，看同一个“错误程度”在不同损失下被罚多少。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">损失函数对比 · 拖动看惩罚</span><span class="demo-badge">可拖拽 + 切换</span></div>
+      <div class="demo-body"><div data-viz="losses"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">前向传播 与 反向传播：模型到底怎么“学”</h3>
+    <div class="prose readwidth reveal">
+      <p><b>前向传播（forward propagation）</b>就是从输入一层层算到输出——你在 Transformer 那一程的“前向通路全景”里已经走过一次大规模的。<b>反向传播（backpropagation）</b>则相反：拿到损失后，用<b>链式法则</b>从输出一层层<b>倒推</b>每个参数的梯度（“我每动一点点，损失会变多少”），一次反向扫描就拿到全部梯度。</p>
+      <p>光说不练等于没说。下面用一个最小网络（2 输入 → 2 隐藏 → 1 输出，其实就是个迷你 FFN），把<b>每个数、每条链式法则梯度</b>都摊开算给你看——先点 ①②③④ 走一遍，再点“自动训练”看损失一步步降下去。</p>
+    </div>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">前向 + 反向传播 + 梯度下降 · 完整数值演算</span><span class="demo-badge">逐步 / 自动训练</span></div>
+      <div class="demo-body"><div data-viz="backprop"></div></div>
+    </div>
+    <div class="callout key readwidth reveal"><span class="lbl">两个常被问的“为什么”</span>
+      <b>反向传播为什么快？</b>因为它从右往左算，每个梯度都直接<b>复用</b>右边刚算好的结果（这正是链式法则），一次反向就得到上千亿个梯度，而不是逐个去试。<b>残差连接为什么关键？</b>答案也在这里：它给梯度留了一条“直通高速路”，让反向传播能顺畅地一路传回最底层——几十上百层才训得动。
+    </div>
+
+    <div class="prose readwidth reveal" style="margin-top:32px">
+      <h4>真实训练的几个补充</h4>
+      <p>上面的演示一次只用一个样本；真实训练用<b>小批量（mini-batch）</b>一次喂几十~几百条、对梯度取平均，更稳更快。优化器也很少用最朴素的 <code>参数 ← 参数 − η·梯度</code>，而多用 <b>Adam / AdamW</b>——给每个参数自适应学习率，并对学习率做“预热（warmup）后衰减”。但内核始终是那句话：<b>沿着让损失下降最快的方向，迈一小步</b>。</p>
+      <h4>预训练 vs 微调，以及“规模”</h4>
+      <p>先在 TB 级通用语料上<b>预训练</b>（博览群书），再在小数据上<b>微调</b>（岗前培训成专才）。规模上有个反直觉的结论——</p>
+    </div>
+    <div class="callout warn readwidth reveal">
+      <span class="lbl">Chinchilla：光大不行，得“吃饱”</span>
+      固定算力下，参数量和训练数据应<b>同比例增长，约 20 token / 参数</b>。GPT-3 有 175B 参数却只喂了约 300B token（约 1.7 token/参数，严重“欠训练”）；而 70B 参数 + 1.4 万亿 token 的 Chinchilla 反而全面胜出。训练算力估算：<span class="mono">C ≈ 6 × 参数量 × token 数</span>（系数 6 是前向+反向传播的粗略经验值，不必深究）。
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">LoRA：几 MB 就微调一个大模型</h3>
+      <p class="prose readwidth">全量微调要更新上百亿参数，太贵。<b>LoRA</b> 冻结原权重 W，只额外学一个低秩“补丁” ΔW = B·A（秩 r 很小），可训练参数常 &lt;1%，几 MB 就能换一个新技能、还能热插拔——这就是“个人也能微调大模型”的关键。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">LoRA · 冻结大矩阵 + 低秩补丁</span><span class="demo-badge">调秩 r</span></div><div class="demo-body"><div data-viz="lora"></div></div></div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">怎么衡量好坏：困惑度 Perplexity</h3>
+      <p class="prose readwidth">训练用<b>交叉熵</b>当损失；评测时常换算成更直观的<b>困惑度 = e^(交叉熵)</b>——可理解为模型每一步“在几个词之间犹豫”，越低越好（上面交叉熵演示里已实时显示）。更全面的能力看基准测试，对齐效果看人类偏好（第六程）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 7. GPT 生成 ============================ -->
+<section class="section alt" id="gpt">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">4</span>主线 · 第四程 · 把词一个个“接龙”出来</div>
+    <h2 class="section-title reveal">GPT 与文本生成</h2>
+    <p class="section-lede reveal">GPT = 仅解码器的自回归 Transformer。它不另起炉灶——而是把 Transformer（第二程）那条<b>前向通路套进一个循环</b>，一个词一个词地把答案接出来。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>上一站的 Transformer 已经能做到“输入一段文字 → 输出每个位置的 logits”。GPT 要把它变成会“说话”的模型，靠的就是下面这个<b>从输入到输出的循环</b>：</p>
+    </div>
+    <div class="callout key readwidth reveal">
+      <span class="lbl">GPT 生成 = 输入 → 输出 的循环</span>
+      ① 输入 prompt（如“今天 天气 真”）→ ② 分词成 token → ③ <b>跑一遍 Transformer 前向</b>（就是第二程那条前向通路）→ ④ 取<b>最后一个位置</b>的 logits → ⑤ softmax + 采样，选出<b>下一个词</b> → ⑥ 把它接到序列末尾 → ⑦ <b>回到 ③ 重复</b>，直到生成“结束”信号 → ⑧ 把所有 token 拼回文字。<br>下面就来拆解 ⑤“怎么从概率里选词”和 ③⑥“循环 + 缓存”这两件事。
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">同一条前向通路，换成真实 GPT 尺寸</h3>
+    <p class="prose readwidth reveal">不再重走一遍刚才的主舞台：GPT 复用同一条前向通路，只取<b>最后位置的 logits</b>，选出新 token 再接回输入。这里关注它的工程选择与规模——学习式位置嵌入、因果掩码、权重绑定、GELU，以及从 GPT-2 到 GPT-3 放大的层数与维度。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">GPT 架构走查 · 输入 → 下一个词</span><span class="demo-badge">逐阶段 + 切档位</span></div>
+      <div class="demo-body"><div data-viz="gpt-arch"></div></div>
+    </div>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <h4>第 ⑤ 步：怎么从概率里“选”一个词？解码策略</h4>
+      <p><b>贪心</b>：每步选概率最高的，确定但单调易重复。<b>温度 T</b>：在 softmax 前把 logits 除以 T——<code>T&lt;1</code> 分布变尖（保守），<code>T&gt;1</code> 变平（有创意），<code>T→0</code> 退化为贪心。<b>Top-k</b>：只在概率最高的 k 个里采样。<b>Top-p（核采样）</b>：取累计概率达到 p 的最小集合，候选池大小随分布自适应。</p>
+    </div>
+    <div class="formula reveal readwidth">
+      <div class="expr">p<sub>i</sub> = softmax<span class="op">(</span><span class="frac"><span class="num">z<sub>i</sub></span><span class="den">T</span></span><span class="op">)</span></div>
+      <div class="read">温度只改变概率之间的“落差”，不改变排序。🍎 像调节“胆量旋钮”：T 小=只敢说最稳妥的词，T 大=愿意尝试冷门词。</div>
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">温度 + Top-k + Top-p · 采样实验台</span><span class="demo-badge">三个旋钮 + 掷骰子</span></div>
+      <div class="demo-body"><div data-viz="sampling"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">自回归循环 + KV 缓存</h3>
+    <p class="prose readwidth reveal">生成是一个词一个词长出来的。每个历史 token 的 Key/Value 算过就不变，可以<b>缓存（KV cache）</b>起来，下一步只为新 token 计算，省去重算整条序列的浪费。<span class="muted">（为什么历史 K/V 不变？因为<b>因果掩码</b>让每个 token 只看自己和左边，新接上来的词不会改变前面那些词的表示，所以它们算一次就一直有效。）</span></p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">自回归生成 · 逐 token 动画</span><span class="demo-badge">点击生成</span></div>
+      <div class="demo-body"><div data-viz="autoreg"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">🔥 来真的：喂一个我们真训练出来的微型 GPT</h3>
+    <p class="prose readwidth reveal">到这里，前面所有 demo 都是“讲解”或预置数据。下面这个不一样——它是一个<b>我们用前几程讲的全部零件，真训练出来的微型 GPT</b>（3 层 3 头、85,731 个真实参数，离线纯 JS 跑前向）。任务很小（把 A/B/C 排序），但<b>每一个数字都是真的</b>：你输入，它用真实的注意力、真实的 logits、真实的自回归循环，把答案一个 token 一个 token 算出来。能排对，说明“排序”这条规则真的被<b>压进了那几万个权重里</b>，而不是 if-else 写死的——这正是“训练”的含义。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">真实微型 GPT · 输入 → 真实 logits → 排序</span><span class="demo-badge">真模型 · 动手玩</span></div>
+      <div class="demo-body"><div data-viz="nanogpt-sort"></div></div>
+      <div class="demo-note">这是本教程唯一一个<b>真权重</b>模型（其余大模型如 GPT-3/DeepSeek 仍是讲解/模拟）。它印证了那句话：<b>大模型不是魔法，只是把这套同样的算术放大了千万倍。</b></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">同一架构，不断放大</h3>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">GPT 家族的规模演进</span><span class="demo-badge">对数刻度</span></div>
+      <div class="demo-body"><div data-viz="scaling"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">这么多参数，到底都存在哪？</h3>
+    <p class="prose readwidth reveal">数到了 175B，但它们怎么分布？一个反直觉的事实：<b>注意力并不是参数大头，前馈 MLP 才是（约 ⅔）</b>。下面按公开架构现场算，还能看到嵌入层占比如何随模型变大而被稀释。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">参数都去哪了 · MLP / 注意力 / 嵌入</span><span class="demo-badge">切换模型</span></div>
+      <div class="demo-body"><div data-viz="param-budget"></div></div>
+    </div>
+
+    <div class="callout tip readwidth reveal">
+      <span class="lbl">从“补全引擎”到“对话助手”</span>
+      GPT-3.5/ChatGPT（2022）在 GPT-3 量级上加了<b>指令微调 + RLHF</b>，模型才从“续写文本”变成“听懂指令、好好对话”。这就引出了下下站——<b>对齐</b>。随规模增长还出现了“涌现能力”：某些能力在小模型上几乎为零，越过阈值才突然出现。
+    </div>
+    <div class="callout readwidth reveal"><span class="lbl">⏩ 2024–2025：从“更大”转向“更会想”</span>纯堆规模的收益放缓后，前沿转向<b>推理模型（reasoning models）</b>：让模型在回答前先生成一长串“思考”，用强化学习专门训练这种推理。代表是 OpenAI 的 <b>o1 / o3</b> 系列、以及第五程要讲的 <b>DeepSeek-R1</b>。同时多模态（GPT-4o 等）让模型能看图听声。架构内核仍是这套 decoder-only Transformer——变的是<b>训练目标与推理方式</b>，不是骨架。</div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">不改权重也能“教”它：上下文学习与思维链</h3>
+      <p class="prose readwidth">神奇的是，<b>不动任何参数</b>，只靠 prompt 里“写什么”就能改变输出：给几个例子（few-shot）、或让它“一步步想”（思维链 CoT）。CoT 之所以有效，是因为自回归生成时模型把<b>中间步骤也当成可依赖的后续 token</b>——相当于给了它一张草稿纸。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">上下文学习 · zero-shot / few-shot / CoT</span><span class="demo-badge">切换模式</span></div><div class="demo-body"><div data-viz="icl"></div></div></div>
+    </div>
+
+    <div class="callout tip readwidth reveal"><span class="lbl">想让模型用上“参数里没存过”的知识？</span>除了重新训练，更轻量的办法是在<b>推理时</b>临时检索外部资料、拼进输入再作答——这就是 <b><a href="#rag">RAG 检索增强生成</a></b>。它足够重要，本教程<b>单独用一节</b>详讲经典流程，以及 Transformer 在 RAG 时到底怎么输入输出。</div>
+  </div>
+</section>
+
+<!-- ============================ 8. DeepSeek ============================ -->
+<section class="section" id="deepseek">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">5</span>前沿 · 第五程 · 更强、更省 · DeepSeek</div>
+    <h2 class="section-title reveal">DeepSeek：让大模型既大又省</h2>
+    <p class="section-lede reveal">同样的解码器内核，DeepSeek 用一系列架构与工程创新，在远低于业界的成本下逼近顶尖水平。核心是两招：<b>MoE</b> 和 <b>MLA</b>。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <h4>混合专家 MoE：总参数巨大，激活参数很小</h4>
+      <p>把每层的前馈网络换成“很多个小专家 + 一个路由器”。路由器为每个 token 打分，只挑分数最高的 <b>top-k</b> 个专家来算，其余完全不参与。DeepSeek 还设了<b>共享专家</b>（每个 token 必经，管通用知识）。结果：<b>DeepSeek-V3 总参数 671B，但每个 token 只激活约 37B（约 5.5%）</b>——知识容量按 671B 算，算力却只按 37B 算。</p>
+    </div>
+    <div class="callout analogy readwidth reveal">
+      <span class="lbl">类比 · 专科医院</span>
+      一座有 256 位专科医生的大医院。你挂号时，分诊台（路由器）只把你转给最对口的 8 位 + 1 位全科医生（共享专家）会诊。医院养着 256 位医生（总参数大、知识全），但你这次看病只占用 9 位（激活参数小、成本低）。
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">MoE 路由 · 总参数 vs 激活参数</span><span class="demo-badge">调 N / k</span></div>
+      <div class="demo-body"><div data-viz="moe"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">多头潜在注意力 MLA：把 KV 缓存压扁</h3>
+    <p class="prose readwidth reveal">长上下文推理的显存瓶颈是 KV 缓存。MLA 对每个 token 的 Key/Value 做<b>低秩压缩</b>成一个小小的“潜在向量”，推理时只缓存它，用时再“上投影”还原成各头的 K/V。<br>🍎 打个比方：与其存一张大图，不如存一张<b>缩略图</b>（潜在向量）+ 一套<b>放大规则</b>（投影矩阵），要用时再放大回近似原图。缓存的是缩略图，显存自然省下一大截。</p>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">MLA vs 标准 MHA · KV 缓存压缩</span><span class="demo-badge">拖动序列长度</span></div>
+      <div class="demo-body"><div data-viz="mla"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">DeepSeek-V3 架构：一个 token 的完整旅程</h3>
+    <p class="prose readwidth reveal">现在把 MoE 和 MLA 装回完整的 <b>61 层</b>里，看一个 token 从输入到输出怎么走——它还是 decoder-only 的骨架，只是把每层的注意力换成 <b>MLA</b>、前馈换成 <b>MoE</b>、归一化换成 <b>RMSNorm</b>，训练再加 MTP 与 FP8。勾选“只高亮不同之处”，一眼看出 DeepSeek 到底改了哪几个零件。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">DeepSeek-V3 架构走查 · 输入 → 输出</span><span class="demo-badge">逐阶段 + 高亮差异</span></div>
+      <div class="demo-body"><div data-viz="deepseek-arch"></div></div>
+    </div>
+
+    <div class="branch reveal">
+      <span class="derive-tag"></span>
+      <h3 style="margin-top:6px">量化：把权重“压扁”成更少的位</h3>
+      <p class="prose readwidth">和 DeepSeek 的 <b>FP8 训练</b>同源思想：推理时把权重从 16 位浮点“吸附”到 <b>INT8 / INT4</b> 的少数离散档位，体积缩到 1/2~1/4（代价是一点吸附误差）。4-bit 让 7B 模型从 ~14GB 缩到 ~4GB，塞进消费级显卡。配合第三程的 LoRA 就是 QLoRA。</p>
+      <div class="demo reveal"><div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">量化 · FP16 / INT8 / INT4</span><span class="demo-badge">切换精度</span></div><div class="demo-body"><div data-viz="quant"></div></div></div>
+    </div>
+
+    <div class="prose readwidth reveal" style="margin-top:32px">
+      <h4>还有这些“省钱”绝活</h4>
+      <ul>
+        <li><b>FP8 混合精度训练</b>：大部分矩阵乘用 8 位浮点，省显存、翻倍算力，关键步骤仍保留高精度。V3 全程训练稳定无回滚。</li>
+        <li><b>无辅助损失负载均衡</b>：给每个专家一个可调“偏置”引导路由均衡，而不引入会损害主目标的额外损失。</li>
+        <li><b>多 token 预测 MTP</b>：训练时多预测 1 个未来 token，提供更密的训练信号。</li>
+      </ul>
+      <p>整个 V3 预训练仅用约 <b>278.8 万 H800 GPU 小时</b>、<b>14.8 万亿 token</b>。</p>
+      <h4>DeepSeek-R1：用强化学习“自学”推理</h4>
+      <p>R1-Zero 直接在 V3-Base 上做纯强化学习（算法用 <b>GRPO</b>，省掉了价值网络），奖励只看“答案对不对 + 格式规不规范”。训练中模型<b>自发</b>学会了变长思考、自我验证，出现著名的“<b>aha moment（顿悟时刻）</b>”——解题中途停下说“等等，让我重新想想”。AIME 数学竞赛 pass@1 从 15.6% 跃升到约 71%，并能把推理能力<b>蒸馏</b>进 1.5B～70B 的小模型。</p>
+    </div>
+    <div class="callout analogy readwidth reveal">
+      <span class="lbl">GRPO 类比</span>
+      像考试按“班级内排名”给奖励：对同一道题采样一组答案，谁比组内平均好就鼓励、差就抑制——不需要一个绝对打分的“价值网络老师”，省一大笔成本。
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 9. 对齐 · Claude ============================ -->
+<section class="section alt" id="alignment">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">6</span>前沿 · 第六程 · 更听话 · 对齐与 Claude / Opus</div>
+    <h2 class="section-title reveal">对齐，与 Claude / Opus 家族</h2>
+    <p class="section-lede reveal">预训练后的模型博学但不“听话”。<b>对齐（alignment）</b>把它调教成有用、诚实、无害的助手——而且这是<b>烤进权重</b>的，不是推理时的过滤层。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>经典三步（OpenAI 的 InstructGPT 确立）：<b>① SFT 监督微调</b>（用人类示范教对话风格）→ <b>② 奖励建模</b>（人类对回答排序，训出一个“打分器”）→ <b>③ RLHF</b>（用强化学习优化模型让打分更高，同时加 <b>KL 惩罚</b>——限制新模型别偏离原模型太远，免得它为讨好打分器而胡乱输出、忘了怎么好好说话）。惊人结果：1.3B 的对齐模型在人类评估中<b>胜过 175B 的未对齐 GPT-3</b>——对齐质量常比堆参数更重要。</p>
+      <h4>Anthropic 的宪法式 AI（Constitutional AI）</h4>
+      <p>人类逐条审有害内容既贵又难扩展。CAI 的思路：把“无害性”反馈交给 AI 自己——人类只需写一份约 16 条原则的“<b>宪法</b>”。模型对照宪法<b>自我批判 + 自我修订</b>，并由读过宪法的 AI 评委判断“哪个回答更好”（即用 AI 反馈 RLAIF 替代人类标注）。目标是“<b>无害但不回避</b>”：正面回应并解释为何反对，而不是冷冰冰拒答。Claude 系列正建立于此。</p>
+    </div>
+
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">对齐流水线 · RLHF vs 宪法式 AI</span><span class="demo-badge">切换对比</span></div>
+      <div class="demo-body"><div data-viz="alignment"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">现代 Claude 的新能力</h3>
+    <div class="grid grid-3 reveal">
+      <div class="card"><div class="card-icon">💭</div><h4>扩展思考</h4><p class="muted" style="font-size:.88rem">回答前先生成内部“思考”，分解难题。Claude 用自适应思考，由 effort 参数调深度（原始思维链通常只返回摘要）。</p></div>
+      <div class="card"><div class="card-icon">🛠️</div><h4>智能体 / 工具使用</h4><p class="muted" style="font-size:.88rem">能调用 bash、读写文件、搜网页、跑代码，在“调用→拿结果→继续”的循环里自主完成任务。</p></div>
+      <div class="card"><div class="card-icon">📚</div><h4>超长上下文</h4><p class="muted" style="font-size:.88rem">Claude Opus 4.8 上下文窗口达 <b>100 万 token</b>，最大输出 128K——一次能塞进整个代码库。</p></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">一棵家族树：同源，不同后代</h3>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">Transformer → GPT / DeepSeek / Claude</span><span class="demo-badge">家族树</span></div>
+      <div class="demo-body"><div data-viz="family"></div></div>
+    </div>
+    <div class="callout warn readwidth reveal">
+      <span class="lbl">诚实声明</span>
+      GPT 与 DeepSeek 公开了不少技术细节（DeepSeek 甚至发了完整报告）。但 <b>Claude Opus 4.x 是专有模型</b>：它的确切参数量、层数、是否为 MoE、训练数据等<b>均未公开</b>。我们只陈述公开规格（decoder-only 内核、1M 上下文、SFT+宪法 AI 对齐），<b>不臆测其内部结构</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RAG 应用篇 ============================ -->
+<section class="section" id="rag">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">7</span>应用 · 第七程 · 给模型外接知识 · RAG</div>
+    <h2 class="section-title reveal">RAG 检索增强生成：给模型外接一个“记忆库”</h2>
+    <p class="section-lede reveal">大模型的知识冻结在训练那一刻，还会“一本正经地编”（幻觉），更不知道你的私有资料。RAG 不改一个权重，而是<b>先去外部资料库检索相关内容、拼进输入再作答</b>——相当于把“闭卷考试”变成“开卷考试”。</p>
+
+    <div class="prose readwidth reveal" style="margin-top:28px">
+      <p>为什么需要它？三个痛点：① <b>知识过时</b>——参数里的知识停在训练截止日；② <b>幻觉</b>——不知道也硬答，一本正经地胡说；③ <b>私有数据</b>——你公司的文档、你的笔记，模型从没见过。RAG 用“边查边答”一次性缓解这三件事。</p>
+    </div>
+    <div class="callout analogy readwidth reveal"><span class="lbl">微调 vs RAG：背进脑子 vs 开卷考试</span><b>微调</b>是把知识<b>改进权重</b>里（像背书：贵、慢、还会和旧知识打架）；<b>RAG</b> 是答题时<b>翻参考资料</b>（开卷：改资料即改答案、能附出处、即时更新）。两者也可叠加使用。</div>
+
+    <h3 class="reveal" style="margin-top:48px">一、经典 RAG 流程：从建库到作答</h3>
+    <p class="prose readwidth reveal">一套经典 RAG 分两段：<b>离线建库</b>（把资料切块、嵌入、存进向量库，做一次）和<b>在线提问</b>（把问题嵌入、检索、拼进 prompt、生成，每次都走）。点开每个阶段看它在干什么。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">经典 RAG 流程 · 离线建库 + 在线提问</span><span class="demo-badge">逐阶段</span></div>
+      <div class="demo-body"><div data-viz="rag-pipeline"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">二、动手看“检索”这一步</h3>
+    <p class="prose readwidth reveal">流程里最核心的是<b>向量检索</b>：把问题和每个资料块都变成向量，用第一程学过的<b>余弦相似度</b>找最接近的几条。换个问题试试，看它召回哪些块、又怎么拼进 prompt。</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">RAG · 向量检索 → 拼进 prompt</span><span class="demo-badge">选问题</span></div>
+      <div class="demo-body"><div data-viz="rag"></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:48px">三、Transformer 在 RAG 时，到底怎么输入输出？</h3>
+    <p class="prose readwidth reveal">这是最容易被误解的地方。很多人以为 RAG 给模型加了个“检索模块”——<b>其实没有</b>。RAG 不改 Transformer 的任何一个零件、不动一个权重，它只是<b>把检索到的资料拼进输入</b>。模型照常做前向传播，只不过<b>靠自注意力去“读”这些被塞进来的资料</b>，再逐 token 生成答案。下面一步步走这条“增强输入 → 输出”的通路：</p>
+    <div class="demo reveal">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">RAG 时的 Transformer · 输入 → 输出</span><span class="demo-badge">逐阶段</span></div>
+      <div class="demo-body"><div data-viz="rag-io"></div></div>
+    </div>
+    <div class="callout key readwidth reveal"><span class="lbl">一句话记住：RAG 改的是“输入”，不是“模型”</span>
+      检索到的资料块和用户问题被<b>拼成一段更长的 prompt</b> → 正常分词、嵌入 → 正常的 N 层 Transformer（自注意力让答案 token 直接读取检索块）→ 正常采样生成。所以 <b>RAG = 一次普通的前向 + 自回归生成，只是 prompt 里多塞了检索来的上下文</b>。这也划出了它的边界：检索不准、或答案根本不在库里，照样会错——RAG 缓解幻觉，但不能根除。
+    </div>
+
+    <div class="prose readwidth reveal" style="margin-top:24px">
+      <h4>几个实战要点</h4>
+      <ul>
+        <li><b>切块大小</b>要折中：太大检索不精准、浪费上下文；太小又切碎语义。常配几十字重叠。</li>
+        <li><b>嵌入模型建库与查询必须一致</b>，否则两边向量不在同一空间、无法比较。</li>
+        <li><b>top-k + 重排</b>：先用向量检索快速召回，再用更强的重排模型精选，质量明显提升。</li>
+        <li><b>给出处</b>：把检索块的来源一并返回，答案可溯源、可核查。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 10. 端到端总装 ============================ -->
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">✓</span>终点 · 端到端总装</div>
+    <h2 class="section-title reveal">总装图：一个 prompt 的完整旅程</h2>
+    <p class="section-lede reveal">现在你认识了每个零件。看它们如何协作，把“2+2=”变成“4”——这就是一次完整的推理。</p>
+
+    <div class="demo reveal" style="margin-top:28px">
+      <div class="demo-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="demo-title">端到端流水线 · 点击每个阶段</span><span class="demo-badge">可点击</span></div>
+      <div class="demo-body"><div data-viz="pipeline"></div></div>
+    </div>
+
+    <div class="callout key readwidth reveal" style="margin-top:32px">
+      <span class="lbl">一句话总结全程</span>
+      文字被<b>切成 token</b> → 查表成<b>向量</b>并加<b>位置编码</b> → 穿过 N 个 <b>Transformer 块</b>（注意力让 token 互相通信、FFN 做计算）→ 最后投影成 <b>logits</b> → <b>softmax + 采样</b>选出下一个 token → 接回末尾<b>循环</b> → <b>拼回文字</b>。而它之所以“有用、安全”，是<b>对齐</b>早就烤进了权重。
+    </div>
+
+    <h3 class="reveal" style="margin-top:56px">这台机器“不会”做什么：边界与局限</h3>
+    <p class="prose readwidth reveal">读懂了原理，也就看清了它的<b>能力边界</b>——下面每一条都能从前面的某一程直接推导出来，不是玄学：</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>常见“翻车”</th><th>根因（出自哪一程）</th><th>缓解手段</th></tr></thead>
+        <tbody>
+          <tr><td>一本正经地编（幻觉）</td><td>本质是“按概率续写”，不是查数据库（第四程）</td><td>RAG 检索、给出处、降温</td></tr>
+          <tr><td>不知道训练之后发生的事</td><td>知识冻结在预训练那一刻（第三程）</td><td>RAG、联网工具</td></tr>
+          <tr><td>数不清 strawberry 里有几个 r</td><td>只看到整块 token 的 ID、看不见字母（第一程）</td><td>调用代码 / 工具去数</td></tr>
+          <tr><td>精确算大数会出错</td><td>是“预测像答案的 token”，并非真的执行运算（第四程）</td><td>外接计算器 / 代码执行</td></tr>
+          <tr><td>超出上下文窗口就“忘”</td><td>一次只能看见窗口内的 token（第二程）</td><td>长上下文、检索、摘要</td></tr>
+          <tr><td>能被诱导越过安全限制</td><td>对齐是概率倾向、不是硬规则（第六程）</td><td>持续对齐、外层防护栏</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip readwidth reveal"><span class="lbl">一句话收束</span>大模型说到底是一台<b>极其强大的“下一个词预测器”</b>——想通这一点，它的惊艳与短板就都不再神秘。<b>用工程手段扬长（采样/对齐/工具）、补短（RAG/代码）</b>，正是这趟旅程的终点，也是你动手的起点。</div>
+  </div>
+</section>
+
+<!-- ============================ 术语表 ============================ -->
+<section class="section alt" id="glossary">
+  <div class="container">
+    <div class="section-kicker reveal"><span class="num">★</span>附录 · 速查术语表</div>
+    <h2 class="section-title reveal">核心术语中英对照</h2>
+    <div class="table-wrap reveal" style="margin-top:24px">
+      <table>
+        <thead><tr><th>术语</th><th>English</th><th>一句话解释</th></tr></thead>
+        <tbody>
+          <tr><td>词元</td><td>Token</td><td>分词器切出的子词单元，模型处理的最小单位。</td></tr>
+          <tr><td>独热编码</td><td>One-Hot</td><td>只有自己那一位是 1 的稀疏向量，词间无相似性。</td></tr>
+          <tr><td>词向量</td><td>Embedding</td><td>把词映射成稠密向量，意思近则位置近。</td></tr>
+          <tr><td>余弦相似度</td><td>Cosine Similarity</td><td>用夹角余弦衡量两向量方向接近程度（−1～1）。</td></tr>
+          <tr><td>自注意力</td><td>Self-Attention</td><td>每个 token 按相关性(Q·K)加权汇聚其他 token 的信息(V)。</td></tr>
+          <tr><td>多头注意力</td><td>Multi-Head Attention</td><td>并行多个注意力头，各关注不同关系子空间。</td></tr>
+          <tr><td>因果掩码</td><td>Causal Mask</td><td>屏蔽未来位置，保证只能“往回看”，用于自回归生成。</td></tr>
+          <tr><td>位置编码</td><td>Positional Encoding</td><td>给无序的注意力注入 token 顺序信息。</td></tr>
+          <tr><td>残差连接</td><td>Residual Connection</td><td>out=input+子层(input)，给梯度直通路，让深层可训练。</td></tr>
+          <tr><td>层归一化</td><td>LayerNorm</td><td>对每个 token 向量归一化，稳定训练。</td></tr>
+          <tr><td>前馈网络</td><td>FFN / MLP</td><td>逐位置独立的升维-激活-降维变换，存取知识；亦称 MLP（多层感知机）。</td></tr>
+          <tr><td>原始分数 / 对数几率</td><td>Logits</td><td>模型为每个候选 token 输出的未归一化原始分数（亦译“对数几率”）。</td></tr>
+          <tr><td>归一化指数</td><td>Softmax</td><td>把 logits 转成和为 1 的概率分布。</td></tr>
+          <tr><td>交叉熵损失</td><td>Cross-Entropy Loss</td><td>语言建模损失，对正确 token 概率取负对数。</td></tr>
+          <tr><td>温度</td><td>Temperature</td><td>softmax 前的缩放系数，控制分布尖锐或平坦。</td></tr>
+          <tr><td>核采样</td><td>Top-p / Nucleus</td><td>取累计概率达 p 的最小集合中采样，候选池自适应。</td></tr>
+          <tr><td>混合专家</td><td>MoE</td><td>多专家+路由器，每 token 只激活少数，大参数小算力。</td></tr>
+          <tr><td>多头潜在注意力</td><td>MLA</td><td>低秩压缩 KV 缓存成潜在向量，省显存。</td></tr>
+          <tr><td>组相对策略优化</td><td>GRPO</td><td>用组内相对得分作基线的 RL，省去价值网络。</td></tr>
+          <tr><td>对齐</td><td>Alignment</td><td>把模型调教成有用/诚实/无害，烤进权重的过程。</td></tr>
+          <tr><td>人类反馈强化学习</td><td>RLHF</td><td>用 RL 优化模型让人类偏好得分更高。</td></tr>
+          <tr><td>宪法式 AI</td><td>Constitutional AI</td><td>用一份“宪法”让 AI 自我批判+修订，AI 反馈替代人类标注。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 页脚 ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h5>关于这份教程</h5>
+        <p>一份从零讲起、完全离线可用、用苹果设计美学打造的大语言模型可视化教程。所有交互演示均为纯前端实现，双击 <code>index.html</code> 即可运行，无需联网、无外部依赖。</p>
+      </div>
+      <div>
+        <h5>致敬与参考</h5>
+        <p>本教程在结构与交互上借鉴了若干杰出的开源讲解：<br>· Transformer Explainer (Polo Club)<br>· LLM Visualization (B. Bycroft)<br>· The Illustrated Transformer (J. Alammar)<br>· 3Blue1Brown 深度学习系列<br>· The Annotated Transformer</p>
+      </div>
+      <div>
+        <h5>主要事实来源</h5>
+        <p>Attention Is All You Need (2017)<br>InstructGPT (2022)<br>Constitutional AI (Anthropic, 2022)<br>DeepSeek-V3 / R1 技术报告 (2024–2025)<br>各公开模型卡与技术文档</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><b>诚实性说明：</b>文中所有数学小例子均按公式现场计算、可复算验证；注意力热图等标注为“教学示意”的可视化为手工设计的典型模式，非真实模型输出。专有模型（如 Claude Opus）的内部结构未公开，本教程仅陈述其公开规格，不臆造内部细节。模型参数、上下文窗口等数据可能随版本更新。</p>
+      <p style="margin-top:12px">用 ❤️ 与好奇心制作 · 发布整理 2026-10-14；内容与数据范围见 SOURCES.md · 适合任何有基本计算机基础、想真正搞懂大模型的人。</p>
+    </div>
+  </div>
+<p style="text-align:center;padding:16px"><a href="SOURCES.md">资料来源</a> · <a href="docs/MODEL_DATA_CARD.md">模型与数据卡</a> · <a href="THIRD_PARTY_NOTICES.md">第三方声明</a></p></footer>
+
+<div class="toc-fab">↑ 回到顶部</div>
+
+<script src="js/app.js"></script>
+<script src="js/gpt2-bpe.js"></script>
+<script src="js/real-embed.js"></script>
+<script src="js/viz-foundations.js"></script>
+<script src="js/viz-transformer.js"></script>
+<script src="js/viz-models.js"></script>
+<script src="js/viz-extra.js"></script>
+<script src="js/viz-training.js"></script>
+<script src="js/viz-arch.js"></script>
+<script src="js/viz-params.js"></script>
+<script src="js/nanogpt.js"></script>
+<script src="js/viz-nanogpt.js"></script>
+<script src="js/viz-story.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* =====================================================================
+   AI Agent 记忆系统 · 站点专属组件(叠加在 style.css 之上)
+   项目卡 / 星标徽章 / 评级圆点 / 特性列表 / 记忆分层可视化 / 术语表
+   ===================================================================== */
+
+/* ---------- 评级圆点(透明度 / 成本 / 自治度) ---------- */
+.dots { display: inline-flex; gap: 3px; align-items: center; vertical-align: middle; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--system-gray-4); display: inline-block; }
+.dots i.on { background: currentColor; }
+.rate { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--system-gray); }
+.rate.good { color: var(--system-green); }
+.rate.mid  { color: var(--system-orange); }
+.rate.low  { color: var(--system-red); }
+.rate.info { color: var(--system-blue); }
+
+/* ---------- 星标徽章 ---------- */
+.stars {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 700; color: var(--system-orange);
+  background: color-mix(in srgb, var(--system-orange) 14%, transparent);
+  padding: 4px 9px; border-radius: 999px; white-space: nowrap; line-height: 1;
+}
+.stars svg { width: 13px; height: 13px; }
+
+/* ---------- 项目卡 ---------- */
+.proj { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.proj-head { display: flex; align-items: flex-start; gap: 12px; }
+.proj-logo {
+  width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 19px;
+  box-shadow: var(--shadow-card); letter-spacing: -.02em;
+}
+.proj-titles { flex: 1; min-width: 0; }
+.proj-name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.proj-repo { font-family: var(--font-mono); font-size: 12px; color: var(--system-gray); word-break: break-all; margin-top: 2px; }
+.proj-repo:hover { color: var(--system-blue); }
+.proj-one { font-size: 14.5px; color: var(--foreground); }
+.proj-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; color: var(--system-gray); }
+.proj-meta b { color: var(--foreground); font-weight: 600; }
+
+/* 小标题(项目卡内 / 通用) */
+.mini-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--system-gray); margin: 2px 0 6px; }
+
+/* 特性 / 限制列表 */
+.feat { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+.feat li { display: flex; gap: 9px; align-items: flex-start; }
+.feat li::before { content: ""; flex-shrink: 0; margin-top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--system-blue); }
+.feat.good li::before { background: var(--system-green); }
+.feat.warn li::before { background: var(--system-orange); }
+
+/* ---------- 标签 / 药丸 ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--system-gray-6); color: var(--foreground); border: 1px solid var(--glass-border); }
+.pill.active { background: var(--system-blue); color: #fff; border-color: transparent; }
+.pill-row.filter button { cursor: pointer; font-family: inherit; }
+
+/* ---------- 记忆分层可视化(RAM/磁盘/日志 等) ---------- */
+.mem-layers { display: flex; flex-direction: column; gap: 10px; }
+.layer { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--card-bg); box-shadow: var(--shadow-card); }
+.layer .lyr-badge { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+.layer .lyr-badge svg { width: 21px; height: 21px; }
+.layer .lyr-main { flex: 1; min-width: 0; }
+.layer .lyr-name { font-weight: 700; font-size: 15px; }
+.layer .lyr-sub { font-size: 13px; color: var(--system-gray); }
+.layer .lyr-tag { flex-shrink: 0; }
+
+/* ---------- 生命周期横向流(复用 node-chip 风格,带编号) ---------- */
+.cycle { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; overflow-x: auto; padding: 6px 0; }
+.cycle .cy-step { flex: 0 0 auto; min-width: 150px; max-width: 200px; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+.cycle .cy-num { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; background: var(--system-blue); margin-bottom: 8px; }
+.cycle .cy-name { font-weight: 700; font-size: 14px; }
+.cycle .cy-sub { font-size: 12.5px; color: var(--system-gray); margin-top: 3px; }
+.cycle .cy-arrow { flex: 0 0 auto; display: grid; place-items: center; padding: 0 6px; color: var(--system-gray-3); align-self: center; }
+.cycle .cy-arrow svg { width: 20px; height: 20px; }
+
+/* ---------- 术语表 ---------- */
+.gloss { display: grid; gap: 0; }
+.gloss .g { padding: 14px 2px; border-top: 1px solid var(--glass-border); }
+.gloss .g:first-child { border-top: none; }
+.gloss .gt { font-weight: 700; font-size: 15px; }
+.gloss .gt .en { font-family: var(--font-mono); font-size: 12px; color: var(--system-gray); font-weight: 500; margin-left: 6px; }
+.gloss .gd { font-size: 14px; color: var(--system-gray); margin-top: 3px; }
+
+/* ---------- 数据来源脚注 ---------- */
+.src-list { columns: 2; column-gap: 28px; font-size: 12.5px; }
+@media (max-width: 640px) { .src-list { columns: 1; } }
+.src-list a { display: block; padding: 3px 0; word-break: break-all; line-height: 1.4; break-inside: avoid; }
+
+/* ---------- 对比矩阵微调 ---------- */
+table.t td .stars { font-size: 11.5px; padding: 3px 7px; }
+table.t .firstcol { font-weight: 700; white-space: nowrap; }
+table.t td .dots { color: var(--system-gray-2); }
+
+/* hero 内的统计条 */
+.hero-stats { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 28px; }
+.hero-stats .hs { display: flex; flex-direction: column; gap: 2px; }
+.hero-stats .hs-num { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.hero-stats .hs-lab { font-size: 12.5px; color: var(--system-gray); }
+
+/* 让 feature-card 里的徽标支持彩色背景填充 */
+.fc-icon.solid { color: #fff !important; }
+
+/* 渐进展开(架构 / 跑分等次要信息) */
+details.more { margin-top: 6px; border-top: 1px solid var(--glass-border); padding-top: 10px; }
+details.more > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--system-blue); list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "▸  "; }
+details.more[open] > summary::before { content: "▾  "; }
+details.more .more-body { margin-top: 12px; }
+.bench-line { font-size: 13px; color: var(--system-gray); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.bench-line .bm { display: inline-flex; gap: 5px; align-items: baseline; background: var(--system-gray-6); padding: 3px 9px; border-radius: 8px; }
+.bench-line .bm b { color: var(--foreground); font-family: var(--font-mono); }
+
+/* 决策路径卡 */
+.rule { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--card-bg); box-shadow: var(--shadow-card); }
+.rule .rule-if { flex: 1; min-width: 0; }
+.rule .rule-if .ri-q { font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--system-gray); text-transform: uppercase; }
+.rule .rule-if .ri-t { font-size: 15px; font-weight: 600; margin-top: 3px; }
+.rule .rule-why { font-size: 13px; color: var(--system-gray); margin-top: 6px; }
+.rule .rule-arrow { color: var(--system-gray-3); align-self: center; flex-shrink: 0; }
+.rule .rule-pick { flex-shrink: 0; align-self: center; text-align: center; }
+.rule .rule-pick .rp-badge { display: inline-block; font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--system-blue), var(--system-indigo)); padding: 8px 14px; border-radius: 12px; box-shadow: var(--shadow-card); white-space: nowrap; }

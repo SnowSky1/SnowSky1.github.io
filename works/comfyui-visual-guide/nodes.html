@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>核心节点参考手册 — ComfyUI 指南</title>
+  <meta name="description" content="ComfyUI 20+ 核心节点参考:Load Checkpoint、CLIP Text Encode、KSampler / KSampler Advanced、VAE、LoRA、Upscale、Conditioning、ControlNet 的输入输出与参数语义。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>核心 · 参考手册</span>
+          <h1 class="page-title">核心节点参考手册</h1>
+          <p class="page-sub">ComfyUI 最常用内置节点的作用、输入/输出端口与关键参数。数值默认与范围以 master 源码 / 官方文档为准(2025–2026),具体以你本机节点下拉为最终依据。</p>
+          <div class="callout note mt-4">
+            <span class="co-icon" data-i="bulb"></span>
+            <div class="co-body"><strong>两类输入</strong><p>节点左侧带圆点的是 <strong>socket(连线端口)</strong>,只能由其它节点连入;节点体内可直接编辑的是 <strong>widget(控件)</strong>。多数 widget 可右键 <code>Convert widget to input</code> 转成 socket。</p></div>
+          </div>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 加载器 -->
+            <section id="loaders" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、加载器(Loaders)</h2>
+
+              <div class="card mt-4 reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">Load Checkpoint</span><code>CheckpointLoaderSimple</code></div>
+                <p class="card-desc">加载完整 checkpoint,拆解为三个核心组件。绝大多数工作流的起点。</p>
+                <div class="io-row mt-2"><span class="io-label">输出</span><span class="port model">MODEL</span><span class="port clip">CLIP</span><span class="port vae">VAE</span></div>
+                <p class="text-sm muted mt-2">部分极简 checkpoint 不含 VAE,其 VAE 输出为空,需外接 Load VAE;若出图偏暗/偏糊也可换独立 VAE。SDXL/SD3/Flux 的 CLIP 内部可能含多个文本编码器,但对外仍是一个 <span class="dtype clip">CLIP</span> 输出。</p>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="card reveal">
+                  <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">Load VAE</span><code>VAELoader</code></div>
+                  <p class="card-desc">从 <code>models/vae/</code> 加载独立 VAE,替代 checkpoint 自带 VAE。</p>
+                  <p class="text-sm muted mt-2">SDXL 常配 <code>sdxl_vae</code>,SD1.5 常配 <code>vae-ft-mse-840000</code>。内置 <code>taesd</code>/<code>taesdxl</code> 用于快速预览。出图发灰、伪影,多半是 VAE 不匹配。</p>
+                </div>
+                <div class="card reveal">
+                  <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">Load LoRA</span><code>LoraLoader</code></div>
+                  <p class="card-desc">把 LoRA 叠加到 MODEL 与 CLIP 上。</p>
+                  <div class="param-line"><span class="pk">strength_model</span><span class="pv">1.0 · 常用 0.6~1.0</span></div>
+                  <div class="param-line"><span class="pk">strength_clip</span><span class="pv">1.0</span></div>
+                  <p class="text-sm muted mt-2">仅模型版 <code>LoraLoaderModelOnly</code> 只有 model 端口与 strength_model,用于 Flux LoRA、LCM/Hyper/Turbo 等加速 LoRA。多个 LoRA 串联即可。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 文本编码 -->
+            <section id="text" class="reveal">
+              <h2 class="section-title">二、文本编码(Conditioning 入口)</h2>
+
+              <div class="card reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">CLIP Text Encode (Prompt)</span><code>CLIPTextEncode</code></div>
+                <p class="card-desc">把文本 prompt 编码成 <span class="dtype cond">CONDITIONING</span>,供 KSampler 作正向/负向引导。一个工作流通常放两个(正、负)。</p>
+                <div class="io-row mt-2"><span class="io-label">输入</span><span class="port clip">clip</span><span class="tag">text(多行)</span></div>
+                <div class="io-row"><span class="io-label">输出</span><span class="port cond">CONDITIONING</span></div>
+                <div class="callout warn mt-3" style="margin-bottom:0">
+                  <span class="co-icon" data-i="bulb"></span>
+                  <div class="co-body"><strong>权重语法的坑</strong><p><code>(word:1.3)</code> 加权;纯括号 <code>(word)</code> = <code>(word:1.1)</code>(每层 ×1.1)。但 ComfyUI 有个已知差异:<strong>显式写了权重时,外层括号不再相乘</strong>——<code>((word:1.1))</code> 实际是 1.1 而非 1.21(Issue #4610)。建议直接写单一显式权重避免歧义。</p></div>
+                </div>
+              </div>
+
+              <div class="card reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">CLIP Set Last Layer</span><code>CLIPSetLastLayer</code><span class="tag blue">clip skip</span></div>
+                <p class="card-desc">在 CLIP 文本编码时提前截断(社区俗称 clip skip)。插在 Load Checkpoint 的 CLIP 与 CLIP Text Encode 之间。</p>
+                <div class="table-wrap" style="margin-bottom:0">
+                  <table class="t"><thead><tr><th>stop_at_clip_layer</th><th>含义</th><th>对应 A1111</th></tr></thead>
+                  <tbody>
+                    <tr><td class="num">-1(默认)</td><td>用最后一层,不跳过</td><td>clip skip = 1</td></tr>
+                    <tr><td class="num">-2</td><td>用倒数第二层 · 多数二次元模型推荐</td><td>clip skip = 2</td></tr>
+                  </tbody></table>
+                </div>
+                <p class="text-sm muted mt-2">换算:A1111 clip skip = N ↔ ComfyUI <code>stop_at_clip_layer = -N</code>。范围 -24~-1,一般只在 -1/-2 间选。</p>
+              </div>
+            </section>
+
+            <!-- latent / VAE -->
+            <section id="latent" class="reveal">
+              <h2 class="section-title">三、Latent 与 VAE</h2>
+              <div class="grid grid-2">
+                <div class="card reveal">
+                  <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">Empty Latent Image</span><code>EmptyLatentImage</code></div>
+                  <p class="card-desc">造一张空白 latent,作 txt2img 起点。</p>
+                  <div class="param-line"><span class="pk">width / height</span><span class="pv">512 · step 8</span></div>
+                  <div class="param-line"><span class="pk">batch_size</span><span class="pv">1 · 最大 4096</span></div>
+                  <p class="text-sm muted mt-2">latent 内部是像素的 1/8。SD1.5→512²,SDXL→1024²。宽高建议 8(更稳 64)的倍数。</p>
+                </div>
+                <div class="card reveal">
+                  <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">VAE Decode / Encode</span><code>VAEDecode</code> · <code>VAEEncode</code></div>
+                  <p class="card-desc">Decode:latent→像素图(流程结尾);Encode:像素图→latent(img2img/放大入口)。</p>
+                  <div class="io-row mt-2"><span class="io-label">Decode</span><span class="port latent">samples</span><span class="port vae">vae</span><span class="muted">→</span><span class="port image">IMAGE</span></div>
+                  <p class="text-sm muted mt-2">显存吃紧/出现拼接缝 → 用 <code>VAEDecodeTiled</code>(tile_size 512、overlap 64 分块解码)。inpaint 用 <code>VAEEncodeForInpaint</code>(额外吃 mask、grow_mask_by 默认 6)。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 采样器 -->
+            <section id="ksampler" class="reveal">
+              <h2 class="section-title">四、KSampler(引擎)</h2>
+              <div class="card reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">KSampler</span><code>KSampler</code></div>
+                <p class="card-desc">对 latent 执行去噪扩散。整个工作流的引擎。输入 <span class="port model">model</span> <span class="port cond">positive</span> <span class="port cond">negative</span> <span class="port latent">latent_image</span>,输出 <span class="port latent">LATENT</span>。</p>
+                <div class="table-wrap">
+                  <table class="t"><thead><tr><th>参数</th><th>默认</th><th>范围</th><th>含义</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>seed</code></td><td class="num">0</td><td class="num">0 ~ 2⁶⁴-1</td><td>初始噪声种子,固定可复现</td></tr>
+                    <tr><td><code>control_after_generate</code></td><td>—</td><td>fixed/increment/<br>decrement/randomize</td><td>每次运行后如何变更 seed</td></tr>
+                    <tr><td><code>steps</code></td><td class="num">20</td><td class="num">1 ~ 10000</td><td>去噪步数,越多越细越慢</td></tr>
+                    <tr><td><code>cfg</code></td><td class="num">8.0</td><td class="num">0 ~ 100</td><td>提示词引导强度,过大过曝</td></tr>
+                    <tr><td><code>sampler_name</code></td><td>—</td><td>见下表</td><td>采样算法</td></tr>
+                    <tr><td><code>scheduler</code></td><td>—</td><td>见下表</td><td>噪声步长调度</td></tr>
+                    <tr><td><code>denoise</code></td><td class="num">1.0</td><td class="num">0 ~ 1.0</td><td>去噪强度;1.0=完全重绘</td></tr>
+                  </tbody></table>
+                </div>
+                <p class="text-sm muted">详细的 sampler/scheduler/CFG/seed/denoise 调法见 <a href="sampling.html">采样与数值控制</a> 一章。</p>
+              </div>
+
+              <div class="card reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">KSampler (Advanced)</span><code>KSamplerAdvanced</code></div>
+                <p class="card-desc">进阶版:把 denoise 换成对<strong>步区间</strong>与<strong>噪声添加/残留</strong>的显式控制,用于多段采样、base+refiner、噪声接力。</p>
+                <div class="table-wrap">
+                  <table class="t"><thead><tr><th>维度</th><th>KSampler</th><th>KSampler (Advanced)</th></tr></thead>
+                  <tbody>
+                    <tr><td>去噪控制</td><td><code>denoise</code> 0~1</td><td><code>start_at_step</code>/<code>end_at_step</code> 步区间</td></tr>
+                    <tr><td>加初始噪声</td><td>总是加</td><td><code>add_noise</code> 显式开关</td></tr>
+                    <tr><td>输出残噪</td><td>总是干净 latent</td><td><code>return_with_leftover_noise</code></td></tr>
+                    <tr><td>典型用途</td><td>txt2img、img2img、单段放大</td><td>多段采样、base+refiner</td></tr>
+                  </tbody></table>
+                </div>
+                <p class="text-sm">等效换算:<code>denoise = (steps − start_at_step) / steps</code>。steps=20 想要 denoise≈0.5 → <code>start_at_step=10</code>。两段接力时第二段务必 <code>add_noise=disable</code>,否则重复加噪崩图。</p>
+              </div>
+            </section>
+
+            <!-- sampler 列表 -->
+            <section id="sampler-list" class="reveal">
+              <h2 class="section-title">五、采样器 / 调度器全表</h2>
+              <p class="card-desc">来自 <code>comfy/samplers.py</code>(master 主线)。带 <code>_gpu</code> 把噪声采样放 GPU;<code>_cfg_pp</code> 是 CFG++ 变体(低 cfg 下更稳)。</p>
+              <div class="code-block mt-2">
+                <div class="cb-head"><span>SAMPLERS</span><button class="copy-btn">复制</button></div>
+                <pre><code>euler, euler_cfg_pp, euler_ancestral, euler_ancestral_cfg_pp,
+heun, heunpp2, dpm_2, dpm_2_ancestral, lms, dpm_fast, dpm_adaptive,
+dpmpp_2s_ancestral, dpmpp_sde, dpmpp_sde_gpu,
+dpmpp_2m, dpmpp_2m_cfg_pp, dpmpp_2m_sde, dpmpp_2m_sde_gpu,
+dpmpp_3m_sde, dpmpp_3m_sde_gpu, ddpm, lcm, ipndm, ipndm_v, deis,
+res_multistep, gradient_estimation, er_sde, seeds_2, seeds_3, sa_solver,
+ddim, uni_pc, uni_pc_bh2</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="cb-head"><span>SCHEDULERS</span><button class="copy-btn">复制</button></div>
+                <pre><code>normal, karras, exponential, sgm_uniform, simple,
+ddim_uniform, beta, linear_quadratic, kl_optimal</code></pre>
+              </div>
+              <p class="text-sm muted"><code>karras</code> 最通用;<code>sgm_uniform</code> 配 SDXL/Turbo/LCM;<code>ddim_uniform</code> 配 <code>ddim</code>。⚠️ 注意 <code>lcm</code> 是 <strong>sampler 而非 scheduler</strong>。</p>
+            </section>
+
+            <!-- 放大节点 -->
+            <section id="upscale-nodes" class="reveal">
+              <h2 class="section-title">六、放大节点</h2>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>节点</th><th>空间</th><th>要点</th></tr></thead>
+                <tbody>
+                  <tr><td><code>LatentUpscale</code> / <code>LatentUpscaleBy</code></td><td><span class="dtype latent">latent</span></td><td>插值含 <code>bislerp</code>;width/height <strong>step 8</strong>;放大后<strong>必须</strong>再接低 denoise 采样,否则糊。By 版 scale_by 默认 1.5</td></tr>
+                  <tr><td><code>ImageScale</code> / <code>ImageScaleBy</code></td><td><span class="dtype image">像素</span></td><td>纯插值含 <code>lanczos</code>;width/height <strong>step 1</strong>(可任意整数)</td></tr>
+                  <tr><td><code>ImageUpscaleWithModel</code> + <code>UpscaleModelLoader</code></td><td><span class="dtype image">像素</span></td><td>用超分模型(4x-UltraSharp 等),<strong>无倍率参数</strong>(4x 模型固定 4 倍);要精确尺寸就后接 ImageScale 缩回</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">完整放大配方见 <a href="upscale.html">分辨率与放大</a> 一章。</p>
+            </section>
+
+            <!-- conditioning -->
+            <section id="conditioning" class="reveal">
+              <h2 class="section-title">七、Conditioning 组合与区域控制</h2>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>节点</th><th>层面</th><th>语义</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ConditioningCombine</code></td><td>噪声预测</td><td>两路并列,各跑一遍 UNet 再平均(较慢);配 Set Area/Mask 做分区构图</td></tr>
+                  <tr><td><code>ConditioningConcat</code></td><td>文本嵌入</td><td>把 from 拼接到 to 之后,语义叠加</td></tr>
+                  <tr><td><code>ConditioningAverage</code></td><td>文本嵌入</td><td>按 <code>conditioning_to_strength</code>(0~1)插值,做 A→B 风格过渡</td></tr>
+                  <tr><td><code>ConditioningSetArea</code></td><td>区域</td><td>把 conditioning 限定到矩形(width/height 默认 64、step 8;strength 0~10)</td></tr>
+                  <tr><td><code>ConditioningSetMask</code></td><td>区域</td><td>用蒙版限定生效区域</td></tr>
+                </tbody></table>
+              </div>
+              <p class="text-sm muted">还有百分比版 <code>ConditioningSetAreaPercentage</code>(用 0~1 比例,分辨率无关)。一图多主体分区见 <a href="inpaint.html">区域提示</a>。</p>
+            </section>
+
+            <!-- controlnet -->
+            <section id="controlnet" class="reveal">
+              <h2 class="section-title">八、ControlNet 节点</h2>
+              <div class="card reveal">
+                <div class="flex items-center gap-2 flex-wrap mb-2"><span class="card-title mb-0">Apply ControlNet (Advanced)</span><code>ControlNetApplyAdvanced</code></div>
+                <p class="card-desc">把控制图注入正/负 conditioning。配 <code>ControlNetLoader</code> 使用。</p>
+                <div class="io-row mt-2"><span class="io-label">输入</span><span class="port cond">positive</span><span class="port cond">negative</span><span class="port ctrl">control_net</span><span class="port image">image</span></div>
+                <div class="param-line"><span class="pk">strength</span><span class="pv">1.0 · 常用 0.5~1.0</span></div>
+                <div class="param-line"><span class="pk">start_percent / end_percent</span><span class="pv">0.0 / 1.0</span></div>
+                <p class="text-sm muted mt-2"><code>image</code> 一般要先经预处理器(canny/depth/openpose)。<code>end_percent</code> 调到 0.5~0.8 可"前期约束、后期放手",细节更自然。旧版单输入 <code>ControlNetApply</code> 现显示为 "Apply ControlNet (Old)",已弃用。详见 <a href="control.html">ControlNet 章节</a>。</p>
+              </div>
+            </section>
+
+            <!-- 工具 -->
+            <section id="utility" class="reveal">
+              <h2 class="section-title">九、输入输出与工具</h2>
+              <div class="grid grid-2">
+                <div class="card reveal"><div class="flex items-center gap-2 mb-2"><span class="card-title mb-0">Load Image</span><code>LoadImage</code></div><p class="card-desc">从 <code>input/</code> 读图,输出 <span class="dtype image">IMAGE</span> 与 <span class="dtype mask">MASK</span>(取 alpha 反相;无 alpha 时为空蒙版)。右键 Open in MaskEditor 可手绘蒙版。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-2"><span class="card-title mb-0">Save / Preview Image</span><code>SaveImage</code></div><p class="card-desc">Save 写入 <code>output/</code> 并把整张工作流嵌进 PNG 元数据(拖回即还原);Preview 只临时显示。<code>filename_prefix</code> 支持 <code>%date%</code> 占位。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-2"><span class="card-title mb-0">Note</span><code>Note</code></div><p class="card-desc">画布上贴纯文本注释,不参与计算。标注工作流必备。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-2"><span class="card-title mb-0">Reroute</span><code>Reroute</code></div><p class="card-desc">连线中转点,整理布局用,不改数据。<code>PrimitiveNode</code> 则把一个 widget 值共享给多个节点(如多 KSampler 共用 seed)。</p></div>
+              </div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#loaders">一、加载器</a>
+              <a href="#text">二、文本编码</a>
+              <a href="#latent">三、Latent 与 VAE</a>
+              <a href="#ksampler">四、KSampler</a>
+              <a href="#sampler-list">五、采样器全表</a>
+              <a href="#upscale-nodes">六、放大节点</a>
+              <a href="#conditioning">七、Conditioning</a>
+              <a href="#controlnet">八、ControlNet</a>
+              <a href="#utility">九、输入输出与工具</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 核心节点手册</span>
+          <span class="muted">数值以本机节点下拉为准 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

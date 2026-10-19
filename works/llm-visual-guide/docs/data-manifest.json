@@ -1,0 +1,14 @@
+[
+  {
+    "path": "js/gpt2-bpe-data.js",
+    "sha256": "62f7247c2bf8f6a78c2f3d094c24d9bc4751001545e85bcf1d62c7dc191c973e"
+  },
+  {
+    "path": "js/glove-data.js",
+    "sha256": "d097a29c6fc6b8cd42700bd574ffd1566446818b59b9196d632403a9f1c77589"
+  },
+  {
+    "path": "js/nanogpt-data.js",
+    "sha256": "78de5d73da9356f61ec45785b8c89ea3024c88dbbf3e8c46b0d095012d9560e9"
+  }
+]

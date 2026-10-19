@@ -1,0 +1,10 @@
+{
+  "commit": "8c0f7011674145da7e10627769fb221c74fbf7a0",
+  "source_anchors_checked": 98,
+  "package_manifests": 161,
+  "markdown_files": 13,
+  "source_checkout_clean": true,
+  "link_errors": [],
+  "checks": "source line/expected text, file SHA-256, local Markdown links, pinned git commit, clean checkout",
+  "not_run": "Rust compilation, upstream test suites, live model calls, real sandbox/backend integration"
+}

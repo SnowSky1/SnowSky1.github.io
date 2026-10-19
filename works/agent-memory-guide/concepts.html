@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>核心概念与分层 · AI Agent 记忆系统全景指南</title>
+  <meta name="description" content="Agent 记忆的类型学(工作/情景/语义/程序/参数化记忆)、记忆生命周期(抽取→编码→存储→检索→巩固→遗忘)、记忆即操作系统范式,以及抽取/巩固/反思/遗忘/GraphRAG/睡眠期计算等关键概念。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='73' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('mem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <section class="reveal" style="margin-bottom:8px">
+          <span class="eyebrow"><span class="dot"></span>核心概念与分层</span>
+          <h1 class="page-title">先把记忆的<span style="color:var(--system-blue)">底层语言</span>讲清楚</h1>
+          <p class="page-sub" style="max-width:70ch;">不懂类型学和生命周期,看项目就只是看热闹。这一页把所有项目背后共享的概念——记忆有哪几类、一条记忆从生到死经历什么、以及"记忆即操作系统"范式——一次讲透。</p>
+        </section>
+
+        <div class="with-toc">
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#types">记忆的类型学</a>
+              <a href="#lifecycle">记忆的生命周期</a>
+              <a href="#os">记忆即操作系统</a>
+              <a href="#concepts">关键概念速查</a>
+              <a href="#ragvsmem">RAG 与记忆的区别</a>
+            </nav>
+          </aside>
+
+          <div class="space-y-8">
+
+            <!-- 类型学 -->
+            <section class="reveal">
+              <h2 class="section-title" id="types">记忆的类型学</h2>
+              <p class="lead">认知科学的一套分类被直接搬进了 Agent 工程。长期记忆又细分为情景 / 语义 / 程序性三类——这是理解所有记忆系统的坐标系。</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card hover reveal"><div class="card-title">工作记忆 / 短期记忆 <span class="mono muted" style="font-size:12px">Working</span></div><p class="card-desc">当前上下文窗口里的"草稿区"——对话历史、临时变量、刚检索进来的内容。它是模型唯一能直接"推理其上"的记忆,容量受上下文长度限制,会话结束即丢失,是即时决策的舞台。</p></div>
+                <div class="card hover reveal"><div class="card-title">长期记忆 <span class="mono muted" style="font-size:12px">Long-term</span></div><p class="card-desc">跨会话持久保存的外部记忆(向量库/数据库/图谱/文件)。不直接进上下文,需通过检索调入工作记忆。是 Agent"跨次学习、记住用户、积累经验"的基础,涵盖下面三类。</p></div>
+                <div class="card hover reveal"><div class="card-title">情景记忆 <span class="mono muted" style="font-size:12px">Episodic</span></div><p class="card-desc">对具体经历与事件的记忆,带时间、场景、上下文("上周三我帮用户改了简历,他偏好简洁风格")。是最原始的经验流,语义与程序记忆都从它抽象/巩固而来。</p></div>
+                <div class="card hover reveal"><div class="card-title">语义记忆 <span class="mono muted" style="font-size:12px">Semantic</span></div><p class="card-desc">去情景化、被抽象出来的事实与知识("用户用 DD/MM/YYYY 日期格式")。由情景记忆经巩固提炼而成,是稳定、可复用的"关于世界与用户的事实",个人助理类 Agent 最依赖。</p></div>
+                <div class="card hover reveal"><div class="card-title">程序性记忆 <span class="mono muted" style="font-size:12px">Procedural</span></div><p class="card-desc">"怎么做"的可复用技能与流程——验证过的代码片段、工具调用套路、可执行计划,常以自然语言索引、以可运行代码或提示词存储。软件工程/编码类 Agent 严重依赖。</p></div>
+                <div class="card hover reveal"><div class="card-title">感觉记忆 <span class="mono muted" style="font-size:12px">Sensory</span></div><p class="card-desc">认知科学完整分类里最前端的一环:对原始感知输入(文本片段、图像、音频帧)的瞬时缓冲。在多模态 Agent 中对应进入处理前的原始观测缓存,持续时间极短。</p></div>
+                <div class="card hover reveal" style="border-color:color-mix(in srgb,var(--system-pink) 35%,var(--glass-border))"><div class="card-title">参数化记忆 / 权重内记忆 <span class="mono muted" style="font-size:12px">Parametric</span></div><p class="card-desc">通过预训练或微调"烧进"模型权重的隐式知识,与上面的"显式/外部记忆"相对。2025–2026 一大前沿是把高频、稳定的外部记忆向权重内迁移,实现真正的内化学习。</p></div>
+              </div>
+            </section>
+
+            <!-- 生命周期 -->
+            <section class="reveal">
+              <h2 class="section-title" id="lifecycle">记忆的生命周期</h2>
+              <p class="lead">几乎所有记忆系统,无论形态如何,都在做这同一条流水线上的活。差别只在每一环用什么手段、由谁(规则还是 LLM)来做。</p>
+              <div class="cycle mt-4">
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-blue)">1</div><div class="cy-name">抽取 Extract</div><div class="cy-sub">识别"值得记的"</div></div>
+                <div class="cy-arrow" data-i="chevron"></div>
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-indigo)">2</div><div class="cy-name">编码 Encode</div><div class="cy-sub">转可检索表示</div></div>
+                <div class="cy-arrow" data-i="chevron"></div>
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-purple)">3</div><div class="cy-name">存储 Store</div><div class="cy-sub">落持久后端</div></div>
+                <div class="cy-arrow" data-i="chevron"></div>
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-teal)">4</div><div class="cy-name">检索 Retrieve</div><div class="cy-sub">调回工作记忆</div></div>
+                <div class="cy-arrow" data-i="chevron"></div>
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-green)">5</div><div class="cy-name">巩固 Consolidate</div><div class="cy-sub">抽象/消解/升级</div></div>
+                <div class="cy-arrow" data-i="chevron"></div>
+                <div class="cy-step"><div class="cy-num" style="background:var(--system-orange)">6</div><div class="cy-name">遗忘 Forget</div><div class="cy-sub">衰减/剪枝</div></div>
+              </div>
+              <div class="grid grid-3 mt-6">
+                <div class="card reveal"><div class="card-title" style="font-size:16px">① 抽取 Extract</div><p class="card-desc">从原始对话/交互流中识别并提炼"值得记的"信息(事实、偏好、事件),写成结构化条目。决定记什么、丢什么——Mem0、A-MEM 都以 LLM 驱动抽取作为入口。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">② 编码 Encode</div><p class="card-desc">把条目转成可检索的表示:向量嵌入、SPO 三元组、画像 schema 或带语义 frontmatter 的笔记,并决定哪些字段进入索引。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">③ 存储 Store</div><p class="card-desc">落到持久后端——向量库/图库/SQL/文件,按 user/session/agent 命名空间隔离。形态从多库混合到单 Postgres、单文件、纯 Markdown 不等。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">④ 检索 Retrieve</div><p class="card-desc">把相关记忆调回工作记忆。经典三因子=相关性(语义)+ 最近性 + 显著性;生产趋向混合检索:向量 + BM25 + 图遍历再重排。检索质量直接决定表现。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">⑤ 巩固 Consolidate</div><p class="card-desc">把零散情景抽象、合并、升级为稳定的语义/程序记忆,含去重、冲突消解、更新过时事实。反思、睡眠期计算、memify 都属此环——是"真正学习"的关键。</p></div>
+                <div class="card reveal"><div class="card-title" style="font-size:16px">⑥ 遗忘 Forget</div><p class="card-desc">"记住一切"不可持续(噪声 + 平方级成本)。借鉴艾宾浩斯遗忘曲线、TTL 软删除、显著性阈值剪枝,让不重要的淡出、重要的被复习强化。</p></div>
+              </div>
+            </section>
+
+            <!-- 记忆即 OS -->
+            <section class="reveal">
+              <h2 class="section-title" id="os">记忆即操作系统(MemGPT 范式)</h2>
+              <p class="lead">由 MemGPT(现 Letta)提出:借鉴操作系统虚拟内存分页,把有限上下文当"主存"、外部存储当"磁盘",由 LLM 通过函数调用自主"换页",在固定窗口下营造"无限上下文"的错觉。许多框架的三层记忆都是它的变体。</p>
+              <div class="mem-layers mt-4">
+                <div class="layer reveal"><div class="lyr-badge" style="background:var(--system-blue)" data-i="cpu"></div><div class="lyr-main"><div class="lyr-name">Core Memory · 核心记忆 ≈ RAM</div><div class="lyr-sub">直接写进 System Prompt,每次推理都能看到;有硬性字符上限,满了触发摘要器驱逐。</div></div><span class="lyr-tag tag blue">常驻上下文</span></div>
+                <div class="layer reveal"><div class="lyr-badge" style="background:var(--system-purple)" data-i="database"></div><div class="lyr-main"><div class="lyr-name">Archival Memory · 归档记忆 ≈ 磁盘</div><div class="lyr-sub">被驱逐内容进此层,走向量检索、容量无限,需要时再捞回核心记忆。</div></div><span class="lyr-tag tag purple">向量检索</span></div>
+                <div class="layer reveal"><div class="lyr-badge" style="background:var(--system-gray)" data-i="book"></div><div class="lyr-main"><div class="lyr-name">Recall Memory · 召回记忆 ≈ 日志系统</div><div class="lyr-sub">老老实实记录所有原始历史对话 Log,可按需检索回溯。</div></div><span class="lyr-tag tag">历史日志</span></div>
+              </div>
+              <div class="callout note mt-4"><span class="co-icon" data-i="moon"></span><div class="co-body"><strong>睡眠期计算(Sleep-time Compute)</strong><p>Letta 2025 年的延伸:让前台 Agent 只管低延迟聊天,后台"睡眠 Agent"在空闲时异步重写、压缩、巩固共享记忆。把重算力从推理时挪到停机时,既提升响应速度又改善记忆质量——这正是"记忆即 OS"从单 Agent 内联管理走向后台守护进程的关键一步。</p></div></div>
+            </section>
+
+            <!-- 关键概念 -->
+            <section class="reveal">
+              <h2 class="section-title" id="concepts">关键概念速查</h2>
+              <p class="lead">读项目文档时反复出现的术语,这里一次对齐。</p>
+              <div class="card card-pad-lg reveal mt-4">
+                <div class="row-list">
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-blue)" data-i="search"></div><div class="ri-main"><div class="ri-name">记忆抽取 / Extraction</div><div class="ri-sub">从原始对话流识别并提炼出"值得记的"信息,写成结构化条目,是写入管线第一步。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-green)" data-i="refresh"></div><div class="ri-main"><div class="ri-name">记忆巩固 / Consolidation</div><div class="ri-sub">把零散情景抽象、合并、升级为稳定语义/程序记忆(类比人脑短期→长期固化),含去重与冲突消解。当前最活跃的研究方向之一。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-teal)" data-i="target"></div><div class="ri-main"><div class="ri-name">记忆检索 / Retrieval</div><div class="ri-sub">把相关记忆从长期存储调回工作记忆。Generative Agents 的经典三因子:相关性 + 最近性 + 显著性。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-orange)" data-i="clock"></div><div class="ri-main"><div class="ri-name">遗忘与衰减 / Forgetting &amp; Decay</div><div class="ri-sub">借鉴艾宾浩斯遗忘曲线(MemoryBank 每小时按 0.995 衰减、低阈值剪枝),让不重要记忆自然淡出。主动遗忘提升而非损害长期表现。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-pink)" data-i="brain"></div><div class="ri-main"><div class="ri-name">反思 / Reflection</div><div class="ri-sub">Agent 周期性回看近期情景,综合成更高层洞见再写回记忆(Generative Agents 首创)。去掉反思,Agent 在 48 模拟小时内即退化。是从"记忆"走向"智慧"的桥。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-indigo)" data-i="network"></div><div class="ri-main"><div class="ri-name">GraphRAG / 知识图谱记忆</div><div class="ri-sub">用图(实体+显式关系)组织记忆,擅长多跳推理。微软企业基准上 GraphRAG 86% vs 向量 RAG 32%;但单跳事实检索向量反而更好。代表:Graphiti、Mem0g、HippoRAG。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-indigo)" data-i="moon"></div><div class="ri-main"><div class="ri-name">睡眠期计算 / Sleep-time Compute</div><div class="ri-sub">在 Agent 空闲时异步处理上下文、重写压缩记忆,把重算力从推理时挪到停机时,推移"算力—准确率"前沿。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-yellow)" data-i="sparkles"></div><div class="ri-main"><div class="ri-name">显著性 / Salience</div><div class="ri-sub">衡量一条记忆"有多出人意料/重要"的分数,常由 LLM 打分。与最近性、相关性共同决定检索优先级与遗忘剪枝。</div></div></div>
+                  <div class="row-item"><div class="ri-icon" style="color:var(--system-purple)" data-i="git"></div><div class="ri-main"><div class="ri-name">记忆自演化 / 自组织</div><div class="ri-sub">A-MEM 借鉴卡片盒笔记法(Zettelkasten):新记忆生成原子笔记并与旧笔记动态链接、相互更新,形成可持续演化的知识网络,而非死库。</div></div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RAG vs 记忆 -->
+            <section class="reveal">
+              <h2 class="section-title" id="ragvsmem">RAG 与记忆的区别</h2>
+              <p class="lead">最常被混为一谈的两件事。一句话:RAG 无状态,记忆有状态。</p>
+              <div class="grid grid-2 mt-4">
+                <div class="card reveal"><div class="flex items-center gap-3 mb-2"><span class="logo" style="width:34px;height:34px;border-radius:10px;background:var(--system-gray-5);color:var(--system-gray);display:grid;place-items:center;font-weight:700">R</span><div class="card-title mb-0">RAG · 无状态</div></div><ul class="feat"><li>每次查询独立,不携带历史</li><li>按需检索外部文档/知识库</li><li>知识是静态的、与具体用户无关</li><li>解决"模型不知道这份资料"的问题</li></ul></div>
+                <div class="card reveal" style="border-color:color-mix(in srgb,var(--system-blue) 35%,var(--glass-border))"><div class="flex items-center gap-3 mb-2"><span class="logo" style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--system-blue),var(--system-indigo));color:#fff;display:grid;place-items:center;font-weight:700">M</span><div class="card-title mb-0">记忆 · 有状态</div></div><ul class="feat good"><li>跨会话累积,带历史与连续性</li><li>追踪实体/关系/状态随时间变化</li><li>随经验持续演化(抽取→巩固→遗忘)</li><li>解决"Agent 不记得你/不积累经验"的问题</li></ul></div>
+              </div>
+              <div class="callout tip mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>生产里通常二者并用</strong><p>RAG 管文档知识,记忆管会话与用户上下文。Supermemory、Cognee 等正是把两者融合进单次混合检索——这也是当下的工程主流。</p></div></div>
+            </section>
+
+          </div>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>AI Agent 记忆系统 · 全景指南</span>
+          <span class="muted">概念梳理参考 Generative Agents / MemGPT / A-MEM 等公开论文 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.memIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

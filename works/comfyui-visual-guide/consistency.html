@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>角色与场景一致性 · 极高掌控旗舰工作流 — ComfyUI 指南</title>
+  <meta name="description" content="2025-2026 最火的 ComfyUI 角色+场景一致性高掌控玩法:同一人物跨室内/室外保持脸/发型/服装/光影统一。Flux Kontext + PuLID-Flux + ControlNet Union-Pro + ColorMatch 三层叠加旗舰工作流,附 Qwen-Image-Edit 与 Nano Banana Pro 对比与完整可复现示例。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('cui-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container">
+
+        <header class="reveal">
+          <span class="eyebrow"><span class="dot"></span>进阶 · 最火 · 旗舰工作流</span>
+          <h1 class="page-title">角色与场景一致性</h1>
+          <p class="page-sub">把<strong>同一个人物</strong>放进室内咖啡馆与室外黄昏街道,让<strong>脸、发型、服装、身材、光影质感全程统一</strong>——这是 2025–2026 ComfyUI 社区最热的高掌控课题。核心不是某个超强模型,而是把工作流拆成<strong>三个可逐个微调、完全本地可复现的控制层</strong>。</p>
+          <div class="callout note mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>本章推荐主力栈(纯本地)</strong><p><code>flux1-dev-kontext</code> 跨场景搬运 + <strong>PuLID-Flux</strong> 双保险锁脸 + <strong>ControlNet Union-Pro 2.0</strong> 锁构图 + <strong>ColorMatch</strong>/统一 LUT 收色,可叠一个 <strong>Character LoRA</strong> 当身份天花板。想少接线用 <strong>Qwen-Image-Edit</strong>;只有追求业界最强且接受联网付费才上 <strong>Nano Banana Pro</strong>(API,非本地)。</p></div></div>
+        </header>
+
+        <div class="with-toc mt-8">
+          <div class="content space-y-8">
+
+            <!-- 方法全景 -->
+            <section id="landscape" class="reveal">
+              <h2 class="section-title" style="margin-top:0">一、当前最火方法全景(2025末–2026初)</h2>
+              <p>按"换场景友好度 + 当前热度"排序。注意区分<strong>纯本地</strong>与<strong>需 API</strong>:</p>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>方法</th><th>定位</th><th>训练?</th><th>本地?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Qwen-Image-Edit</strong> 2509/2511</td><td>面向本地多图合成(人物+场景/合照/产品),接线最少</td><td>否</td><td><span class="tag green">本地</span></td></tr>
+                  <tr><td><strong>Nano Banana Pro</strong></td><td>多参考一致性(单图锁 5 脸 / 混 14 参考 / 原生 4K)</td><td>否</td><td><span class="tag red">需 API</span></td></tr>
+                  <tr><td><strong>Flux.1 Kontext dev</strong></td><td>指令式编辑、保主体换场景的事实标准</td><td>否</td><td><span class="tag green">本地</span></td></tr>
+                  <tr><td><strong>FLUX.2 dev</strong>(32B)</td><td>新锐,原生多参考编辑、面向高质量图像(很吃显存)</td><td>否</td><td><span class="tag green">本地</span></td></tr>
+                  <tr><td><strong>PuLID-Flux</strong></td><td>Flux 生态人脸 ID 最佳,零训练单图锁脸</td><td>否</td><td><span class="tag green">本地</span></td></tr>
+                  <tr><td><strong>Character LoRA</strong></td><td>一致性天花板(把脸+服装焊进模型)</td><td><span class="tag orange">需训练</span></td><td><span class="tag green">本地</span></td></tr>
+                  <tr><td>InstantID / IPAdapter FaceID</td><td>SDXL/SD1.5 时代经典锁脸,2026 初热度下滑但轻量</td><td>否</td><td><span class="tag green">本地</span></td></tr>
+                </tbody></table>
+              </div>
+              <div class="grid grid-2 mt-4">
+                <div class="card reveal" style="border-left:3px solid var(--system-green)">
+                  <div class="card-title mb-1">2026 初首选(本地)</div>
+                  <p class="text-sm"><strong>要换场景合成 / 多角色</strong> → Qwen-Image-Edit-2511(+ 可选角色 LoRA)。<br><strong>单角色编辑 / 锁脸换景</strong> → Flux Kontext + PuLID-Flux(显存紧用 fp8/GGUF)。<br><strong>长期同一 IP</strong> → 训 Character LoRA 作底座,再叠 Kontext/Qwen 换场景。</p>
+                </div>
+                <div class="card reveal" style="border-left:3px solid var(--system-red)">
+                  <div class="card-title mb-1">何时才上 API</div>
+                  <p class="text-sm">只有追求<strong>多参考一致性 + 多角色 4K</strong> 且接受联网按量计费时,才用 Nano Banana Pro(价格以提供商的当前计费页为准)或 Seedream 4.x。本章其余全部基于<strong>纯本地、参数可以记录与对照</strong>的方案。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 三层叠加 -->
+            <section id="layers" class="reveal">
+              <h2 class="section-title">二、极高掌控的核心:三层叠加</h2>
+              <p>把工作流拆成<strong>三个互不干扰的控制层</strong>,按"先改 MODEL → 再改 conditioning → 最后采样"的顺序串联。三层在 KSampler 汇合,采样后由色调层收尾。每层都是显式节点、可单独调参、可固定 seed 复现——这正是"极高掌控"胜过"一句话丢给黑箱"的地方。</p>
+
+              <div class="card card-pad-lg mt-4 space-y-6">
+                <div>
+                  <div class="flex items-center gap-2 mb-2"><span class="tag purple">① 身份层</span><span class="muted text-sm">作用在 <span class="dtype model">MODEL</span> 上 · 锁脸 / 锁身份</span></div>
+                  <div class="flow">
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-purple)"></div><div class="nc-name">UNETLoader</div><div class="nc-sub">flux1-dev-kontext</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-indigo)"></div><div class="nc-name">LoraLoader<span class="muted">(可选)</span></div><div class="nc-sub">Character LoRA</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-purple)"></div><div class="nc-name">ApplyPulidFlux</div><div class="nc-sub">单图锁脸 (F)</div></div>
+                  </div>
+                </div>
+                <hr class="divider" style="margin:0" />
+                <div>
+                  <div class="flex items-center gap-2 mb-2"><span class="tag orange">② 构图层</span><span class="muted text-sm">作用在 <span class="dtype cond">CONDITIONING</span> 上 · 锁场景 / 空间 / 站位</span></div>
+                  <div class="flow">
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-orange)"></div><div class="nc-name">CLIP Text Encode</div><div class="nc-sub">场景指令</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-pink)"></div><div class="nc-name">ReferenceLatent</div><div class="nc-sub">注入角色锚图 M</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-orange)"></div><div class="nc-name">FluxGuidance</div><div class="nc-sub">2.5</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-teal)"></div><div class="nc-name">ControlNetApplySD3</div><div class="nc-sub">depth / pose 锁构图</div></div>
+                  </div>
+                </div>
+                <hr class="divider" style="margin:0" />
+                <div>
+                  <div class="flex items-center gap-2 mb-2"><span class="tag blue">③ 色调层</span><span class="muted text-sm">采样后 · 统一光照与肤色</span></div>
+                  <div class="flow">
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-pink)"></div><div class="nc-name">KSampler</div><div class="nc-sub">三层在此汇合</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-blue)"></div><div class="nc-name">VAE Decode</div><div class="nc-sub">出图</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-blue)"></div><div class="nc-name">ColorMatch</div><div class="nc-sub">对齐主控帧 R</div></div>
+                    <div class="flow-arrow" data-i="chevron"></div>
+                    <div class="node-chip"><div class="nc-top" style="background:var(--system-gray)"></div><div class="nc-name">统一 LUT</div><div class="nc-sub">全分镜收口</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout tip mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>一条铁律贯穿全章</strong><p>所有 ControlNet 的 <code>end_percent</code> 必须 ≤ 身份层的 <code>end_at</code>(PuLID end_at)。这样采样末段身份占优、构图控制先放手,脸与服装才不会被构图"挤漂"。</p></div></div>
+            </section>
+
+            <!-- 锁什么变什么 -->
+            <section id="lock" class="reveal">
+              <h2 class="section-title">三、室内 vs 室外:锁什么、变什么</h2>
+              <p>高掌控的精髓:刻意让<strong>光照成为唯一可变量</strong>。同一角色从咖啡馆到街道,几何由 ControlNet 锁、身份由 PuLID + ReferenceLatent 锁,<strong>只用 prompt 切换光照词</strong>。</p>
+              <div class="compare mt-4">
+                <div class="card reveal">
+                  <div class="cmp-head"><span class="cmp-badge" style="background:var(--system-green)">锁</span><div class="card-title mb-0">全程锁定不变</div></div>
+                  <div class="param-line"><span class="pk">脸 / 身份</span><span class="pv">PuLID(F)+ ReferenceLatent</span></div>
+                  <div class="param-line"><span class="pk">发型 / 服装 / 身材</span><span class="pv">同一锚图 M 携带</span></div>
+                  <div class="param-line"><span class="pk">色调基准</span><span class="pv">ColorMatch → 同一 R + LUT</span></div>
+                  <div class="param-line"><span class="pk">seed</span><span class="pv">固定(如 12345)</span></div>
+                </div>
+                <div class="card reveal">
+                  <div class="cmp-head"><span class="cmp-badge" style="background:var(--system-orange)">变</span><div class="card-title mb-0">随场景而变</div></div>
+                  <div class="param-line"><span class="pk">背景</span><span class="pv">咖啡馆 ↔ 街道</span></div>
+                  <div class="param-line"><span class="pk">光照</span><span class="pv">暖钨丝 ↔ 黄昏侧光(改 prompt)</span></div>
+                  <div class="param-line"><span class="pk">姿势 / 站位</span><span class="pv">openpose ControlNet</span></div>
+                  <div class="param-line"><span class="pk">机位 / 构图</span><span class="pv">depth ControlNet</span></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 旗舰四阶段 -->
+            <section id="stages" class="reveal">
+              <h2 class="section-title">四、旗舰工作流:四个阶段</h2>
+              <ol class="steps mt-4">
+                <li>
+                  <div class="step-title">Stage 0 · 确定角色身份(定妆)</div>
+                  <div class="step-body">
+                    <p>先固化"这个人长什么样":产出一张定妆 <strong>master portrait M</strong>(锁发型+服装+身材的全身锚图)+ 一张居中清晰<strong>正脸 F</strong>(喂 PuLID)+ 选一帧作 ColorMatch <strong>主控帧 R</strong>。后面两个场景全部以同一 M/F/R 为锚。</p>
+                    <p class="text-sm muted">节点:UNETLoader(flux1-dev fp8) → DualCLIPLoader(clip_l + t5xxl, type=flux) → VAELoader(ae);PuLID 三件套 → ApplyPulidFlux → CLIPTextEncode → FluxGuidance → EmptyLatentImage → KSampler → VAEDecode。<br>参数:ApplyPulidFlux <code>weight=0.95</code> <code>end_at=1.0</code>;FluxGuidance <code>3.5</code>;832×1216;KSampler <code>steps 24 / cfg 1.0 / euler / simple / denoise 1.0</code>。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">Stage 1 · 室内咖啡馆(建立标准链)</div>
+                  <div class="step-body">
+                    <p>把 M 中角色放进暖光咖啡馆:脸/发型/服装/身材完全不变,只换背景 + 室内暖钨丝光。这一步建立"同一 M 当锚 + 三层叠加"的标准链,后面室外只在此链改三处。</p>
+                    <p class="text-sm muted">参数:ApplyPulidFlux <code>weight=0.95 / end_at=0.9</code>(末段略放手利于光影融合);FluxGuidance <code>2.5</code>;DepthAnythingV2 <code>resolution=1024</code>;ControlNetApplySD3(depth) <code>strength=0.7 / end_percent=0.8</code>;ColorMatch <code>reinhard / strength=0.6</code>;seed 固定。负向走 <code>ConditioningZeroOut</code>。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">Stage 2 · 室外黄昏街道(只改三处)</div>
+                  <div class="step-body">
+                    <p>复用 Stage 1 整条链,<strong>只改三处</strong>:① 正向 prompt 换室外黄昏光照词;② 构图层加 <code>DWPreprocessor</code>(openpose 锁站位)与街景 depth <strong>两个 ControlNetApplySD3 串联</strong>;③ ColorMatch 仍用同一 R + 同一 LUT。</p>
+                    <p class="text-sm muted">参数:openpose ControlNet <code>strength=0.9 / end_percent=0.65</code>;depth <code>strength=0.7 / end_percent=0.8</code>;两控 end 均 ≤ PuLID <code>end_at 0.9</code>;<strong>用同一 seed</strong> 让渲染更可复现。室内/室外唯一实质差异就是光照词。</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="step-title">Stage 3 · 一致性收尾(修脸 / 统一色调 / 放大)</div>
+                  <div class="step-body">
+                    <p><strong>修脸</strong>:对每张成片做一次"二次锁脸 pass"——再过一遍 Kontext(ReferenceLatent 注入该成片本身)+ ApplyPulidFlux(<code>attn_mask</code> 只锁脸区),<strong>始终以原始 F/M 为锚,不在结果上反复叠</strong>(迭代会累积退化)。<strong>统一色调</strong>:两片同时 ColorMatch 到同一 R(strength 0.6–0.7)+ 同一 LUT。<strong>放大</strong>:经验做法是低 denoise 二次重采样后再过一次 ColorMatch。</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <!-- 完整示例 -->
+            <section id="recipe" class="reveal">
+              <h2 class="section-title">五、完整可复现示例</h2>
+              <p class="lead">主角(虚构):28 岁女性,齐肩栗色波浪发,奶白色针织毛衣 + 深色牛仔裤,身形纤细。目标——室内暖钨丝光 + 室外黄昏暖侧光两张成片,脸/发型/服装/身材/光影高度统一。</p>
+
+              <h3 class="subsection-title">0 · 模型与依赖清单(全本地)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>放置路径</span><button class="copy-btn">复制</button></div>
+                <pre><code>models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors   # ~11.9GB
+   低显存替代: models/unet/flux1-kontext-dev-Q4_K_M.gguf + Unet Loader (GGUF)
+models/text_encoders/clip_l.safetensors
+models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors          # 高显存可用 t5xxl_fp16
+models/vae/ae.safetensors
+models/pulid/pulid_flux_v0.9.1.safetensors
+models/clip/EVA02_CLIP_L_336_psz14_s6B.pt                         # 通常自动下载
+models/insightface/models/antelopev2/                            # InsightFace; 需 CUDA compute ≥ 8.0
+# ControlNet: FLUX.1-dev-ControlNet-Union-Pro-2.0 (Shakker-Labs / InstantX)
+# 自定义节点: ComfyUI-PuLID-Flux(或修复版 ComfyUI_PuLID_Flux_ll)、
+#            comfyui_controlnet_aux(DepthAnythingV2 / DWPose)、KJNodes(ColorMatch)
+# 依赖: pip install color-matcher  ← ColorMatch 节点必需</code></pre>
+              </div>
+
+              <h3 class="subsection-title">1 · Stage 0 定妆 prompt(出 master portrait M)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>正向(text2img,FluxGuidance 3.5)</span><button class="copy-btn">复制</button></div>
+                <pre><code>a 28-year-old woman, shoulder-length wavy chestnut hair, wearing a cream
+knit sweater and dark blue jeans, slim build, full body, standing,
+neutral light-grey studio background, soft even lighting,
+photorealistic, sharp focus</code></pre>
+              </div>
+              <p class="text-sm muted">出图后从 M 裁出居中清晰正脸 <strong>F</strong>(喂 PuLID),选 M 任一脸清晰帧作 ColorMatch 主控帧 <strong>R</strong>。</p>
+
+              <h3 class="subsection-title">2 · Stage 1 室内咖啡馆(Kontext 指令式)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>正向 · 指令式写"保持什么 + 改什么 + 光照"</span><button class="copy-btn">复制</button></div>
+                <pre><code>Place the same woman with shoulder-length wavy chestnut hair in a cozy cafe
+interior, sitting at a wooden table by the window with a latte, keep her face,
+hairstyle, the cream knit sweater and dark blue jeans, and her slim build
+exactly the same, warm tungsten interior lighting with soft window light,
+do not change her identity, photorealistic.</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="cb-head"><span>连线要点(三层叠加)</span><button class="copy-btn">复制</button></div>
+                <pre><code>MODEL链:  UNETLoader(kontext) → [LoraLoader 0.85] → ApplyPulidFlux(image=F,
+           weight=0.95, end_at=0.9) → KSampler.model
+构图链:    CLIPTextEncode(正) → ReferenceLatent(latent=VAEEncode(
+           FluxKontextImageScale(M))) → FluxGuidance(2.5) → ControlNetApplySD3
+ControlNet: 咖啡馆参考 → DepthAnythingV2Preprocessor(1024) → ControlNetLoader
+           (Union-Pro-2.0) → SetUnionControlNetType(depth) → ControlNetApplySD3
+           (image=深度图, vae=ae, strength=0.7, start=0.0, end_percent=0.8)
+负向:      CLIPTextEncode(正) → ConditioningZeroOut
+采样收尾:  KSampler(steps 24, cfg 1.0, euler, simple, denoise 1.0, seed=12345)
+           → VAEDecode → ColorMatch(reference=R, reinhard, strength 0.6) → SaveImage
+铁律:      end_percent(0.8) ≤ PuLID end_at(0.9)</code></pre>
+              </div>
+
+              <h3 class="subsection-title">3 · Stage 2 室外黄昏街道(同链只改三处)</h3>
+              <div class="code-block">
+                <div class="cb-head"><span>正向 · 仅光照与场景词不同</span><button class="copy-btn">复制</button></div>
+                <pre><code>Place the same woman with shoulder-length wavy chestnut hair on an outdoor
+city street at dusk, golden-hour sunlight, walking on the sidewalk past shop
+fronts, keep her face, hairstyle, the cream knit sweater and dark blue jeans,
+and her slim build exactly the same, warm orange rim light and long soft
+shadows, do not change her identity, photorealistic.</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="cb-head"><span>相对 Stage 1 的三处改动</span><button class="copy-btn">复制</button></div>
+                <pre><code>① 正向 prompt 换成上面的黄昏街道光照词
+② 构图层串联两个 ControlNetApplySD3(positive/negative 逐级透传):
+   DWPreprocessor(openpose) → SetUnionControlNetType(pose) → strength 0.9, end 0.65
+   街景 DepthAnythingV2     → SetUnionControlNetType(depth)→ strength 0.7, end 0.8
+③ ColorMatch 仍 reference=R,再套与 Stage 1 同一张 LUT
+其余全不变:同 ReferenceLatent(M)、同 ApplyPulidFlux(F, 0.95, end_at 0.9)、
+           FluxGuidance 2.5、KSampler 同参、同 seed=12345</code></pre>
+              </div>
+
+              <h3 class="subsection-title">4 · 调参速查</h3>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>症状</th><th>调法</th></tr></thead>
+                <tbody>
+                  <tr><td>人变形 / 不像</td><td>FluxGuidance 降到 2.0–2.2,或升 PuLID weight,或 prompt 加 <code>preserve her exact facial features</code></td></tr>
+                  <tr><td>背景没换彻底</td><td>FluxGuidance 升到 3.0,或把指令拆得更明确</td></tr>
+                  <tr><td>脸太僵 / 丢提示词</td><td>PuLID weight 降到 0.7–0.8,或缩短 end_at</td></tr>
+                  <tr><td>构图压过身份(脸/服装漂)</td><td>降 ControlNet strength 或调小 end_percent,确保 ≤ PuLID end_at</td></tr>
+                </tbody></table>
+              </div>
+            </section>
+
+            <!-- 五大杠杆 -->
+            <section id="levers" class="reveal">
+              <h2 class="section-title">六、一致性五大杠杆</h2>
+              <div class="space-y-4">
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag purple">身份 / 脸</span></div><p class="text-sm">"双保险":ApplyPulidFlux(<code>weight 0.9–0.95</code>、<code>end_at 0.9</code>、单张正脸 F、可叠 <code>attn_mask</code> 只锁脸区)从 ID 通道锁,再叠 Kontext <code>ReferenceLatent(M)</code> 从外观通道再锁一遍五官。终极天花板=训练 Character LoRA。铁律:PuLID weight 别拉满(>1.0 伤真实感)。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag pink">服装 / 发型 / 身材</span></div><p class="text-sm">不靠 prompt 凭空生成,而由<strong>同一张 master portrait M</strong> 经 <code>ReferenceLatent</code>(Kontext)或 image2(Qwen)整体携带——两个场景共用同一 M,这是跨镜一致的根本。prompt 显式锁定不变项;终极把服装也训进 LoRA。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag orange">光照</span></div><p class="text-sm">刻意让光照成"唯一可变量"。几何由 ControlNet 锁、身份由 PuLID+ReferenceLatent 锁后,室内/室外只切 prompt 光照词;PuLID <code>end_at=0.9</code>(略 <1.0)让末段释放场景光影融合,换光不换人。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag blue">色调</span></div><p class="text-sm">ColorMatch(KJNodes)以同一主控帧 R 为 reference,<code>method=reinhard</code>(或 mkl)、<code>strength 0.6–0.7</code>(范围 0–10,<strong>勿拉满</strong>否则压掉场景光氛);固定 seed + 所有分镜套同一 LUT 收口。需 <code>pip install color-matcher</code>。</p></div>
+                <div class="card reveal"><div class="flex items-center gap-2 mb-1"><span class="tag teal">构图 / 空间</span></div><p class="text-sm">ControlNet 层:室内 depth(<code>strength 0.7 / end 0.8</code>)锁纵深;室外 openpose(<code>strength 0.9 / end 0.65</code>)锁站位 + depth 锁街景,两控串联。多主体/前后景用 <code>ConditioningSetMask</code>/<code>SetArea</code> 分区再 Combine。<strong>所有 end_percent ≤ 身份层 end_at</strong>。</p></div>
+              </div>
+            </section>
+
+            <!-- Qwen 替代 -->
+            <section id="qwen" class="reveal">
+              <h2 class="section-title">七、更省接线的本地替代:Qwen-Image-Edit</h2>
+              <p>Qwen-Image-Edit-2509/2511(20B,Apache 2.0 <strong>可商用</strong>)原生吃多图,把"人物图 + 场景图"一步合成,接线比 Flux+PuLID 少一层。锁脸精度略不如 PuLID 那根独立杠杆,但综合最省事。</p>
+              <div class="code-block">
+                <div class="cb-head"><span>每个场景一步合成</span><button class="copy-btn">复制</button></div>
+                <pre><code>Load Diffusion Model(qwen_image_edit_2509_fp8_e4m3fn, weight_dtype=fp8_e4m3fn)
+CLIPLoader(type=qwen_image)        ← type 必须是 qwen_image,否则报错
+Load VAE(qwen_image_vae)
+LoadImage A=场景参考 / B=角色 M → 各过 ImageScaleToTotalPixels(megapixels=1.00)
+TextEncodeQwenImageEditPlus(clip, vae, image1=场景, image2=M,
+  prompt="把 image2 的人物自然放入 image1 场景,保持面部、发型、奶白针织毛衣与
+         深色牛仔裤、身材完全一致,匹配 image1 的光照、色温与透视,真实合成")
+  → ModelSamplingAuraFlow(shift=3.1)
+VAEEncode(场景图)定画布 → KSampler(steps 20, cfg 2.5, euler, simple, denoise 1.0)
+  → VAEDecode → SaveImage
+加速: 插 LoraLoaderModelOnly(Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16)
+     并把 KSampler 改 steps=4, cfg=1.0</code></pre>
+              </div>
+              <div class="callout warn mt-2"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>Qwen 四个坑</strong><p>① <code>CLIPLoader</code> 的 type 必须 <code>qwen_image</code>;② 输出比例由送入 KSampler 的 <code>latent_image</code>(VAEEncode 哪张图)决定,不是编码节点;③ Qwen 不像 Kontext 只动指定处,<strong>必须主动写"不要改的东西"</strong>;④ Lightning LoRA 要选 2509 专用且文件名带 <code>-bf16</code>,并把 cfg 调回 1.0、steps 改 4/8。</p></div></div>
+            </section>
+
+            <!-- 常见坑 -->
+            <section id="pitfalls" class="reveal">
+              <h2 class="section-title">八、常见坑速查</h2>
+              <div class="table-wrap">
+                <table class="t"><thead><tr><th>坑</th><th>说明 / 避法</th></tr></thead>
+                <tbody>
+                  <tr><td>Flux 用 fake CFG</td><td>KSampler <code>cfg</code> 必须固定 <strong>1.0</strong>(>1 过曝),引导靠 FluxGuidance(Kontext 2.5 / flux1-dev 3.5);别套到官方结构模型(那些 depth≈10、canny≈30)</td></tr>
+                  <tr><td>两条 depth/canny 路线别混</td><td>官方 <code>flux1-depth-dev</code>/<code>canny-dev</code> 是完整 12B 模型,走 UNETLoader 替换 + InstructPixToPixConditioning,<strong>不经 ControlNetLoader</strong> 且与 Kontext 冲突;只有第三方 Union-Pro 才走 ControlNetLoader→SetUnionControlNetType→ControlNetApplySD3</td></tr>
+                  <tr><td>ControlNet 压过身份</td><td><code>end_percent</code> 必须 ≤ 身份层 <code>end_at</code>,否则脸/服装会漂</td></tr>
+                  <tr><td>SetUnionControlNetType 标签错位</td><td>下拉文字与实际模式错位(issue #4823),选项顺序对、标签不准需按位实测;Union-Pro 2.0 已移除 tile、不含 blur、新增 soft edge</td></tr>
+                  <tr><td>PuLID 硬件 / 权重</td><td>CUDA compute < 8.0 不工作,FP8 需 bfloat16;weight 拉满到 1.0 反伤真实感(v0.9.1 甜区 0.9–1.0)</td></tr>
+                  <tr><td>Kontext 迭代退化</td><td>多参考易特征互串、偶尔丢人物,反复在结果上叠会累积退化——<strong>始终以原始 M/F 为锚重做</strong></td></tr>
+                  <tr><td>ColorMatch</td><td>strength 拉满会压掉场景光氛(建议 0.6–0.7);需 <code>pip install color-matcher</code> 否则节点报错</td></tr>
+                  <tr><td>Character LoRA</td><td>不写 trigger word 基本不生效;单 LoRA 用 0.7–0.9(Flux 上 0.8 稳),多 LoRA 各降 0.5–0.6;打标别描述想固化的五官</td></tr>
+                </tbody></table>
+              </div>
+              <div class="callout note mt-4"><span class="co-icon" data-i="bulb"></span><div class="co-body"><strong>关于放大与专用修脸节点</strong><p>FaceDetailer / ReActor / UltimateSDUpscale 等不在本章的核查范围内,故未给具体参数以免臆造。若需放大,经验做法是低 denoise 二次重采样后再过一次 ColorMatch + 同一 LUT 收口;具体节点请按你所装插件确认,放大方法详见 <a href="upscale.html">分辨率与放大</a>、修脸详见 <a href="inpaint.html">FaceDetailer</a>。</p></div></div>
+            </section>
+
+          </div>
+
+          <aside class="toc-col">
+            <nav class="toc">
+              <div class="toc-title">本页目录</div>
+              <a href="#landscape">一、最火方法全景</a>
+              <a href="#layers">二、三层叠加</a>
+              <a href="#lock">三、锁什么变什么</a>
+              <a href="#stages">四、旗舰四阶段</a>
+              <a href="#recipe">五、完整示例</a>
+              <a href="#levers">六、五大杠杆</a>
+              <a href="#qwen">七、Qwen 替代</a>
+              <a href="#pitfalls">八、常见坑</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>ComfyUI 指南 · 角色与场景一致性(旗舰)</span>
+          <span class="muted">节点/版本经 web 核查(2025末–2026初);部分权重为社区经验值 · <span data-year></span></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.cuiIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

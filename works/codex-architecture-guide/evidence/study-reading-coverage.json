@@ -1,0 +1,372 @@
+{
+  "method": "Only line ranges explicitly printed with the read command; searches and inventory scans are not counted as close reading. Output truncation must be checked separately.",
+  "files_with_read_ranges": 91,
+  "unique_lines_in_read_ranges": 12779,
+  "files": [
+    {
+      "path": "codex-rs/app-server-client/README.md",
+      "read_lines": 66
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/common.rs",
+      "read_lines": 45
+    },
+    {
+      "path": "codex-rs/app-server/src/extensions.rs",
+      "read_lines": 235
+    },
+    {
+      "path": "codex-rs/app-server/src/message_processor.rs",
+      "read_lines": 197
+    },
+    {
+      "path": "codex-rs/app-server/src/outgoing_message.rs",
+      "read_lines": 88
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "read_lines": 52
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+      "read_lines": 138
+    },
+    {
+      "path": "codex-rs/apply-patch/src/lib.rs",
+      "read_lines": 94
+    },
+    {
+      "path": "codex-rs/cli/src/main.rs",
+      "read_lines": 184
+    },
+    {
+      "path": "codex-rs/code-mode-protocol/src/session.rs",
+      "read_lines": 119
+    },
+    {
+      "path": "codex-rs/code-mode/src/lib.rs",
+      "read_lines": 8
+    },
+    {
+      "path": "codex-rs/codex-api/README.md",
+      "read_lines": 30
+    },
+    {
+      "path": "codex-rs/codex-client/README.md",
+      "read_lines": 8
+    },
+    {
+      "path": "codex-rs/codex-mcp/src/binding.rs",
+      "read_lines": 89
+    },
+    {
+      "path": "codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs",
+      "read_lines": 76
+    },
+    {
+      "path": "codex-rs/codex-mcp/src/runtime.rs",
+      "read_lines": 143
+    },
+    {
+      "path": "codex-rs/config/src/loader/README.md",
+      "read_lines": 90
+    },
+    {
+      "path": "codex-rs/core/README.md",
+      "read_lines": 98
+    },
+    {
+      "path": "codex-rs/core/src/agent/api.rs",
+      "read_lines": 149
+    },
+    {
+      "path": "codex-rs/core/src/agents_md.rs",
+      "read_lines": 112
+    },
+    {
+      "path": "codex-rs/core/src/client.rs",
+      "read_lines": 258
+    },
+    {
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "read_lines": 81
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/mod.rs",
+      "read_lines": 155
+    },
+    {
+      "path": "codex-rs/core/src/context_manager/history.rs",
+      "read_lines": 185
+    },
+    {
+      "path": "codex-rs/core/src/context_manager/normalize.rs",
+      "read_lines": 155
+    },
+    {
+      "path": "codex-rs/core/src/session/handlers.rs",
+      "read_lines": 306
+    },
+    {
+      "path": "codex-rs/core/src/session/mcp_runtime.rs",
+      "read_lines": 94
+    },
+    {
+      "path": "codex-rs/core/src/session/mod.rs",
+      "read_lines": 403
+    },
+    {
+      "path": "codex-rs/core/src/session/rollout_reconstruction.rs",
+      "read_lines": 78
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "read_lines": 122
+    },
+    {
+      "path": "codex-rs/core/src/session/step_activation_tests.rs",
+      "read_lines": 203
+    },
+    {
+      "path": "codex-rs/core/src/session/step_context.rs",
+      "read_lines": 91
+    },
+    {
+      "path": "codex-rs/core/src/session/turn.rs",
+      "read_lines": 920
+    },
+    {
+      "path": "codex-rs/core/src/session/turn_context.rs",
+      "read_lines": 285
+    },
+    {
+      "path": "codex-rs/core/src/session/turn_input.rs",
+      "read_lines": 62
+    },
+    {
+      "path": "codex-rs/core/src/tasks/regular.rs",
+      "read_lines": 102
+    },
+    {
+      "path": "codex-rs/core/src/thread_manager.rs",
+      "read_lines": 69
+    },
+    {
+      "path": "codex-rs/core/src/tools/code_mode/mod.rs",
+      "read_lines": 155
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/apply_patch.rs",
+      "read_lines": 177
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/dynamic.rs",
+      "read_lines": 210
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/mcp.rs",
+      "read_lines": 121
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/plan.rs",
+      "read_lines": 112
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_permissions.rs",
+      "read_lines": 135
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_user_input.rs",
+      "read_lines": 116
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/tool_search.rs",
+      "read_lines": 213
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec.rs",
+      "read_lines": 128
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs",
+      "read_lines": 163
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec/write_stdin.rs",
+      "read_lines": 76
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image.rs",
+      "read_lines": 131
+    },
+    {
+      "path": "codex-rs/core/src/tools/mod.rs",
+      "read_lines": 137
+    },
+    {
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "read_lines": 250
+    },
+    {
+      "path": "codex-rs/core/src/tools/parallel.rs",
+      "read_lines": 177
+    },
+    {
+      "path": "codex-rs/core/src/tools/registry.rs",
+      "read_lines": 424
+    },
+    {
+      "path": "codex-rs/core/src/tools/router.rs",
+      "read_lines": 199
+    },
+    {
+      "path": "codex-rs/core/src/tools/spec_plan.rs",
+      "read_lines": 557
+    },
+    {
+      "path": "codex-rs/core/src/unified_exec/mod.rs",
+      "read_lines": 27
+    },
+    {
+      "path": "codex-rs/exec-server/README.md",
+      "read_lines": 150
+    },
+    {
+      "path": "codex-rs/exec-server/src/environment.rs",
+      "read_lines": 35
+    },
+    {
+      "path": "codex-rs/exec-server/src/process.rs",
+      "read_lines": 165
+    },
+    {
+      "path": "codex-rs/ext/agent/src/lib.rs",
+      "read_lines": 102
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors.rs",
+      "read_lines": 128
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/registry.rs",
+      "read_lines": 180
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/state.rs",
+      "read_lines": 147
+    },
+    {
+      "path": "codex-rs/ext/goal/src/extension.rs",
+      "read_lines": 59
+    },
+    {
+      "path": "codex-rs/ext/goal/src/runtime.rs",
+      "read_lines": 107
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/tool.rs",
+      "read_lines": 67
+    },
+    {
+      "path": "codex-rs/ext/memories/src/extension.rs",
+      "read_lines": 172
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/mod.rs",
+      "read_lines": 113
+    },
+    {
+      "path": "codex-rs/ext/skills/src/provider.rs",
+      "read_lines": 93
+    },
+    {
+      "path": "codex-rs/ext/skills/src/tools/mod.rs",
+      "read_lines": 130
+    },
+    {
+      "path": "codex-rs/ext/web-search/src/tool.rs",
+      "read_lines": 99
+    },
+    {
+      "path": "codex-rs/memories/write/src/start.rs",
+      "read_lines": 94
+    },
+    {
+      "path": "codex-rs/model-provider/src/lib.rs",
+      "read_lines": 46
+    },
+    {
+      "path": "codex-rs/model-provider/src/provider.rs",
+      "read_lines": 123
+    },
+    {
+      "path": "codex-rs/protocol/README.md",
+      "read_lines": 7
+    },
+    {
+      "path": "codex-rs/protocol/src/models.rs",
+      "read_lines": 59
+    },
+    {
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "read_lines": 104
+    },
+    {
+      "path": "codex-rs/sandboxing/src/manager.rs",
+      "read_lines": 232
+    },
+    {
+      "path": "codex-rs/thread-store/README.md",
+      "read_lines": 35
+    },
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "read_lines": 76
+    },
+    {
+      "path": "codex-rs/thread-store/src/store.rs",
+      "read_lines": 95
+    },
+    {
+      "path": "codex-rs/tools/README.md",
+      "read_lines": 74
+    },
+    {
+      "path": "codex-rs/tools/src/tool_call.rs",
+      "read_lines": 180
+    },
+    {
+      "path": "codex-rs/tools/src/tool_definition.rs",
+      "read_lines": 30
+    },
+    {
+      "path": "codex-rs/tools/src/tool_executor.rs",
+      "read_lines": 130
+    },
+    {
+      "path": "codex-rs/tools/src/tool_output.rs",
+      "read_lines": 136
+    },
+    {
+      "path": "codex-rs/tools/src/tool_spec.rs",
+      "read_lines": 93
+    },
+    {
+      "path": "sdk/python/README.md",
+      "read_lines": 75
+    },
+    {
+      "path": "sdk/python/src/openai_codex/client.py",
+      "read_lines": 68
+    },
+    {
+      "path": "sdk/typescript/src/codex.ts",
+      "read_lines": 39
+    },
+    {
+      "path": "sdk/typescript/src/exec.ts",
+      "read_lines": 238
+    }
+  ],
+  "ledger": "study-reading-ledger.jsonl"
+}

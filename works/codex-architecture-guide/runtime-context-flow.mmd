@@ -1,0 +1,13 @@
+flowchart LR
+    S["StepContext"] --> W["WorldState 各区段"]
+    B["上次 baseline / retained history"] --> D["render_diff"]
+    W --> D
+    E["扩展 PromptFragment"] --> P["slot 分流"]
+    D --> U["WorldStateUpdate：placement + content"]
+    P --> A["消息装配"]
+    U --> A
+    A --> M["ResponseItem + content kinds"]
+    M --> H["模型历史"]
+    D --> K["新比较状态"]
+    K --> R["WorldState checkpoint / patch"]
+    H --> Q["for_prompt → Prompt → 请求"]

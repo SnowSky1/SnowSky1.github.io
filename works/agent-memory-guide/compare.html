@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对比与评估 · Agent 记忆系统指南</title>
+  <meta name="description" content="给 Agent 装上记忆:从无状态对话到有状态智能。横评 Mem0、Letta、Graphiti、Cognee、Supermemory、MemOS、ReMe 等近 20 个主流开源记忆项目,拆解记忆类型学、生命周期与选型决策。包含注明日期的仓库元信息与研究资料。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='73' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('mem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container space-y-8"><h1 class="page-title">从约束出发做选型</h1><p class="page-sub">本指南没有统一跑完 18 个系统。移除不可直接比较的综合评分，保留可实际执行的评估问题。</p><div class="table-wrap"><table class="t"><thead><tr><th>场景</th><th>先确认什么</th><th>建议验证</th></tr></thead><tbody><tr><td>跨会话个性化</td><td>事实抽取、更新冲突、用户隔离、删除请求</td><td>准备包含旧偏好、新偏好和互相矛盾事实的多轮对话，测检索质量与误写率。</td></tr><tr><td>关系和时间</td><td>实体消歧、关系变更、事件时间、来源追溯</td><td>在相同实体的多条时间线上检查当前事实和历史事实是否混淆。</td></tr><tr><td>长期任务</td><td>检查点、任务状态、失败恢复、工具结果</td><td>中断任务并恢复，验证工具结果和计划状态没有重复或遗漏。</td></tr><tr><td>本地与隐私</td><td>模型调用位置、存储格式、导出删除、访问控制</td><td>确认数据和向量是否离开本机；“本地数据库”不等于“全链路离线”。</td></tr><tr><td>编码上下文</td><td>项目隔离、可读文档、版本变更、注入边界</td><td>在两个不同代码库中测试召回隔离及旧记忆失效。</td></tr><tr><td>成本与运维</td><td>写入/召回 tokens、延迟、索引重建、备份</td><td>用相同模型、输入、并发和数据量测 p50/p95、每次读写成本与恢复时间。</td></tr></tbody></table></div><h2 class="section-title">统一记录一次实验</h2><div class="code-block"><pre><code>固定版本与模型
+输入数据 / 正确答案 / 误写定义
+写入与检索的延迟、tokens 和调用次数
+冲突更新、删除、导出、权限与故障恢复
+失败样例与可接受边界</code></pre></div><p>基准分数只有在数据、模型、提示词、检索预算和评分协议一致时才有比较意义。仓库星标、融资、厂商案例不直接说明你的任务效果。</p><p><a class="btn btn-primary" href="projects.html">按原始来源继续筛选</a></p></div>
+</main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.memIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>

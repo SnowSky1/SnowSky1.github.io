@@ -1,0 +1,36 @@
+flowchart TD
+    A["客户端输入 / 控制请求"] --> B["RPC 校验、线程、权限与设置解析"]
+    B --> C{"Core 输入准入"}
+    C -- "无活动 turn" --> D["创建 TurnContext / ActiveTurn / RegularTask"]
+    C -- "可追加" --> Q["当前 turn 输入队列"]
+    C -- "不满足条件" --> RE["返回拒绝原因"]
+    D --> E["回合准备：压缩检查、能力与 Hook"]
+    Q --> F["捕获 StepContext，吸收可处理输入"]
+    E --> F
+    F --> G["更新世界状态与历史，构造 Prompt"]
+    G --> H["模型请求与流式响应"]
+    H --> I{"响应内容"}
+    I -- "文本/其他 item" --> J["记录历史并发出 item 事件"]
+    I -- "完整工具调用" --> K["并发门控 / 工具路由 / PreToolUse"]
+    K --> L["具体 handler / 审批 / 执行"]
+    L --> M["结果、PostToolUse、来源与历史"]
+    J --> N["响应结束后收集在途工具与 usage"]
+    M --> N
+    N --> O{"还需继续？"}
+    O -- "工具 / pending input / end_turn=false" --> CP{"需要压缩？"}
+    CP -- "是" --> CO["压缩并安装新上下文检查点"]
+    CO --> F
+    CP -- "否" --> F
+    O -- "暂不需要" --> S{"Stop Hook 要求续跑？"}
+    S -- "有有效续跑上下文" --> F
+    S -- "否" --> T["统一收尾 / TurnComplete 或 TurnAborted"]
+    T --> U["清理活动 turn，进入 idle"]
+    U --> V{"Queue / Goal / 其他待处理工作"}
+    V -- "获准开始" --> D
+    V -- "无" --> W["等待下一次用户输入"]
+    J -.-> UI["App Server 事件 → 客户端"]
+    M -.-> UI
+    T -.-> UI
+    G -.-> DB["历史与存储"]
+    M -.-> DB
+    T -.-> DB

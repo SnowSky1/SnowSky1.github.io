@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent 记忆系统 · 全景指南 | 主流开源项目横评与选型</title>
+  <meta name="description" content="给 Agent 装上记忆:从无状态对话到有状态智能。横评 Mem0、Letta、Graphiti、Cognee、Supermemory、MemOS、ReMe 等近 20 个主流开源记忆项目,拆解记忆类型学、生命周期与选型决策。包含注明日期的仓库元信息与研究资料。" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007aff'/><text x='50' y='73' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>" />
+  <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('mem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+  <div class="scroll-progress" id="progress"></div>
+  <header class="navbar" id="navbar"></header>
+  <div class="scrim" id="scrim"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="container space-y-8">
+<div class="publication-note">项目元信息核对于 2026-10-14；概念与趋势为资料综述，选型需按自己的数据评测。 <a href="sources.html">来源与范围</a></div>
+
+        <!-- Hero -->
+        <section class="hero reveal">
+          <span class="eyebrow"><span class="dot"></span>记忆系统学习指南 · 仓库元信息快照 2026-10-14</span>
+          <h1 class="page-title" style="font-size:clamp(30px,5vw,46px);max-width:20ch;">给 Agent 装上<span style="color:var(--system-blue)">记忆</span>:从一次性问答,到越用越懂你</h1>
+          <p class="page-sub" style="font-size:18px;max-width:64ch;">单次模型推理只处理提供给它的输入；跨会话的信息需要应用负责持久化并重新提供。<strong>Agent 记忆系统</strong>给模型外挂一层能跨会话累积、随经验演化的记忆:自动抽取事实、巩固成知识、按需检索、主动遗忘噪声。这份指南整理记忆项目的公开资料,拆解记忆的<strong>类型学、生命周期与选型逻辑</strong>,并对满天飞的厂商自报跑分保持工程师式怀疑。</p>
+          <div class="flex gap-3 flex-wrap mt-6">
+            <a class="btn btn-primary" href="projects.html">开源项目全景 <span style="display:inline-flex" data-i="arrow"></span></a>
+            <a class="btn btn-secondary" href="compare.html">直接看选型对比</a>
+            <a class="btn btn-secondary" href="concepts.html">先补核心概念</a>
+          </div>
+
+          <!-- 记忆生命周期迷你流 -->
+          <div class="cycle mt-8">
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-blue)">1</div><div class="cy-name">抽取 Extract</div><div class="cy-sub">从对话里识别"值得记的"</div></div>
+            <div class="cy-arrow" data-i="chevron"></div>
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-indigo)">2</div><div class="cy-name">编码 Encode</div><div class="cy-sub">转成向量/三元组/笔记</div></div>
+            <div class="cy-arrow" data-i="chevron"></div>
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-purple)">3</div><div class="cy-name">存储 Store</div><div class="cy-sub">落库:向量/图/SQL/文件</div></div>
+            <div class="cy-arrow" data-i="chevron"></div>
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-teal)">4</div><div class="cy-name">检索 Retrieve</div><div class="cy-sub">相关性+最近性+显著性</div></div>
+            <div class="cy-arrow" data-i="chevron"></div>
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-green)">5</div><div class="cy-name">巩固 Consolidate</div><div class="cy-sub">去重/消解/升级为知识</div></div>
+            <div class="cy-arrow" data-i="chevron"></div>
+            <div class="cy-step"><div class="cy-num" style="background:var(--system-orange)">6</div><div class="cy-name">遗忘 Forget</div><div class="cy-sub">衰减/TTL/显著性剪枝</div></div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hs"><span class="hs-num">18</span><span class="hs-lab">已取得元信息的仓库</span></div>
+            <div class="hs"><span class="hs-num">7</span><span class="hs-lab">类记忆(工作/情景/语义/程序…)</span></div>
+            <div class="hs"><span class="hs-num">6</span><span class="hs-lab">个记忆生命周期环节</span></div>
+            <div class="hs"><span class="hs-num">1</span><span class="hs-lab">保留说明的历史条目</span></div>
+          </div>
+        </section>
+
+        <!-- 为什么是现在 -->
+        <section class="reveal">
+          <h2 class="section-title">为什么"记忆"是当下的前沿?</h2>
+          <p class="lead">长任务需要管理状态、约束和历史信息；记忆只是其中一部分，需要与任务流程和检索策略配合。</p>
+          <div class="card card-pad-lg reveal" style="margin-top:16px">
+            <div class="row-list">
+              <div class="row-item"><div class="ri-icon" style="color:var(--system-blue)" data-i="refresh"></div><div class="ri-main"><div class="ri-name">从一次性问答 → 长跑协作</div><div class="ri-sub">没有记忆,Agent 每次都从零开始;记忆是连续性、人格与经验积累的前提。</div></div></div>
+              <div class="row-item"><div class="ri-icon" style="color:var(--system-orange)" data-i="coins"></div><div class="ri-main"><div class="ri-name">上下文窗口再长也有限且贵</div><div class="ri-sub">完整历史会增加推理输入和管理成本。检索、压缩、结构化状态是可以组合的工程手段，实际取舍取决于任务。</div></div></div>
+              <div class="row-item"><div class="ri-icon" style="color:var(--system-green)" data-i="trending"></div><div class="ri-main"><div class="ri-name">多种实现方式可供比较</div><div class="ri-sub">独立记忆层、图谱、持久化 Agent 与数据库方案各有边界，需要按相同任务评测，而非按融资或星标作结论。</div></div></div>
+              <div class="row-item"><div class="ri-icon" style="color:var(--system-purple)" data-i="git"></div><div class="ri-main"><div class="ri-name">编码助手爆发带来刚需</div><div class="ri-sub">Claude Code / Cursor / Codex 需要跨会话、跨项目记忆,催生 历史编码记忆方案、ByteRover、Memori 等一批专门方案。</div></div></div>
+              <div class="row-item"><div class="ri-icon" style="color:var(--system-pink)" data-i="book"></div><div class="ri-main"><div class="ri-name">研究范式已成型并加速</div><div class="ri-sub">Generative Agents / MemGPT / A-MEM 奠定"记忆流 + 检索 + 反思 + 巩固"架构,2025 起进一步向睡眠期计算、自演化、权重内记忆推进。</div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 记忆类型学 teaser -->
+        <section class="reveal">
+          <h2 class="section-title">记忆的类型学</h2>
+          <p class="lead">认知科学的一套分类,被直接搬进了 Agent 工程。<a href="concepts.html">查看完整分层与生命周期 →</a></p>
+          <div class="grid grid-3 mt-4">
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-blue)" data-i="cpu"></div><div class="card-title">工作 / 短期记忆</div><p class="card-desc">上下文窗口里的"草稿区",本次推理可使用的上下文；是否持久化由应用决定。</p></div>
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-purple)" data-i="database"></div><div class="card-title">长期记忆</div><p class="card-desc">跨会话持久的外部记忆(向量/图/SQL/文件),需检索调回上下文。</p></div>
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-teal)" data-i="clock"></div><div class="card-title">情景记忆</div><p class="card-desc">带时间场景的具体经历,是最原始的经验流,语义与程序记忆由它抽象而来。</p></div>
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-green)" data-i="bulb"></div><div class="card-title">语义记忆</div><p class="card-desc">去情景化的稳定事实与偏好,个人助理类 Agent 最依赖。</p></div>
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-orange)" data-i="zap"></div><div class="card-title">程序性记忆</div><p class="card-desc">"怎么做"的可复用技能/流程/代码套路,编码类 Agent 严重依赖。</p></div>
+            <div class="card feature-card hover reveal"><div class="fc-icon" style="color:var(--system-pink)" data-i="sparkles"></div><div class="card-title">参数化 / 权重内记忆</div><p class="card-desc">烧进模型权重的隐式知识。把外部记忆向权重内迁移,是 2025–2026 前沿。</p></div>
+          </div>
+        </section>
+
+<section class="reveal"><h2 class="section-title">从六个项目认识不同路径</h2><p class="lead">以下为浏览入口，不是质量排名。<a href="projects.html">查看 18 个可核对仓库与历史条目 →</a></p><div class="grid grid-3 mt-4"><a class="card feature-card hover reveal" href="projects.html"><span class="tag">通用记忆层</span><div class="card-title">Mem0</div><p class="card-desc">The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.</p><span class="fc-foot">仓库自述 · 查看来源</span></a><a class="card feature-card hover reveal" href="projects.html"><span class="tag">时序知识图谱</span><div class="card-title">Graphiti</div><p class="card-desc">Build Real-Time Knowledge Graphs for AI Agents</p><span class="fc-foot">仓库自述 · 查看来源</span></a><a class="card feature-card hover reveal" href="projects.html"><span class="tag">记忆服务</span><div class="card-title">Supermemory</div><p class="card-desc">Memory and context engine + app that is extremely fast, scalable, and can be run fully locally. The Memory API for the AI era.</p><span class="fc-foot">仓库自述 · 查看来源</span></a><a class="card feature-card hover reveal" href="projects.html"><span class="tag">知识图与检索</span><div class="card-title">Cognee</div><p class="card-desc">Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free</p><span class="fc-foot">仓库自述 · 查看来源</span></a><a class="card feature-card hover reveal" href="projects.html"><span class="tag">有状态 Agent</span><div class="card-title">Letta (MemGPT)</div><p class="card-desc">Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.</p><span class="fc-foot">仓库自述 · 查看来源</span></a><a class="card feature-card hover reveal" href="projects.html"><span class="tag">便携记忆存储</span><div class="card-title">Memvid</div><p class="card-desc">Memory layer for AI Agents. Replace complex RAG pipelines with a serverless, single-file memory layer. Give your agents instant retrieval and long-term memory.</p><span class="fc-foot">仓库自述 · 查看来源</span></a></div></section>
+        <!-- 选型 teaser -->
+        <section class="card card-pad-lg reveal" style="background:radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--system-indigo) 12%, transparent), transparent 60%), var(--card-bg);border:none;">
+          <h2 class="section-title" style="margin-top:0">选型从问题开始</h2>
+          <p class="lead">从核心诉求出发，先定义评估条件。<a href="compare.html">看完整对比矩阵与决策路径 →</a></p>
+          <div class="space-y-4 mt-4">
+            <div class="rule"><div class="rule-if"><div class="ri-q">如果你</div><div class="ri-t">想用给现有助手接入通用跨会话记忆</div></div><span class="rule-arrow" data-i="arrow"></span><div class="rule-pick"><span class="rp-badge">Mem0</span></div></div>
+            <div class="rule"><div class="rule-if"><div class="ri-q">如果你</div><div class="ri-t">业务事实随时间变化,要可溯源可审计</div></div><span class="rule-arrow" data-i="arrow"></span><div class="rule-pick"><span class="rp-badge">Graphiti</span></div></div>
+            <div class="rule"><div class="rule-if"><div class="ri-q">如果你</div><div class="ri-t">想让 Agent 自己治理记忆 / 研究"记忆即 OS"</div></div><span class="rule-arrow" data-i="arrow"></span><div class="rule-pick"><span class="rp-badge">Letta</span></div></div>
+          </div>
+        </section>
+
+        <!-- 趋势 teaser -->
+        <section class="reveal">
+          <h2 class="section-title">2025–2026 在发生什么</h2>
+          <p class="lead"><a href="trends.html">查看全部趋势、必读论文、评测基准与术语表 →</a></p>
+          <div class="grid grid-3 mt-4">
+            <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-blue)" data-i="brain"></span><div class="card-title mb-0" style="font-size:16px">智能体化主动管理</div></div><p class="card-desc">记忆不再只是 read/write 存储,而由 LLM(乃至 RL)主动决定记什么、何时合并/更新/删除。</p></div>
+            <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-indigo)" data-i="moon"></span><div class="card-title mb-0" style="font-size:16px">睡眠期记忆巩固</div></div><p class="card-desc">把重写、压缩、提炼挪到 Agent 空闲时异步进行,既快又好,呼应人脑睡眠固化记忆。</p></div>
+            <div class="card hover reveal"><div class="flex items-center gap-2 mb-1"><span style="color:var(--system-purple)" data-i="network"></span><div class="card-title mb-0" style="font-size:16px">图记忆走向主流</div></div><p class="card-desc">为支撑多跳推理,趋向"向量管语义相似 + 图管关系推理"的混合记忆栈。</p></div>
+          </div>
+        </section>
+
+        <nav id="pager"></nav>
+        <footer class="footer">
+          <span>AI Agent 记忆系统 · 全景指南 · 苹果风格静态站</span>
+          <span class="muted">基于公开仓库/文档/论文整理 · 历史内容快照：2026-06-29；仓库元信息：2026-10-14 · 按来源阅读，按自己的任务验证</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=window.memIcon(el.getAttribute("data-i"));});</script>
+</body>
+</html>
