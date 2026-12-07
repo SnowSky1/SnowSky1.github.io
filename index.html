@@ -7,14 +7,22 @@
     <meta name="description" content="王好涛的个人作品集。探索 AI、交互与数字体验，把想法做成可以体验的作品。联系：3060176569@qq.com。" />
     <meta name="author" content="王好涛" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preload" as="image" href="./media/portrait-backlit.png" />
+    <link rel="preload" as="image" type="image/webp" href="./media/portrait-cutout-v1-960.webp"
+      imagesrcset="./media/portrait-cutout-v1-640.webp 640w, ./media/portrait-cutout-v1-960.webp 960w, ./media/portrait-cutout-v1-1600.webp 1600w"
+      imagesizes="(max-width: 600px) 58vh, 74vh" fetchpriority="high" />
     <link rel="preload" as="font" href="./fonts/PinyonScript-Regular.woff2" type="font/woff2" crossorigin />
     <title>王好涛 · 作品与探索</title>
-    <script type="module" crossorigin src="./assets/index-oOrDWMkd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D15HW1Bt.css">
+    <script type="module" crossorigin src="./assets/index-DOwmEBCP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKJwwr-R.css">
   </head>
   <body>
     <a class="skip-link" href="#works">跳过开场，直接看作品</a>
+    <audio id="background-music" src="./media/icarus-piano-four-hands.mp3" loop preload="none"></audio>
+    <button class="music-toggle" type="button" aria-controls="background-music" aria-pressed="false"
+      aria-label="播放背景音乐 ICARUS" title="ICARUS (Version for Piano 4 Hands) · 郎朗 &amp; Tony Ann">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-copy"><span class="music-title">ICARUS</span><span class="music-state">开启音乐</span></span>
+    </button>
 
     <main>
       <section class="intro" id="intro" aria-label="王好涛的个人主页">
@@ -23,47 +31,26 @@
           <div class="media-window" aria-hidden="true">
             <video
               class="background-video"
-              autoplay
               loop
               muted
               playsinline
-              preload="auto"
+              preload="none"
               poster="./media/fashion-poster.jpg"
               disablepictureinpicture
               tabindex="-1"
             >
-              <source src="./media/fashion-intro.mp4" type="video/mp4" />
+              <source data-src="./media/fashion-intro.mp4" type="video/mp4" />
             </video>
             <div class="video-shade"></div>
           </div>
 
           <div class="portrait-position" aria-hidden="true">
             <div class="portrait-reveal">
-              <svg class="portrait" viewBox="0 0 1151 2048" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <!-- The backlit photograph stays untouched. A luminance key
-                       removes its bright backdrop and keeps soft hair edges. -->
-                  <filter id="portrait-alpha" color-interpolation-filters="sRGB">
-                    <feColorMatrix type="matrix" values="
-                      0 0 0 0 1
-                      0 0 0 0 1
-                      0 0 0 0 1
-                      -2.126 -7.152 -.722 0 8.6" />
-                  </filter>
-                  <clipPath id="portrait-region">
-                    <path d="M390 155H1151V1560
-                      Q1120 1700 1064 1815 Q1038 1886 997 1963 L947 2048
-                      H0V1920 L166 1790 255 1640 416 1320 531 1190
-                      563 1040 643 988 620 923 477 889 449 602 446 458Z" />
-                  </clipPath>
-                  <mask id="person-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1151" height="2048" style="mask-type:alpha">
-                    <image href="./media/portrait-backlit.png" width="1151" height="2048"
-                      preserveAspectRatio="none" filter="url(#portrait-alpha)" clip-path="url(#portrait-region)" />
-                  </mask>
-                </defs>
-                <image href="./media/portrait-backlit.png" width="1151" height="2048"
-                  preserveAspectRatio="none" mask="url(#person-mask)" />
-              </svg>
+              <img class="portrait-preview" src="data:image/webp;base64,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" alt="" width="1600" height="2848" />
+              <img class="portrait" src="./media/portrait-cutout-v1-960.webp"
+                srcset="./media/portrait-cutout-v1-640.webp 640w, ./media/portrait-cutout-v1-960.webp 960w, ./media/portrait-cutout-v1-1600.webp 1600w"
+                sizes="(max-width: 600px) 58vh, 74vh" width="1600" height="2848"
+                alt="" loading="eager" fetchpriority="high" decoding="async" />
             </div>
           </div>
           <span class="shot-caption">01 / WANG HAOTAO — BEHIND THE WORK</span>
@@ -108,7 +95,6 @@
 
           <footer class="stage-footer">
             <div class="footer-signature">
-              <span class="footer-edition">WANG HAOTAO <span>© 2026</span></span>
               <div class="playback-controls">
                 <button class="playback-button" type="button" aria-label="暂停背景视频" aria-pressed="false">
                   <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9m5-9v9" /></svg>
@@ -131,6 +117,10 @@
       <section class="works" id="works" tabindex="-1" aria-label="精选作品" inert>
         <div class="works-stage">
           <header class="works-header">
+            <button class="work-index-toggle" type="button" aria-haspopup="dialog" aria-controls="work-index" aria-label="作品目录">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 1h4v4H1zM11 1h4v4h-4zM1 11h4v4H1zM11 11h4v4h-4z"/></svg>
+              <span>作品目录</span>
+            </button>
             <button class="work-open work-open-top" type="button">打开作品 <span aria-hidden="true">↗</span></button>
           </header>
 
@@ -140,37 +130,29 @@
               <h2 class="work-display">SELECTED</h2>
             </div>
             <div class="gallery-track" aria-label="在作品画面内滚轮切换或左右拖拽，点击当前作品打开"></div>
-            <span class="gallery-drag-cursor" aria-hidden="true">滚动 <span>↕</span></span>
+            <span class="gallery-drag-cursor" aria-hidden="true">拖动 <span>↔</span></span>
             <div class="work-copy">
               <p class="work-project-type">01 / INTERACTIVE PERSONAL SITE</p>
               <p class="work-name">时间切片 · 交互个人站</p>
-              <p class="work-description">把阅读与交互放进同一个空间。<br />用三维时间切片，串起文章、记录与 AI 思考。</p>
+              <p class="work-description"><span class="work-summary">把阅读与交互放进同一个空间。</span><span class="work-detail">用三维时间切片，串起文章、记录与 AI 思考。</span></p>
               <span class="work-tags">PERSONAL WEBSITE / 3D INTERACTION</span>
             </div>
             <span class="work-display-bottom" aria-hidden="true">WORKS</span>
           </div>
 
           <footer class="gallery-footer">
-            <div class="gallery-position">
+            <div class="gallery-navigation">
+              <button class="work-prev" type="button" aria-label="上一个作品" disabled><span aria-hidden="true">←</span></button>
               <div class="gallery-counter" aria-label="当前作品"><span class="work-current">01</span><span class="work-total">/ 12</span></div>
-              <div class="gallery-meter" aria-hidden="true"><span></span></div>
-              <button class="work-index-toggle" type="button" aria-haspopup="dialog" aria-controls="work-index">
-                作品目录 <span aria-hidden="true">↗</span>
+              <div class="gallery-meter">
+                <span aria-hidden="true"></span>
+                <input class="gallery-scrubber" type="range" min="0" max="11" step="0.001" value="0" aria-label="浏览作品" />
+              </div>
+              <button class="work-next" type="button" aria-label="下一个作品">
+                <span aria-hidden="true">→</span>
               </button>
             </div>
-            <div class="gallery-browse">
-              <p class="gallery-discovery">
-                <svg viewBox="0 0 16 24" fill="none" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="20" rx="5.5"/><path d="M8 6v5"/></svg>
-                <span class="wheel-hint">滚轮切换作品</span><span class="touch-hint">左右滑动浏览</span>
-              </p>
-              <div class="work-step-controls">
-                <button class="work-prev" type="button" aria-label="上一个作品" disabled><span aria-hidden="true">←</span></button>
-                <button class="work-next" type="button" aria-label="下一个作品">
-                  <span class="work-next-copy"><span class="work-next-label">下一件</span><span class="work-next-title">Harness</span></span>
-                  <span class="work-next-arrow" aria-hidden="true">⟶</span>
-                </button>
-              </div>
-            </div>
+            <p class="gallery-discovery"><span class="wheel-hint">拖动探索 · 滚轮切换</span><span class="touch-hint">左右滑动，探索作品</span></p>
           </footer>
           <p class="work-announcement sr-only" aria-live="polite" aria-atomic="true"></p>
         </div>
@@ -208,6 +190,6 @@
         <iframe class="viewer-frame" title="时间切片项目预览" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
       </div>
       <p class="viewer-note">在作品内滚动与交互 · 按 Esc 返回画廊</p>
-    </dialog>
+    </dialog>
   </body>
 </html>
