@@ -30,7 +30,7 @@
 - index.html：作品集首页、研究概览和阅读路径。
 - sources.html：带行号的源码摘录。
 - dependencies.html：包依赖浏览器。
-- 目录按钮：分组浏览 12 个核心章节。
+- 目录按钮可搜索总览、12 个核心章节和 3 篇专题，并直接跳到对应正文。
 - 00–12 开头的 Markdown：可直接在 GitHub 阅读。
 - 2026-10-11 开头的三篇文章：架构框架、端到端数据流、运行时不变量。
 
@@ -47,7 +47,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 python scripts/check_release.py
 python -m pip install -r requirements-docs.txt
-python scripts/build_public.py
+python scripts/build_portfolio.py
 python scripts/check_release.py
 ```
 
@@ -68,6 +68,10 @@ python scripts/build_portfolio.py
 ```
 
 它从已提交的 Markdown、证据 JSON 和依赖图生成作品集首页、源码证据页和依赖浏览页，不需要本机 Codex 源码目录。
+
+## 正文图表
+
+10 张图已用 Mermaid 11.12.2 预渲染为本地 SVG，包含在 assets/figures 中。生成脚本按去除首尾空白后的 Mermaid 源码计算 SHA-256，并用前 12 位十六进制值匹配文件名。若图表源码更新且没有匹配的 SVG，构建会保留对应代码块，避免展示过期图表。
 
 ## 发布
 
