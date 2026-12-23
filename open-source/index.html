@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>开源项目体验 · SnowSky1</title>
+  <meta name="description" content="在浏览器中预览 ImageGen 的生图命令，或比较一家虚构咖啡店的三种经营情景。无需 API 密钥。">
+  <link rel="canonical" href="https://snowsky1.github.io/open-source/">
+  <meta property="og:title" content="SnowSky1 · 两个可以动手试的开源项目">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="预览图像请求，或调整一家虚构咖啡店的成本与客单价。所有交互都在浏览器内完成。">
+  <meta property="og:image" content="https://snowsky1.github.io/open-source/cover.png">
+  <meta property="og:url" content="https://snowsky1.github.io/open-source/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to demo">跳到演示</a>
+  <header class="top">
+    <a class="wordmark" href="https://snowsky1.github.io/" aria-label="SnowSky1">
+      <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M16 0v32M2.14 8l27.72 16M2.14 24 29.86 8M10.5 4 16 9l5.5-5m-11 24L16 23l5.5 5M3 14l7-1-2-7m16 20-2-7 7-1M3 18l7 1-2 7m16-20-2 7 7 1"/></svg>
+      SnowSky1
+    </a>
+    <nav class="global-nav" aria-label="Navigation">
+      <a href="https://snowsky1.github.io/#works" data-en="Portfolio">作品集</a>
+      <a href="https://github.com/SnowSky1">GitHub ↗</a>
+      <button id="lang" class="lang" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="project-nav" aria-label="Projects">
+      <a href="#imagegen" data-project="imagegen" aria-current="page"><span>01</span><b data-en="Image generation">图像生成</b></a>
+      <a href="#restaurant" data-project="restaurant"><span>02</span><b data-en="Café economics">餐饮选址</b></a>
+      <span class="local"><i></i><span data-en="No API key needed">无需密钥</span></span>
+    </nav>
+    <noscript><style>.settings,.chart,.terminal,.note,#table-wrap,.lang{display:none}.stage{display:block;border:0}.cafe-stage{display:none}.project-nav{display:none}</style><p>请启用 JavaScript 体验参数变化。两个项目的源码与示例报告也可直接打开。</p></noscript>
+    <section data-panel="imagegen" aria-labelledby="image-title">
+      <div class="intro">
+        <div><p class="kicker">Universal ImageGen Agent</p>
+        <h1 id="image-title" data-en="Preview an image request">先预览，再生图</h1>
+        <p data-en="Choose a subject, set the frame and inspect the output files before calling a model.">选一个主题，调整画幅和张数，先检查生图命令和输出文件名。</p></div>
+        <a class="repo" href="https://github.com/SnowSky1/universal-imagegen-agent"><span data-en="View source">查看源码</span> ↗</a>
+      </div>
+      <div class="stage image-stage">
+        <div class="artboard">
+          <div class="cap"><span data-en="Composition sketch">构图示意</span><span id="dimension">1536 × 1024</span></div>
+          <div class="frame-zone">
+            <div class="frame" id="frame">
+              <svg viewBox="0 0 720 480" fill="none" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration" id="sketch">
+                <defs>
+                  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4d7ee"/><stop offset="1" stop-color="#fbf0db"/></linearGradient>
+                  <linearGradient id="porcelain" x2="1" y2="0.1"><stop stop-color="#142d76"/><stop offset=".38" stop-color="#244ab3"/><stop offset=".85" stop-color="#477be3"/><stop offset="1" stop-color="#88a8ed"/></linearGradient>
+                  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V6" stroke="#f0f5ff" stroke-width="2" opacity=".3"/></pattern>
+                  <pattern id="water" width="48" height="22" patternUnits="userSpaceOnUse"><path d="M1 4h20M17 15h31" stroke="#eef4f4" stroke-width="2.5" opacity=".55"/></pattern>
+                  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+                </defs>
+                <g id="mountain">
+                  <path fill="url(#sky)" d="M0 0h720v480H0z"/>
+                  <circle cx="424" cy="150" r="80" fill="#f46a3d"/>
+                  <path d="M0 270 80 202l25 7 68-72 51 59 20-9 67 65 90 10 129-94 41 16 72-65 77 52V490H0Z" fill="#94aecb"/>
+                  <path d="m0 321 89-72 41 6 75-62 26 7 70-76 35 25 34-48 45 80 20-2 86 83 99-71 100 46v249H0z" fill="#3457ac"/>
+                  <path d="m109 285 96-92 26 7 70-76 35 25 34-48 45 80 20-2 86 83-57-27-27-31-10 13-37-39-11-28-20 33-24-5-31 42 10-44-20-11-3-17-28 54-54 20-19 28-31 1Z" fill="#fff9e9"/>
+                  <path d="m224 360 54-77 10-36 24-6 27-49 10 12 21-103 29 119 40 44 77 44-30 69Z" fill="#173273"/>
+                  <path d="m370 101 29 119 40 44 77 44-35 52-104-97-30 3 21-45-17-30Z" fill="url(#hatch)"/>
+                  <path fill="#466fc0" d="M0 316h720v164H0z"/><path fill="url(#water)" d="M0 321h720v159H0z"/>
+                  <path d="m0 219 116 60 61 10 114 59-172 6L0 370zm720-31-92 56-49 17-103 69 244-2Z" fill="#1a3769"/>
+                  <path d="M0 340q122 24 194 53t190 29q-79 3-163 26l-83 32H0zm720 39q-40-18-108-3t-116 34l93 4q-114 7-167 66h298Z" fill="#10274c"/>
+                  <path stroke="#fff6e4" stroke-width="4" d="M291 350h119m12 0h50m-130 18h81m-59 15h93m-92 18h46"/>
+                  <path stroke="#183370" stroke-linecap="round" stroke-width="3" d="m216 92 12 5 11-8m-45-14 8 4 11-6m50-22 12 6 8-7"/>
+                </g>
+                <g id="cup" style="display:none">
+                  <path d="M0 0h720v480H0z" fill="#f3cc91"/><path d="M0 0h152L34 268l220 3L374 0h125L372 282l261 31L720 61v419H0z" fill="#f9e9ce"/>
+                  <path d="M0 268l720 36v176H0z" fill="#e1a76f"/>
+                  <ellipse cx="302" cy="379" rx="253" ry="45" fill="#9e583e" opacity=".68"/>
+                  <ellipse cx="365" cy="360" rx="175" ry="58" fill="#fff5df"/>
+                  <ellipse cx="365" cy="352" rx="134" ry="39" stroke="#bf9761" stroke-width="2"/>
+                  <path stroke="#1b3992" stroke-width="32" d="M448 181c122-21 115 103-9 112"/>
+                  <path d="M236 152h220q0 144-46 204-62 21-124-1-50-58-50-203Z" fill="url(#porcelain)"/>
+                  <ellipse cx="346" cy="152" rx="110" ry="36" fill="#a9c1fa"/><ellipse cx="346" cy="154" rx="101" ry="30" fill="#20387d"/>
+                  <ellipse cx="346" cy="163" rx="93" ry="22" fill="#46251c"/><ellipse cx="347" cy="166" rx="73" ry="15" fill="#a86132"/>
+                  <path fill="#ffe9bf" d="M322 163q-30-10-2-9l21 7q10-16 36 0l-19 6 9 6q-25 3-45-10Z"/>
+                  <path stroke="#fff9eb" opacity=".8" stroke-width="6" stroke-linecap="round" d="M328 111q20-20 1-40t10-36m25 66q17-15 0-30"/>
+                </g>
+                <g id="sail" style="display:none">
+                  <path fill="url(#sky)" d="M0 0h720v480H0z"/>
+                  <circle cx="313" cy="169" r="80" fill="#ff8951"/>
+                  <path d="M0 219q72-9 138-41t155 26l88 60H0zm720-113L466 245h254z" fill="#96a7b9"/>
+                  <path fill="#396ab4" d="M0 238h720v242H0z"/><path fill="url(#water)" d="M0 234h720v246H0z"/>
+                  <path d="M0 389q124-68 294-11t426-49v151H0z" fill="#193d85"/>
+                  <path d="M0 454q158-55 332-28t388-12v66H0z" fill="#10284e"/>
+                  <path d="M364 69v243" stroke="#19344e" stroke-width="4"/>
+                  <path d="M360 83 251 286l106-18Z" fill="#fffbed"/>
+                  <path d="M372 111q56 73 81 165l-81-9Z" fill="#fff2d3"/>
+                  <path d="m372 111 81 165-34-3z" fill="#f7633b"/>
+                  <path d="M241 296h231l-37 30H289z" fill="#0d264d"/>
+                  <path stroke="#fff7e5" stroke-width="4" d="M245 299h224M286 339h125m-102 14h121m-61 11h34M75 291h101m351 13h52"/>
+                </g>
+                <path filter="url(#grain)" d="M0 0h720v480H0z" opacity=".17" fill="#444" style="mix-blend-mode:multiply"/>
+              </svg>
+            </div>
+          </div>
+          <div class="cap bottom"><span data-en="SVG illustration · no images generated">SVG 插画 · 未调用生图模型</span><span id="image-index">× 2</span></div>
+        </div>
+        <div class="settings">
+          <fieldset><legend data-en="Subject">画面主题</legend>
+            <div class="choices" data-field="subject">
+              <button data-v="mountain" aria-pressed="true" data-en="Alpine lake">雪山湖泊</button>
+              <button data-v="cup" aria-pressed="false" data-en="Ceramic cup">陶瓷杯</button>
+              <button data-v="sail" aria-pressed="false" data-en="Sailboat">帆船</button>
+            </div>
+          </fieldset>
+          <fieldset><legend data-en="Aspect ratio">画幅比例</legend>
+            <div class="choices" data-field="size">
+              <button data-v="1536x1024" aria-pressed="true">3∶2</button>
+              <button data-v="1024x1024" aria-pressed="false">1∶1</button>
+              <button data-v="1024x1536" aria-pressed="false">2∶3</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label for="count" data-en="Images">生成张数</label>
+            <div class="stepper">
+              <button id="minus" type="button" aria-label="− 1">−</button>
+              <output id="count">2</output>
+              <button id="plus" type="button" aria-label="+ 1">+</button>
+            </div>
+          </div>
+          <details id="paths" open>
+            <summary data-en="Planned output files">预计输出文件</summary>
+            <pre id="outputs" aria-live="polite">output/alpine-1.png
+output/alpine-2.png</pre>
+          </details>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="term-top"><span>Node.js 20+ · dry-run</span><button class="copy" data-copy="img-command" data-en="Copy command">复制命令</button></div>
+        <code id="img-command"></code>
+      </div>
+      <p class="note" data-en="The first npx run may download the package. The dry run plans files without contacting an image provider. Paths are shown relative to your working directory.">首次运行 npx 可能需要下载包。dry-run 只预览请求，不调用生图服务。这里显示相对路径，命令行会显示完整路径。</p>
+      <div class="next"><a href="https://github.com/SnowSky1/universal-imagegen-agent/tree/main/examples" data-en="Try the local generate → edit example ↗">运行本地生成与编辑示例 ↗</a><a href="#restaurant" data-en="Next · Café economics →">下一个 · 餐饮选址 →</a></div>
+    </section>
+    <section data-panel="restaurant" aria-labelledby="restaurant-title">
+      <div class="intro">
+        <div><p class="kicker">Restaurant Report Agent</p>
+          <h1 id="restaurant-title" data-en="When does a café break even?">这家咖啡店能保本吗？</h1>
+          <p data-en="Change the average spend and fixed costs to compare three pricing strategies for a fictional café.">调整客单价与固定成本，比较一家虚构咖啡店的三种定价策略。</p></div>
+        <a class="repo" href="https://github.com/SnowSky1/restaurant-report-agent"><span data-en="View source">查看源码</span> ↗</a>
+      </div>
+      <div class="stage cafe-stage">
+        <div class="chart">
+          <div class="cap"><span data-en="Monthly profit · CNY">模拟月利润 · 人民币</span><span data-en="30 days">30 天</span></div>
+          <div><div id="bars" role="group" aria-live="polite"></div>
+            <div class="row limits axis" aria-hidden="true"><span id="scale-min"></span><span data-en="Break-even">保本线</span><span id="scale-max"></span></div>
+          </div>
+          <div class="decision" role="status"><strong id="decision"></strong><p id="reason"></p></div>
+        </div>
+        <div class="settings">
+          <fieldset><legend data-en="Average spend · CNY">基准客单价</legend>
+            <div class="choices" data-field="ticket">
+              <button data-v="28" aria-pressed="false">¥28</button><button data-v="36" aria-pressed="true">¥36</button><button data-v="44" aria-pressed="false">¥44</button>
+            </div>
+          </fieldset>
+          <div class="slider">
+            <div class="row"><label for="cost" data-en="Daily fixed costs">日固定成本</label><output id="cost-value" for="cost">¥650</output></div>
+            <input id="cost" type="range" min="300" max="1000" step="50" value="650">
+            <div class="row limits"><span>¥300</span><span>¥1,000</span></div>
+          </div>
+          <p class="tip" data-en="Try ¥350, then ¥650. Compare the orders needed to break even with the simulated demand.">试试把日固定成本从 350 元调到 650 元，看看保本所需的订单量怎么变。</p>
+          <div class="row facts"><span data-en="42 seats · 36% variable costs · 800 m">42 座 · 变动成本率 36% · 800 米</span><button id="reset" data-en="Reset">重置</button></div>
+        </div>
+      </div>
+      <div id="table-wrap">
+        <table>
+          <caption data-en="Daily orders and break-even point">每日订单与保本线</caption>
+          <thead><tr><th data-en="Strategy">策略</th><th data-en="Spend">客单价</th><th data-en="Orders/day">日订单</th><th data-en="Break-even/day">日保本单量</th><th data-en="Monthly sales">月营收</th></tr></thead>
+          <tbody id="scenarios"></tbody>
+        </table>
+      </div>
+      <div class="terminal">
+        <div class="term-top"><span data-en="Run from the installed repository · Python">安装依赖后，在仓库根目录运行</span><button class="copy" data-copy="cafe-command" data-en="Copy command">复制命令</button></div>
+        <code id="cafe-command"></code>
+      </div>
+      <p class="note" data-en="45 precomputed cases from the project's Python model. All locations and demand are simulated. These figures illustrate the model only.">这里展示项目 Python 模型预先计算的 45 组结果。位置、客流和营收均为模拟值，只用于理解模型，不能据此判断真实店址。</p>
+      <div class="next"><a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/demo-report.md" data-en="Read the sample report ↗">阅读完整示例报告 ↗</a><a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/export_demo.py" data-en="Reproduce the dataset ↗">复现这组数据 ↗</a></div>
+    </section>
+
+  </main>
+  <footer><span>SnowSky1</span><a href="https://snowsky1.github.io/" data-en="Back to portfolio ↑">返回作品集 ↑</a></footer>
+</body>
+</html>
