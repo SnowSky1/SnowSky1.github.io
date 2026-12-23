@@ -7,8 +7,10 @@ const prompts = {
   cup: ["cup", "A cobalt blue ceramic cup in soft window light"],
   sail: ["sail", "A white sailboat on a deep blue sea at sunset"],
 };
-const image = { subject: "mountain", size: "1536x1024", count: 2 };
-const cafe = { ticket: 36, cost: 650 };
+const imageDefaults = { subject: "mountain", size: "1536x1024", count: 2 };
+const cafeDefaults = { ticket: 36, cost: 650 };
+const image = { ...imageDefaults };
+const cafe = { ...cafeDefaults };
 const names = {
   value: ["价格渗透", "Value"],
   balanced: ["均衡经营", "Balanced"],
@@ -25,10 +27,53 @@ const money = (value) =>
     style: "currency",
     currency: "CNY",
     currencyDisplay: "narrowSymbol",
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
     minimumFractionDigits: 0,
   }).format(value);
 const strategy = (id) => t(...names[id]);
+
+function readSettings() {
+  const params = new URLSearchParams(location.search);
+  const choice = (field, fallback) => {
+    const selected = params.get(field);
+    return $$('[data-field="' + field + '"] button').some(button => button.dataset.v === selected)
+      ? selected : fallback;
+  };
+  const count = Number(params.get("n"));
+  const cost = Number(params.get("cost"));
+  image.subject = choice("subject", imageDefaults.subject);
+  image.size = choice("size", imageDefaults.size);
+  image.count = Number.isInteger(count) && count >= 1 && count <= 10 ? count : imageDefaults.count;
+  cafe.ticket = Number(choice("ticket", cafeDefaults.ticket));
+  cafe.cost = cost >= 300 && cost <= 1000 && cost % 50 === 0 ? cost : cafeDefaults.cost;
+}
+
+function settingsUrl(project) {
+  // A shared link always targets the public demo, even from the portable file.
+  // Include only the visible project's preset values and the selected language.
+  const url = new URL(project ? $('link[rel="canonical"]').href : location.href);
+  url.search = "";
+  if (project) url.hash = project;
+  const set = (key, value, fallback) => {
+    if (value !== fallback) url.searchParams.set(key, String(value));
+  };
+  if (english) url.searchParams.set("lang", "en");
+  if (project !== "restaurant") {
+    set("subject", image.subject, imageDefaults.subject);
+    set("size", image.size, imageDefaults.size);
+    set("n", image.count, imageDefaults.count);
+  }
+  if (project !== "imagegen") {
+    set("ticket", cafe.ticket, cafeDefaults.ticket);
+    set("cost", cafe.cost, cafeDefaults.cost);
+  }
+  return url;
+}
+
+function saveSettings() {
+  if (location.protocol !== "file:") history.replaceState(null, "", settingsUrl());
+  for (const output of $$(".permalink")) output.hidden = true;
+}
 
 function showProject() {
   const current = location.hash === "#restaurant" ? "restaurant" : "imagegen";
@@ -150,15 +195,20 @@ function renderCafe() {
   const gap = reference.daily_orders - reference.break_even_orders_per_day;
   const delta = Math.abs(gap).toFixed(1);
   const label = strategy(reference.id);
+  const difference = gap === 0
+    ? t("接近保本线（单量已四舍五入）", "near break-even after rounding")
+    : t(`比保本线${gap > 0 ? "多" : "少"} ${delta} 单`, `${delta} ${gap > 0 ? "above" : "below"} break-even`);
   $("#reason").textContent = t(
-    `${label}情景下，模拟日订单 ${reference.daily_orders.toFixed(1)} 单，比保本线${gap >= 0 ? "多" : "少"} ${delta} 单。`,
-    `${label} models ${reference.daily_orders.toFixed(1)} orders per day, ${delta} ${gap >= 0 ? "above" : "below"} break-even.`,
+    `${label}情景下，模拟日订单 ${reference.daily_orders.toFixed(1)} 单，${difference}。`,
+    `${label} models ${reference.daily_orders.toFixed(1)} orders per day, ${difference}.`,
   );
 }
 
 function renderLanguage() {
   document.documentElement.lang = english ? "en" : "zh-CN";
   for (const [node, chinese] of labels) node.textContent = t(chinese, node.dataset.en);
+  $(".global-nav").setAttribute("aria-label", t("主导航", "Navigation"));
+  $(".project-nav").setAttribute("aria-label", t("开源项目", "Projects"));
   $("#lang").textContent = t("EN", "中文");
   $("#lang").setAttribute("aria-label", t("Switch to English", "切换至中文"));
   $("#sketch").setAttribute("aria-label", t("构图示意插画", "Illustration of the composition"));
@@ -177,31 +227,32 @@ for (const button of $$(".choices button")) {
       image[field] = button.dataset.v;
       renderImage();
     }
+    saveSettings();
   });
 }
 $("#minus").addEventListener("click", () => {
   image.count = Math.max(1, image.count - 1);
   renderImage();
+  saveSettings();
 });
 $("#plus").addEventListener("click", () => {
   image.count = Math.min(10, image.count + 1);
   renderImage();
+  saveSettings();
 });
 $("#cost").addEventListener("input", (event) => {
   cafe.cost = Number(event.target.value);
   renderCafe();
+  saveSettings();
 });
 $("#reset").addEventListener("click", () => {
-  cafe.ticket = 36;
-  cafe.cost = 650;
+  Object.assign(cafe, cafeDefaults);
   renderCafe();
+  saveSettings();
 });
 $("#lang").addEventListener("click", () => {
   english = !english;
-  const next = new URL(location.href);
-  if (english) next.searchParams.set("lang", "en");
-  else next.searchParams.delete("lang");
-  if (location.protocol !== "file:") history.replaceState(null, "", next);
+  saveSettings();
   renderLanguage();
 });
 $(".skip").addEventListener("click", (event) => {
@@ -209,18 +260,38 @@ $(".skip").addEventListener("click", (event) => {
   $("#main").focus();
   $("#main").scrollIntoView();
 });
-window.addEventListener("hashchange", () => {
-  showProject();
+// History navigation can restore both the language query and a different
+// fragment. In that case browsers may send only popstate, not hashchange.
+function restoreRoute() {
+  const inEnglish = location.protocol === "file:"
+    ? english
+    : new URLSearchParams(location.search).get("lang") === "en";
+  const project = location.hash === "#restaurant" ? "restaurant" : "imagegen";
+  const changed = project !== $("[data-project][aria-current]").dataset.project;
+  if (location.protocol !== "file:") readSettings();
+  for (const output of $$(".permalink")) output.hidden = true;
+  english = inEnglish;
+  renderLanguage();
+  renderImage();
+  if (!changed) return;
+  const heading = $("[data-panel]:not([hidden]) h1");
+  heading.focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
-});
-for (const button of $$(".copy")) {
+}
+window.addEventListener("popstate", restoreRoute);
+window.addEventListener("hashchange", restoreRoute);
+for (const button of $$("[data-copy]")) {
   let timeout;
+  const label = button.textContent;
   button.addEventListener("click", async () => {
     const node = document.getElementById(button.dataset.copy);
+    if (button.dataset.share) node.textContent = settingsUrl(button.dataset.share).href;
     try {
       await navigator.clipboard.writeText(node.textContent);
+      if (button.dataset.share) node.hidden = true;
       button.textContent = t("已复制 ✓", "Copied ✓");
     } catch {
+      node.hidden = false;
       const range = document.createRange();
       range.selectNodeContents(node);
       const selection = window.getSelection();
@@ -230,7 +301,7 @@ for (const button of $$(".copy")) {
     }
     clearTimeout(timeout);
     timeout = setTimeout(() => {
-      button.textContent = t("复制命令", "Copy command");
+      button.textContent = t(label, button.dataset.en);
     }, 2300);
   });
 }
@@ -253,6 +324,7 @@ async function loadDemo() {
   }
   renderCafe();
 }
+readSettings();
 renderLanguage();
 renderImage();
 loadDemo();

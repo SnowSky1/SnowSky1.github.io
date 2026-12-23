@@ -11,6 +11,10 @@
 | [Universal ImageGen Agent](https://snowsky1.github.io/open-source/#imagegen) | 如何把图像生成流程接入不同的 Agent 和服务商 | [GitHub](https://github.com/SnowSky1/universal-imagegen-agent) |
 | [Restaurant Report Agent](https://snowsky1.github.io/open-source/#restaurant) | 如何结合商圈数据、成本和营收情景评估餐饮选址 | [GitHub](https://github.com/SnowSky1/restaurant-report-agent) |
 
+打开[竖幅帆船示例](https://snowsky1.github.io/open-source/?subject=sail&size=1024x1536&n=3#imagegen)，可以看到三张图将保存到哪些路径。也可以对照咖啡店日固定成本为 [350 元](https://snowsky1.github.io/open-source/?cost=350#restaurant)和 [650 元](https://snowsky1.github.io/open-source/#restaurant)时的试算结果。调整后选择“复制当前设置链接”，就能分享同一组参数。
+
+需要离线体验时，下载[单文件离线版 ZIP](https://snowsky1.github.io/downloads/open-source.zip)，解压后在浏览器打开 HTML。插画、示例数据与页面脚本都已内置。查看源码、分享在线链接或首次安装命令行工具仍需要网络。
+
 ## 作品目录
 
 下面的链接可以直接打开作品，跳过首页动画。需要在本地研究实现时，可以下载对应的源码包。
@@ -41,3 +45,14 @@ GitHub Pages 从 `main` 分支的根目录发布。更新首页构建产物时�
 - `index.html` 的开源项目入口、分享预览和无 JavaScript 目录，以及配套样式 `assets/home-links.css`。
 - `open-source/` 的两项示例和 `#imagegen`、`#restaurant` 直达链接。
 - `works/` 的作品入口、`portfolio/` 的预览图与 `downloads/` 的源码包。
+
+## 更新开源演示
+
+餐饮示例使用[离线导出脚本](https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/export_demo.py)预先计算的 45 组模拟数据。调整模型后，按[复现步骤](https://github.com/SnowSky1/restaurant-report-agent/tree/main/examples)生成并更新 `open-source/scenarios.json`。在本仓库根目录运行以下命令，重新打包离线页面并校验内容。
+
+```sh
+python tools/pack_demo.py
+python tools/pack_demo.py --check
+```
+
+打包脚本只用 Python 标准库。发布前请试用两个直达链接、中英文切换、浏览器前进和后退，以及离线包中的示例命令。

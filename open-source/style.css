@@ -412,6 +412,20 @@ pre {
 .copy:hover {
   background: #42627b;
 }
+.share {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 36px;
+}
+.share:hover {
+  color: var(--ink);
+}
+.permalink {
+  padding: 12px;
+  background: var(--water);
+  border-radius: 8px;
+  user-select: all;
+}
 code {
   display: block;
   hyphens: none;
@@ -584,11 +598,21 @@ td:last-child {
 }
 footer {
   border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 55px;
   padding: 24px 0 36px;
   color: var(--muted);
 }
-main:focus {
+noscript a {
+  text-decoration: underline;
+  color: var(--blue);
+}
+noscript p {
+  margin: 16px 0;
+}
+main:focus,
+h1[tabindex="-1"]:focus {
   outline: 0;
 }
 @media (min-width: 821px) and (max-height: 850px) {
@@ -788,6 +812,7 @@ main:focus {
   }
   footer {
     margin-top: 36px;
+    font-size: 12px;
   }
 }
 @media (max-width: 375px) {

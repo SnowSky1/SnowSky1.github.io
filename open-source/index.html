@@ -37,11 +37,15 @@
       <a href="#restaurant" data-project="restaurant"><span>02</span><b data-en="Café economics">餐饮选址</b></a>
       <span class="local"><i></i><span data-en="No API key needed">无需密钥</span></span>
     </nav>
-    <noscript><style>.settings,.chart,.terminal,.note,#table-wrap,.lang{display:none}.stage{display:block;border:0}.cafe-stage{display:none}.project-nav{display:none}</style><p>请启用 JavaScript 体验参数变化。两个项目的源码与示例报告也可直接打开。</p></noscript>
+    <noscript><style>.settings,.chart,.terminal,.note,#table-wrap,.lang,.share{display:none}.stage{display:block;border:0}.cafe-stage{display:none}.project-nav{display:none}</style>
+      <p>启用 JavaScript 可以调整参数。也可以直接读源码、复制示例命令或查看报告。</p>
+      <p lang="en">Read the <a href="https://github.com/SnowSky1/universal-imagegen-agent/blob/main/README.en.md">ImageGen guide</a> or the <a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/README.en.md">restaurant guide</a> in English.</p>
+      <div id="imagegen"></div>
+    </noscript>
     <section data-panel="imagegen" aria-labelledby="image-title">
       <div class="intro">
         <div><p class="kicker">Universal ImageGen Agent</p>
-        <h1 id="image-title" data-en="Preview an image request">先预览，再生图</h1>
+        <h1 id="image-title" tabindex="-1" data-en="Preview an image request">先预览，再生图</h1>
         <p data-en="Choose a subject, set the frame and inspect the output files before calling a model.">选一个主题，调整画幅和张数，先检查生图命令和输出文件名。</p></div>
         <a class="repo" href="https://github.com/SnowSky1/universal-imagegen-agent"><span data-en="View source">查看源码</span> ↗</a>
       </div>
@@ -139,16 +143,29 @@ output/alpine-2.png</pre>
         <div class="term-top"><span>Node.js 20+ · dry-run</span><button class="copy" data-copy="img-command" data-en="Copy command">复制命令</button></div>
         <code id="img-command"></code>
       </div>
+      <noscript><p>安装 Node.js 20 或以上版本后可在空目录预览。npx 首次使用可能会下载软件包。</p>
+        <code>npx universal-imagegen-agent generate "An alpine lake below snow peaks at sunset" --size 1536x1024 --n 2 --output-format png --out output/alpine.png --dry-run --json</code></noscript>
       <p class="note" data-en="The first npx run may download the package. The dry run plans files without contacting an image provider. Paths are shown relative to your working directory.">首次运行 npx 可能需要下载包。dry-run 只预览请求，不调用生图服务。这里显示相对路径，命令行会显示完整路径。</p>
-      <div class="next"><a href="https://github.com/SnowSky1/universal-imagegen-agent/tree/main/examples" data-en="Try the local generate → edit example ↗">运行本地生成与编辑示例 ↗</a><a href="#restaurant" data-en="Next · Café economics →">下一个 · 餐饮选址 →</a></div>
+      <div class="next">
+        <button class="share" data-copy="image-link" data-share="imagegen" aria-live="polite" data-en="Copy link to these settings">复制当前设置链接</button>
+        <a href="https://github.com/SnowSky1/universal-imagegen-agent/tree/main/examples" data-en="Try the local generate → edit example ↗">运行本地生成与编辑示例 ↗</a>
+        <a href="#restaurant" data-en="Next · Café economics →">下一个 · 餐饮选址 →</a>
+      </div>
+      <code class="permalink" hidden id="image-link"></code>
     </section>
+    <noscript><div id="restaurant"></div></noscript>
     <section data-panel="restaurant" aria-labelledby="restaurant-title">
       <div class="intro">
         <div><p class="kicker">Restaurant Report Agent</p>
-          <h1 id="restaurant-title" data-en="When does a café break even?">这家咖啡店能保本吗？</h1>
+          <h1 id="restaurant-title" tabindex="-1" data-en="When does a café break even?">这家咖啡店能保本吗？</h1>
           <p data-en="Change the average spend and fixed costs to compare three pricing strategies for a fictional café.">调整客单价与固定成本，比较一家虚构咖啡店的三种定价策略。</p></div>
         <a class="repo" href="https://github.com/SnowSky1/restaurant-report-agent"><span data-en="View source">查看源码</span> ↗</a>
       </div>
+      <noscript>
+        <p>模拟样本中，日固定成本从 350 元升到 650 元时，均衡经营的月利润从 8,295 元降到 −705 元。结果只用于解释模型。安装依赖后可在仓库根目录运行以下命令。</p>
+        <code>python main.py --demo --daily-fixed-cost 650 --output reports/cafe.md</code>
+        <p><a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/README.md">查看两组试算的计算过程</a></p>
+      </noscript>
       <div class="stage cafe-stage">
         <div class="chart">
           <div class="cap"><span data-en="Monthly profit · CNY">模拟月利润 · 人民币</span><span data-en="30 days">30 天</span></div>
@@ -184,10 +201,19 @@ output/alpine-2.png</pre>
         <code id="cafe-command"></code>
       </div>
       <p class="note" data-en="45 precomputed cases from the project's Python model. All locations and demand are simulated. These figures illustrate the model only.">这里展示项目 Python 模型预先计算的 45 组结果。位置、客流和营收均为模拟值，只用于理解模型，不能据此判断真实店址。</p>
-      <div class="next"><a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/demo-report.md" data-en="Read the sample report ↗">阅读完整示例报告 ↗</a><a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/export_demo.py" data-en="Reproduce the dataset ↗">复现这组数据 ↗</a></div>
+      <div class="next">
+        <button class="share" data-copy="cafe-link" data-share="restaurant" aria-live="polite" data-en="Copy link to these settings">复制当前设置链接</button>
+        <a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/demo-report.md" data-en="Read the sample report ↗">阅读完整示例报告 ↗</a>
+        <a href="https://github.com/SnowSky1/restaurant-report-agent/blob/main/examples/export_demo.py" data-en="Reproduce the dataset ↗">复现这组数据 ↗</a>
+      </div>
+      <code class="permalink" hidden id="cafe-link"></code>
     </section>
 
   </main>
-  <footer><span>SnowSky1</span><a href="https://snowsky1.github.io/" data-en="Back to portfolio ↑">返回作品集 ↑</a></footer>
+  <footer>
+    <span>SnowSky1</span>
+    <a href="https://snowsky1.github.io/downloads/open-source.zip" download data-en="Offline demo · ZIP">离线体验 · ZIP</a>
+    <a href="https://snowsky1.github.io/" data-en="Back to portfolio ↑">返回作品集 ↑</a>
+  </footer>
 </body>
 </html>
