@@ -1,0 +1,159 @@
+/* Keep homepage navigation independent of the generated gallery bundle. */
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.nav-open-source > span {
+  margin-left: 12px;
+  font-size: 18px;
+}
+
+.closing-links {
+  flex-wrap: wrap;
+  row-gap: 20px;
+}
+
+.closing-links > a {
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Leave room for the fixed music control, including on short phone screens. */
+.site-closing {
+  padding-bottom: max(100px, calc(env(safe-area-inset-bottom) + 84px));
+}
+
+@media (max-height: 660px) {
+  .intro-note {
+    bottom: max(18%, calc(100% - 100svh + 84px));
+  }
+}
+
+@media (max-width: 600px) {
+  .header-nav {
+    gap: 18px;
+    font-size: 12px;
+  }
+
+  .nav-open-source > span {
+    margin-left: 6px;
+  }
+
+  .site-closing {
+    padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 64px));
+  }
+}
+
+@media (max-width: 400px) {
+  .header-nav .nav-intro {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .headline-right {
+    right: var(--gutter);
+    font-size: 14.5vw;
+  }
+}
+
+/* The gallery keeps its own minimum height in phone landscape. */
+@media (max-height: 430px) and (orientation: landscape) {
+  .site-header {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .opening-copy {
+    height: 100svh;
+  }
+
+  .headline {
+    font-size: 12svh;
+  }
+
+  .headline-left {
+    top: 24%;
+  }
+
+  .headline .eyebrow,
+  .intro-note .tiny-index {
+    display: none;
+  }
+
+  .intro-note {
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
+  }
+
+  .intro-note p {
+    margin: 0;
+  }
+
+  .music-toggle {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 600px) and (max-height: 430px) and (orientation: landscape) {
+  .portrait-reveal {
+    transform-origin: top center;
+    transform: translateY(-21%) scale(.68);
+  }
+}
+
+/* The text directory remains useful when the animated gallery cannot run. */
+.text-directory {
+  padding: clamp(32px, 6vw, 88px) var(--gutter);
+  color: #292622;
+  background: #efeae0;
+}
+
+.text-directory h1,
+.text-directory h2 {
+  font-weight: 500;
+}
+
+.text-directory h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 56px);
+}
+
+.text-directory h2 {
+  margin-top: 2em;
+  font-size: 20px;
+}
+
+.text-directory p {
+  color: #605a50;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 1em 0 2em;
+}
+
+.text-directory nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  column-gap: 40px;
+}
+
+.text-directory a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 16px;
+  line-height: 1.6;
+  text-wrap: balance;
+  border-top: 1px solid #b4ada0;
+}
+
+.text-directory a::after {
+  content: "↗" / "";
+}
+
+.text-directory a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
